@@ -7,6 +7,7 @@ from typing import Literal, Protocol
 
 type Priority = Literal["low", "medium", "high"]
 type Status = Literal["open", "closed"]
+type AgentRunStatus = Literal["running", "succeeded", "failed"]
 
 
 # ---------- errors ----------
@@ -14,22 +15,36 @@ class AtlasError(Exception):
     """Base for everything Atlas raises on purpose."""
 
 
+class RecoverableError(AtlasError):
+    """The caller can retry or correct the input."""
+
+
+class FatalError(AtlasError):
+    """The application cannot continue without intervention."""
+
+
 class TicketError(AtlasError): ...
 
 
-class InvalidTicket(TicketError): ...
+class InvalidTicket(TicketError, RecoverableError): ...
 
 
-class TicketNotFound(TicketError):
+class TicketNotFound(TicketError, RecoverableError):
     def __init__(self, ticket_id: int) -> None:
         super().__init__(f"ticket {ticket_id} not found")
         self.ticket_id = ticket_id
 
 
-class InvalidDocument(AtlasError): ...
+class StoreUnavailable(FatalError): ...
 
 
-class InvalidAnswer(AtlasError): ...
+class InvalidDocument(RecoverableError): ...
+
+
+class InvalidAnswer(RecoverableError): ...
+
+
+class InvalidAgentRun(RecoverableError): ...
 
 
 # ---------- helpers ----------
@@ -61,6 +76,8 @@ class Ticket:
         if not self.title.strip():
             raise InvalidTicket("title must not be blank")
         parse_priority(self.priority)  # hints are not enforced at runtime
+        if self.status not in ("open", "closed"):
+            raise InvalidTicket(f"bad status: {self.status!r}")
 
     @classmethod
     def from_row(cls, row: dict[str, str]) -> "Ticket":
@@ -83,8 +100,14 @@ class Document:
     source: str
 
     def __post_init__(self) -> None:
+        if not self.id.strip():
+            raise InvalidDocument("document id must not be blank")
+        if not self.title.strip():
+            raise InvalidDocument("document title must not be blank")
         if not self.text.strip():
             raise InvalidDocument(f"document {self.id} has no text")
+        if not self.source.strip():
+            raise InvalidDocument("document source must not be blank")
 
 
 @dataclass(frozen=True, slots=True)
@@ -95,8 +118,42 @@ class Answer:
     confidence: float = 0.0
 
     def __post_init__(self) -> None:
+        if not self.question.strip():
+            raise InvalidAnswer("question must not be blank")
+        if not self.text.strip():
+            raise InvalidAnswer("answer text must not be blank")
+        if any(not citation.strip() for citation in self.citations):
+            raise InvalidAnswer("citations must not be blank")
         if not 0.0 <= self.confidence <= 1.0:
             raise InvalidAnswer(f"confidence out of range: {self.confidence}")
+
+
+@dataclass(frozen=True, slots=True)
+class AgentRun:
+    id: str
+    agent_name: str
+    status: AgentRunStatus = "running"
+    started_at: datetime = field(default_factory=now)
+    finished_at: datetime | None = None
+    error: str | None = None
+
+    def __post_init__(self) -> None:
+        if not self.id.strip():
+            raise InvalidAgentRun("run id must not be blank")
+        if not self.agent_name.strip():
+            raise InvalidAgentRun("agent name must not be blank")
+        if self.status not in ("running", "succeeded", "failed"):
+            raise InvalidAgentRun(f"bad status: {self.status!r}")
+        if self.status == "running" and self.finished_at is not None:
+            raise InvalidAgentRun("running agent run must not have a finish time")
+        if self.status != "running" and self.finished_at is None:
+            raise InvalidAgentRun("completed agent run must have a finish time")
+        if self.finished_at is not None and self.finished_at < self.started_at:
+            raise InvalidAgentRun("agent run cannot finish before it starts")
+        if self.status == "failed" and not (self.error and self.error.strip()):
+            raise InvalidAgentRun("failed agent run must include an error")
+        if self.status != "failed" and self.error is not None:
+            raise InvalidAgentRun("only failed agent runs may include an error")
 
 
 # ---------- storage ----------

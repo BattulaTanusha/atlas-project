@@ -20,6 +20,7 @@ module-name = "atlas"
 
 [dependency-groups]
 dev = [
+    "mypy>=2.4.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
@@ -36,4 +37,9 @@ select = ["E4", "E7", "E9", "F", "I"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-addopts = "-ra"
+addopts = "-ra --cov=atlas --cov-report=term-missing --cov-fail-under=80"
+
+[tool.mypy]
+python_version = "3.13"
+files = ["src/atlas/models"]
+strict = true

@@ -21,8 +21,10 @@ tests/          # Automated tests, organized by capability
 ```
 
 Currently, `atlas.ingest` contains support-log generation and triage, and
-`atlas.models` contains the support-ticket domain model. The API and agent
-packages are placeholders. No AI, database, or web service is implemented yet.
+`atlas.models` contains validated ticket, document, answer, and agent-run
+models, plus the ticket-store protocol and in-memory implementation. The API
+and agent packages are placeholders for later increments. No AI, database, or
+web service is implemented yet.
 
 ## Requirements and setup
 
@@ -61,7 +63,10 @@ Run the test suite and Ruff lint gate:
 ```powershell
 uv run pytest
 uv run ruff check .
+uv run mypy
 ```
 
 Ruff checks common Python errors, undefined names, and import ordering. Pytest
-discovers tests under `tests/` and includes the `src` package on its import path.
+discovers tests under `tests/`, includes the `src` package on its import path,
+and enforces at least 80% coverage across `atlas`. Mypy runs in strict mode on
+`atlas.models`.

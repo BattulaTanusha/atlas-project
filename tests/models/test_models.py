@@ -5,13 +5,18 @@ from unittest.mock import Mock
 import pytest
 
 from atlas.models import (
+    AgentRun,
     Answer,
     AtlasError,
     Document,
+    FatalError,
+    InvalidAgentRun,
     InvalidAnswer,
     InvalidDocument,
     InvalidTicket,
     MemoryStore,
+    RecoverableError,
+    StoreUnavailable,
     Ticket,
     TicketNotFound,
     close_ticket,
@@ -42,6 +47,11 @@ def test_blank_title_raises():
         Ticket(1, "   ")
 
 
+def test_invalid_status_raises():
+    with pytest.raises(InvalidTicket, match="status"):
+        Ticket(1, "VPN down", status="pending")  # type: ignore[arg-type]
+
+
 def test_from_row_strips_and_converts():
     t = Ticket.from_row({"id": "42", "title": "  SSO loop ", "priority": "high"})
     assert (t.id, t.title, t.priority) == (42, "SSO loop", "high")
@@ -64,10 +74,96 @@ def test_document_requires_text():
         Document("d1", "Runbook", "  ", "wiki")
 
 
+@pytest.mark.parametrize(
+    ("document_id", "title", "text", "source"),
+    [
+        (" ", "Runbook", "Steps", "wiki"),
+        ("d1", " ", "Steps", "wiki"),
+        ("d1", "Runbook", "Steps", " "),
+    ],
+)
+def test_document_requires_identity_and_source(document_id, title, text, source):
+    with pytest.raises(InvalidDocument):
+        Document(document_id, title, text, source)
+
+
 def test_answer_confidence_bounds():
     assert Answer("q?", "a", ("d1",), 0.9).citations == ("d1",)
     with pytest.raises(InvalidAnswer):
         Answer("q?", "a", confidence=1.5)
+
+
+@pytest.mark.parametrize(
+    ("question", "text", "citations"),
+    [
+        (" ", "answer", ()),
+        ("question", " ", ()),
+        ("question", "answer", (" ",)),
+    ],
+)
+def test_answer_rejects_blank_content(question, text, citations):
+    with pytest.raises(InvalidAnswer):
+        Answer(question, text, citations)
+
+
+def test_agent_run_defaults_to_running():
+    run = AgentRun("run-1", "support-agent")
+    assert run.status == "running"
+    assert run.finished_at is None
+    assert run.error is None
+
+
+def test_agent_run_accepts_completed_and_failed_states():
+    finished_at = FIXED
+    succeeded = AgentRun(
+        "run-1",
+        "support-agent",
+        "succeeded",
+        started_at=FIXED,
+        finished_at=finished_at,
+    )
+    failed = AgentRun(
+        "run-2",
+        "support-agent",
+        "failed",
+        started_at=FIXED,
+        finished_at=finished_at,
+        error="provider unavailable",
+    )
+    assert succeeded.finished_at == finished_at
+    assert failed.error == "provider unavailable"
+
+
+@pytest.mark.parametrize(
+    ("run_id", "agent_name", "status", "finished_at", "error"),
+    [
+        (" ", "support-agent", "running", None, None),
+        ("run-1", " ", "running", None, None),
+        ("run-1", "support-agent", "unknown", None, None),
+        ("run-1", "support-agent", "running", FIXED, None),
+        ("run-1", "support-agent", "succeeded", None, None),
+        ("run-1", "support-agent", "failed", FIXED, None),
+        ("run-1", "support-agent", "succeeded", FIXED, "unexpected"),
+        (
+            "run-1",
+            "support-agent",
+            "succeeded",
+            datetime(2026, 11, 19, 9, 0, tzinfo=UTC),
+            None,
+        ),
+    ],
+)
+def test_agent_run_rejects_invalid_states(
+    run_id, agent_name, status, finished_at, error
+):
+    with pytest.raises(InvalidAgentRun):
+        AgentRun(
+            run_id,
+            agent_name,
+            status,  # type: ignore[arg-type]
+            finished_at=finished_at,
+            error=error,
+        )
 
 
 def test_store_missing_raises_ticket_not_found():
@@ -75,6 +171,13 @@ def test_store_missing_raises_ticket_not_found():
         MemoryStore().get(7)
     assert exc.value.ticket_id == 7
     assert isinstance(exc.value, AtlasError)
+    assert isinstance(exc.value, RecoverableError)
+
+
+def test_fatal_store_error_is_not_recoverable():
+    error = StoreUnavailable("database offline")
+    assert isinstance(error, FatalError)
+    assert not isinstance(error, RecoverableError)
 
 
 def test_close_ticket_notifies_once():

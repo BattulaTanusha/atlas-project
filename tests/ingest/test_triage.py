@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from atlas.ingest.log_triage import format_report, parse, top_codes, triage
+from atlas.ingest.log_triage import format_report, main, parse, top_codes, triage
 
 
 @pytest.fixture
@@ -46,3 +46,12 @@ def test_skips_malformed_and_duplicate_lines(sample_log):
 def test_report_is_aligned():
     report = format_report([("E1042", 3), ("E2001", 1)])
     assert report.splitlines()[1] == "E1042          3   75.0%"
+
+
+def test_main_prints_report_for_requested_file(sample_log: Path, capsys):
+    main([str(sample_log), "--top", "1"])
+
+    assert capsys.readouterr().out.splitlines() == [
+        "CODE       COUNT   SHARE",
+        "E1042          1  100.0%",
+    ]
