@@ -1,7 +1,7 @@
 [project]
 name = "atlas-project"
 version = "0.1.0"
-description = "Add your description here"
+description = "Support ticket models and log triage utilities"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -9,11 +9,14 @@ dependencies = [
 ]
 
 [project.scripts]
-atlas-project = "atlas_project:main"
+atlas = "atlas.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "atlas"
 
 [dependency-groups]
 dev = [
@@ -21,3 +24,16 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
 ]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
