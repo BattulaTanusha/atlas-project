@@ -68,7 +68,7 @@ class Ticket:
     priority: Priority = "medium"
     status: Status = "open"
     tags: tuple[str, ...] = ()
-    created_at: datetime = field(default_factory=now)
+    created_at: datetime | None = field(default_factory=now)
 
     def __post_init__(self) -> None:
         if self.id <= 0:

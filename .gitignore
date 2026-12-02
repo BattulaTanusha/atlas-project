@@ -222,4 +222,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Local environment settings and credentials
+.env
+.env.*
+!.env.example
+
 .python-version
