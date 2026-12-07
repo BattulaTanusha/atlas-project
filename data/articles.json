@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "vpn-setup",
+    "owner": "it-ops",
+    "views": 2451,
+    "published": true,
+    "reviewed_by": null
+  },
+  {
+    "slug": "password-reset",
+    "owner": "service-desk",
+    "views": 570,
+    "published": true,
+    "reviewed_by": null
+  },
+  {
+    "slug": "expense-claims",
+    "owner": "finance",
+    "views": 2189,
+    "published": true,
+    "reviewed_by": null
+  }
+]

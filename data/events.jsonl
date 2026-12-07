@@ -1,0 +1,6 @@
+{"event": "login", "user": "u0"}
+{"event": "login", "user": "u1"}
+{"event": "login", "user": "u2"}
+{"event": "logout", "user": 
+{"event": "login", "user": "u3"}
+{"event": "login", "user": "u4"}

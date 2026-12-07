@@ -2,7 +2,10 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from atlas.llm.schemas import TicketSummary
+from atlas.llm.telemetry import RequestTelemetry
 
 EndpointPath = Annotated[str, Field(min_length=2, max_length=512)]
 
@@ -76,6 +79,26 @@ class DocumentListResponse(BaseModel):
     offset: int
 
 
+class SummarizeIn(BaseModel):
+    """Summarize either supplied ticket text or an ingested document."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    document_id: str | None = Field(default=None, min_length=1, max_length=256)
+    text: str | None = Field(default=None, min_length=10, max_length=8000)
+
+    @model_validator(mode="after")
+    def require_one_source(self) -> "SummarizeIn":
+        if (self.document_id is None) == (self.text is None):
+            raise ValueError("send exactly one of document_id or text")
+        return self
+
+
+class SummarizeOut(BaseModel):
+    summary: TicketSummary
+    telemetry: RequestTelemetry
+
+
 __all__ = [
     "CorpusDocumentResponse",
     "DocumentListResponse",
@@ -83,4 +106,6 @@ __all__ = [
     "IngestRequest",
     "IngestResponse",
     "RejectedRecordResponse",
+    "SummarizeIn",
+    "SummarizeOut",
 ]

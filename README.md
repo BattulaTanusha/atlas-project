@@ -1,9 +1,8 @@
 # Atlas Copilot
 
 Atlas Copilot is an evolving enterprise support-and-knowledge copilot project.
-The first increment establishes a reproducible Python package and quality
-checks; features such as retrieval, agents, and an API will be added in later
-increments.
+It provides validated support-ticket ingestion, triage, a bounded LLM-powered
+ticket summarizer, and an API for ingestion and corpus browsing.
 
 ## Architecture
 
@@ -16,6 +15,7 @@ src/atlas/
 ├── api/        # Future service/API layer
 ├── ingest/     # Support-log ingestion and triage
 ├── models/     # Domain models and interfaces
+├── llm/        # Provider-independent model calls and structured output
 └── cli.py      # Command-line entry point
 tests/          # Automated tests, organized by capability
 ```
@@ -30,11 +30,27 @@ API URL, optional bearer token, timeout/retry limits, and the maximum reject
 rate are read from `ATLAS_*` environment variables via `IngestSettings`.
 The `.env` files are ignored by Git; do not commit credentials.
 
+The `POST /summarize` endpoint accepts ticket text or an ingested
+`document_id` and returns a schema-validated severity, category, entities, and
+summary. It retries invalid model output at most three times, applies a
+30-second request timeout, enforces a per-request USD 0.50 estimated cost cap,
+and appends token, cost, latency, attempt, and outcome telemetry to
+`data/telemetry.jsonl`. The telemetry file is ignored by Git and excludes
+ticket text and credentials. Configure `OPENAI_API_KEY`; optional
+`ATLAS_LLM_MODEL`, `ATLAS_LLM_BASE_URL`, `ATLAS_LLM_TIMEOUT_SECONDS`,
+`ATLAS_LLM_COST_CAP_USD`, `ATLAS_LLM_MAX_OUTPUT_TOKENS`, and
+`ATLAS_LLM_MAX_ATTEMPTS` settings are also supported. Cost estimates use the
+model price table in `atlas.llm.cost`; update it for models with different
+pricing before using them.
+When `data/tickets.csv` exists, the default app loads its valid rows as sample
+documents (`ticket:<id>`); CSV titles and ticket metadata are included in the
+summary prompt. This sample loading is optional and does not replace `/ingest`.
+
 The package also contains support-log generation and triage, and
 `atlas.models` contains validated ticket, document, answer, and agent-run
 models, plus the ticket-store protocol and in-memory implementation.
 `atlas.api` provides an async FastAPI service for bounded, retrying ingestion,
-health checks, and browsing the in-memory corpus.
+health checks, browsing the in-memory corpus, and ticket summarization.
 
 ## Requirements and setup
 
@@ -51,6 +67,23 @@ uv sync --locked --group dev
 `uv.lock` pins the resolved dependency versions so contributors can reproduce
 the environment with the same command.
 
+## Web client
+
+The React client in `web/` includes the Day 7 interactive Ask Atlas chat panel;
+the existing `frontend/` demo remains unchanged. From `web/`, run
+`npm install` followed by `npm run dev` to start the Vite app.
+
+The chat panel uses a controlled, validated input and keeps the conversation,
+loading state, and send errors in the reusable `useChat` hook. Messages appear
+optimistically while sending; on failure the pending message is removed, an
+error is shown, and the draft remains available for retry. In-flight sends are
+aborted when the panel unmounts. The default sender returns a simulated local
+reply; the chat is not connected to the backend yet.
+
+Use `npm run build` for a TypeScript check and production build, or `npm test`
+for the component and chat behavior tests. See [web/README.md](web/README.md)
+for the component library and design-token overview.
+
 ## Run
 
 Display the installed project version:
@@ -65,6 +98,17 @@ Generate and triage a sample support log:
 uv run python -m atlas.ingest.generate_log_file support.log --lines 50000 --seed 7
 uv run python -m atlas.ingest.log_triage support.log --top 10
 ```
+
+Generate the Day 3 data and API plumbing lesson fixtures (standard library
+only; writes to `data/` beside the script):
+
+```powershell
+python generate_sample_data.py
+```
+
+Use `--output-dir` to choose another destination, or `--seed` to change the
+random sample values. The generated `data/kb/` and `data/tickets.csv` can be
+loaded by the Markdown and CSV ingestion sources.
 
 ## Quality checks
 
@@ -128,6 +172,20 @@ returns the stored corpus with `limit` and `offset` pagination.
 
 FastAPI publishes the interactive OpenAPI UI at `/docs` and its JSON schema
 at `/openapi.json`.
+
+Summarize a ticket by supplying text:
+
+```powershell
+curl.exe -X POST http://localhost:8000/summarize `
+  -H "Content-Type: application/json" `
+  -d '{"text":"VPN disconnects every ten minutes after the latest update, blocking finance month-end close."}'
+```
+
+You can also pass a `document_id` from the ingested corpus instead. The request
+must contain exactly one of `text` or `document_id`. Invalid model output
+returns HTTP 502, a timed-out model request returns 504, and a request that
+would exceed its cost cap is rejected with 429. Use `uv run pytest` to test
+these failure paths with a fake model and no API calls.
 
 Build and run the locked production container:
 

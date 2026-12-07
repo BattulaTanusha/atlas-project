@@ -1,0 +1,1205 @@
+﻿id,title,priority,category,created_at,closed_at,customer_id,tags
+2013,Teams crashes on start,med,software,2026-01-29,2026-01-29 17:30:14,C-057,outlook
+2017,Printer offline,High,identity,2026/10/18 17:30,2026-10-20 17:30:14,C-010,refund; outlook; wifi
+1763,Laptop fan noise,medium,hardware,2026-04-07T00:30:14Z,2026-04-16 00:30:14,C-039,mfa; teams; refund
+1281,Cannot reset password,med,billing,2026-09-22T17:30:14Z,2026-09-23 17:30:14,C-013,refund; wifi; sso
+1136,Teams crashes on start,Low,identity,2026-01-30,,C-053,mfa
+1732,VPN drops every hour,low,network,2026-09-13 23:30:14,2026-09-19 23:30:14,C-012,invoice; laptop; printer
+1211,Laptop fan noise,low,software,2026-07-10T06:30:14Z,2026-07-16 06:30:14,C-056,sso
+1677,Printer offline, HIGH ,software,,2026-09-02 19:30:14,C-049,wifi; mfa; laptop
+1957,Refund not received,high,identity,2026-10-13T21:30:14Z,,C-002,outlook
+1997,Refund not received,High,billing,2026-04-09T10:30:14Z,2026-04-16 10:30:14,C-049,laptop; outlook; refund
+1328,Laptop fan noise, low,billing,2026-09-04T22:30:14Z,2026-09-06 22:30:14,C-041,vpn; printer; invoice
+1523,VPN drops every hour,medium,billing,2026-09-10T11:30:14Z,,C-037,invoice; printer
+1274,Laptop fan noise, HIGH ,billing,2026-04-28,2026-04-28 23:30:14,C-001,teams; printer
+1759,Invoice mismatch,High,identity,2026-08-15T07:30:14Z,,C-007,teams; wifi
+1083,Invoice mismatch,medium,hardware,2026/04/02 03:30,2026-04-09 03:30:14,C-002,invoice; mfa; teams
+1584,Printer offline, HIGH ,hardware,2026-05-25 06:30:14,2026-06-02 06:30:14,C-022,invoice
+1146,MFA code not arriving,hi,software,2026-02-09T15:30:14Z,,C-044,wifi
+2180,Laptop fan noise,hi,billing,2026-03-26 16:30:14,2026-04-02 16:30:14,C-022,refund; teams; laptop
+1518,VPN drops every hour,high,hardware,2026-11-11T07:30:14Z,2026-11-12 07:30:14,C-008,sso; wifi
+1903,Invoice mismatch, HIGH ,network,2026-10-19 18:30:14,2026-10-24 18:30:14,C-028,sso; laptop; refund
+2053,MFA code not arriving,Low,software,2026-04-01,,C-019,invoice; teams; vpn
+1327,Invoice mismatch, HIGH ,network,2026-06-04,2026-06-13 17:30:14,C-034,outlook
+1956,Laptop fan noise,low,software,2026-07-12,2026-07-20 13:30:14,C-007,outlook
+1891,ok,urgent,billing,2026-08-16T22:30:14Z,2026-08-17 22:30:14,C-003,teams; invoice
+1869,Refund not received,medium,hardware,2026-04-17 13:30:14,,C-040,outlook
+2115,Laptop fan noise,High,network,2026-10-13,,C-003,outlook
+2051,Printer offline,low,network,2026-08-02 17:30:14,,C-025,vpn; invoice
+1036,VPN drops every hour, HIGH ,hardware,2026-08-05T06:30:14Z,2026-08-09 06:30:14,C-053,laptop; invoice
+1609,Invoice mismatch,medium,network,2026-03-24,,C-049,invoice; outlook
+1513,Printer offline,low,network,2026-06-17,2026-06-21 18:30:14,C-036,printer; refund; wifi
+2119,Invoice mismatch,med,hardware,2026-06-20 12:30:14,,C-015,printer
+2034,Refund not received,Medium,identity,2026/11/24 15:30,2026-11-28 15:30:14,C-038,sso; laptop; printer
+1913,Laptop fan noise, HIGH ,identity,2026-08-05T10:30:14Z,,C-005,outlook
+1441,MFA code not arriving,med,network,2026-03-30 04:30:14,,C-013,laptop
+1241,Printer offline,high,billing,2026-09-09,,C-027,laptop; refund; wifi
+2140,Cannot reset password,Low,network,2026-08-18,,C-022,invoice
+2029,Refund not received,medium,network,2026-01-05T12:30:14Z,2026-01-06 12:30:14,C-036,sso; wifi
+1366,Printer offline,High,billing,2026-01-17T11:30:14Z,2026-01-21 11:30:14,C-001,invoice; teams
+1905,Teams crashes on start,urgent,identity,2026-08-15T15:30:14Z,2026-08-23 15:30:14,C-030,invoice
+1675,Teams crashes on start,medium,network,2026-10-13T21:30:14Z,2026-10-21 21:30:14,C-036,invoice; mfa
+1666,Printer offline,Medium,network,2026-03-28 21:30:14,,C-060,sso; laptop
+1725,Printer offline,Low,identity,2026/11/08 07:30,,C-022,mfa; sso
+1185,Printer offline, low,billing,2026-03-22 22:30:14,,C-010,teams; vpn
+1856,Laptop fan noise, low,software,2026/01/16 23:30,2026-01-22 23:30:14,C-018,wifi
+1403,Cannot reset password,low,network,2026/10/03 21:30,2026-10-06 21:30:14,C-050,mfa
+1857,Teams crashes on start,high,network,2026-07-09T20:30:14Z,2026-07-13 20:30:14,C-054,sso; outlook; printer
+2041,Refund not received,med,billing,2026/09/01 01:30,,C-055,mfa
+1726,Laptop fan noise,Low,network,2026-01-11T12:30:14Z,2026-01-15 12:30:14,C-002,printer
+1959,Laptop fan noise, low,billing,2026-02-28 02:30:14,,C-010,printer
+1245,Teams crashes on start, low,network,2026-07-07,2026-07-07 22:30:14,C-052,mfa
+1437,Laptop fan noise,medium,hardware,2026-05-27,,C-024,outlook
+1600,Refund not received,urgent,billing,2026-07-11T22:30:14Z,,C-021,vpn; laptop
+2035,MFA code not arriving,urgent,software,2026-04-19T17:30:14Z,,C-004,printer
+2099,MFA code not arriving,Low,billing,2026-06-06,,C-019,teams; printer; laptop
+1427,MFA code not arriving, low,hardware,2026-09-09,2026-09-14 06:30:14,C-005,wifi; refund; sso
+1510,VPN drops every hour,high,billing,2026-05-13,2026-05-22 13:30:14,C-033,invoice; teams; laptop
+2108,, HIGH ,software,2026/02/26 09:30,,C-002,refund
+1054,Teams crashes on start,Low,software,2026-10-21T14:30:14Z,2026-10-25 14:30:14,C-001,vpn; refund
+1286,Laptop fan noise, HIGH ,software,2026-03-26,2026-03-30 06:30:14,C-056,invoice; sso; laptop
+1820,Printer offline,Low,billing,2026-01-10,2026-01-14 14:30:14,C-044,sso; invoice
+1789,Cannot reset password,hi,network,2026-06-03 11:30:14,,C-002,wifi; teams; outlook
+2106,Teams crashes on start,high,hardware,2026/09/30 14:30,,C-034,laptop; teams
+1359,Cannot reset password,Medium,identity,2026/04/08 08:30,2026-04-16 08:30:14,C-037,wifi; printer
+1612,Laptop fan noise,hi,billing,2026-04-24T09:30:14Z,2026-05-01 09:30:14,C-056,invoice; mfa
+1272,Cannot reset password,high,billing,2026/04/17 13:30,,C-013,printer
+1055,Refund not received,urgent,software,2026-07-15,2026-07-18 12:30:14,C-030,refund; wifi
+1605,Printer offline,High,billing,2026-02-10 04:30:14,,C-042,laptop
+1940,MFA code not arriving,medium,network,2026-08-29,,C-015,mfa; teams; printer
+1611,Invoice mismatch,med,software,2026-05-06T03:30:14Z,,C-036,wifi; teams; printer
+1738,Laptop fan noise,Medium,software,2026-08-07T09:30:14Z,,C-011,teams; invoice; refund
+1926,Laptop fan noise,medium,software,2026-09-01T02:30:14Z,,C-025,vpn; wifi
+1288,VPN drops every hour,High,identity,2026/03/18 18:30,,C-054,sso; refund
+1447,VPN drops every hour,medium,identity,2026-05-28T05:30:14Z,2026-06-02 05:30:14,C-999,refund; wifi; teams
+1190,Printer offline,high,software,2026-09-03 08:30:14,,C-054,laptop
+1947,Laptop fan noise,High,hardware,2026-07-28T20:30:14Z,,C-005,refund; vpn; sso
+1070,Refund not received,med,identity,2026-11-30 07:30:14,2026-12-08 07:30:14,C-015,sso
+2083,Printer offline,urgent,billing,2026-11-22,,C-026,mfa; sso; wifi
+1901,Teams crashes on start,med,software,2026-07-26T03:30:14Z,2026-07-26 03:30:14,C-053,outlook
+1836,Teams crashes on start,med,billing,2026/05/03 22:30,2026-05-04 22:30:14,C-005,printer
+1135,VPN drops every hour,high,hardware,2026/08/19 00:30,,C-007,sso; refund
+1285,Teams crashes on start,medium,identity,2026/01/26 06:30,2026-01-29 06:30:14,C-002,refund; wifi; vpn
+1060,Teams crashes on start,medium,network,2026/08/21 11:30,2026-08-25 11:30:14,C-025,wifi; printer; invoice
+1841,Cannot reset password,med,network,2026-02-23T23:30:14Z,2026-03-03 23:30:14,C-058,printer; outlook; refund
+1685,Refund not received,urgent,software,2026-05-03,,C-017,vpn; mfa; printer
+1814,VPN drops every hour,High,network,2026-01-19T20:30:14Z,,C-012,vpn; wifi; outlook
+1702,Printer offline,Low,network,2026-10-01T19:30:14Z,,C-034,sso
+1219,Teams crashes on start,urgent,identity,2026-09-24 00:30:14,,C-048,laptop; refund; mfa
+1237,Cannot reset password,high,network,2026-01-26 06:30:14,2026-02-03 06:30:14,C-011,refund; teams; invoice
+1222,Teams crashes on start,hi,hardware,2026-06-17 16:30:14,2020-01-01 00:00:00,C-050,sso
+1321,Printer offline,urgent,network,2026-08-21,2026-08-29 17:30:14,C-045,refund
+1200,VPN drops every hour,med,software,2026-07-03,,C-033,refund
+1554,MFA code not arriving, HIGH ,identity,2026-06-12T08:30:14Z,2026-06-15 08:30:14,C-028,refund; wifi
+1035,VPN drops every hour,Medium,hardware,2026-11-20,2026-11-27 23:30:14,C-033,wifi
+2022,VPN drops every hour,Low,identity,2026/03/08 17:30,2026-03-13 17:30:14,C-009,vpn; teams
+1559,Laptop fan noise,Low,network,2026-03-27 20:30:14,2026-03-27 20:30:14,C-008,mfa; vpn
+1204,Printer offline,medium,hardware,2026/05/05 10:30,,C-006,invoice
+1539,Refund not received, low,hardware,2026-08-17,2026-08-21 19:30:14,C-031,mfa; outlook; sso
+1445,Cannot reset password,High,billing,2026/07/09 12:30,,C-017,outlook
+1658,Laptop fan noise, HIGH ,software,2026-04-15,,C-057,mfa
+1014,VPN drops every hour,hi,network,2026-05-09T21:30:14Z,2026-05-15 21:30:14,C-029,wifi
+1045,Printer offline,low,hardware,2026-07-15T19:30:14Z,2026-07-20 19:30:14,C-003,mfa; printer
+1456,Printer offline,low,software,2026-04-16T02:30:14Z,2026-04-24 02:30:14,C-028,teams
+1042,MFA code not arriving,low,hardware,2026-03-21T16:30:14Z,,C-015,mfa; sso
+1794,Teams crashes on start,urgent,network,2026/11/16 13:30,2026-11-24 13:30:14,C-031,wifi
+1360,Printer offline,high,billing,2026-09-07,2026-09-08 22:30:14,C-010,wifi; teams
+1243,Laptop fan noise,high,hardware,2026/10/17 04:30,2026-10-23 04:30:14,C-036,wifi; printer
+1084,VPN drops every hour,urgent,identity,2026-11-09 21:30:14,2026-11-10 21:30:14,C-058,printer; teams; laptop
+1301,Printer offline,high,identity,2026-08-26,2026-08-26 01:30:14,C-021,vpn; refund; invoice
+1664,Teams crashes on start,Medium,software,2026-08-25 13:30:14,,C-008,wifi; refund
+1162,VPN drops every hour,high,software,2026-04-29 12:30:14,2026-05-04 12:30:14,C-044,printer; wifi; refund
+1021,Printer offline,medium,network,2026-06-06T19:30:14Z,,C-007,refund
+1020,VPN drops every hour,high,hardware,2026/08/06 03:30,2026-08-11 03:30:14,C-017,teams
+1698,Teams crashes on start,urgent,network,2026/03/05 18:30,2026-03-14 18:30:14,C-060,laptop; outlook; vpn
+1484,Invoice mismatch,med,network,2026-08-18,,C-052,vpn
+1683,Teams crashes on start,high,hardware,2026-03-01 18:30:14,2026-03-04 18:30:14,C-007,printer; mfa
+1655,VPN drops every hour,Low,network,2026/10/25 05:30,2026-10-29 05:30:14,C-033,refund
+2002,Cannot reset password,hi,software,2026-09-27 16:30:14,,C-005,sso; invoice
+1757,Laptop fan noise, HIGH ,hardware,2026/11/28 12:30,2026-12-06 12:30:14,C-052,sso; vpn; outlook
+1069,VPN drops every hour, HIGH ,network,2026/05/09 13:30,2026-05-13 13:30:14,C-046,teams; refund
+1541,Cannot reset password,hi,network,2026-02-20,2026-02-28 07:30:14,C-060,mfa
+1440,Cannot reset password,High,billing,2026/07/09 09:30,2026-07-16 09:30:14,C-006,wifi; refund
+2077,Teams crashes on start,urgent,software,2026-11-19T02:30:14Z,2026-11-22 02:30:14,C-048,sso; invoice; wifi
+1467,Printer offline,high,network,2026-04-30,2026-05-04 10:30:14,C-011,wifi; teams
+1253,Invoice mismatch,Medium,hardware,2026-06-03 20:30:14,2026-06-10 20:30:14,C-012,wifi; laptop
+1385,Laptop fan noise,urgent,software,2026-09-20T03:30:14Z,2026-09-20 03:30:14,C-044,vpn; laptop
+2033,VPN drops every hour,hi,billing,2026-09-18T07:30:14Z,2026-09-21 07:30:14,C-039,sso
+1603,Invoice mismatch, HIGH ,billing,2026-05-16T01:30:14Z,2026-05-18 01:30:14,C-029,outlook; refund; wifi
+1753,Refund not received,High,software,2026-05-26,2026-05-29 08:30:14,C-005,laptop; printer; wifi
+1483,MFA code not arriving,med,identity,2026-07-20T10:30:14Z,,C-039,refund; invoice
+1769,Refund not received, HIGH ,software,2026-01-08 10:30:14,,C-011,refund; printer; laptop
+1966,VPN drops every hour,hi,billing,2026-05-16 22:30:14,,C-032,refund
+1882,Printer offline,Low,hardware,31/02/2026,2026-06-12 14:30:14,C-024,outlook; printer
+1298,Teams crashes on start,urgent,software,2026-03-26 23:30:14,,C-049,laptop
+1894,Invoice mismatch, HIGH ,hardware,2026/11/09 07:30,2026-11-14 07:30:14,C-037,sso
+1163,Laptop fan noise,medium,network,2026-03-27,2026-04-02 05:30:14,C-022,outlook; teams
+2109,Invoice mismatch,med,billing,2026-06-16T14:30:14Z,2026-06-23 14:30:14,C-053,refund
+1560,Teams crashes on start,medium,identity,2026-08-08,,C-027,laptop; sso; refund
+1795,Refund not received,low,hardware,2026-09-03,2026-09-08 19:30:14,C-025,sso; refund; vpn
+1343,Teams crashes on start,low,billing,2026/05/18 01:30,,C-044,laptop
+1137,Refund not received,low,network,2026-03-20,2026-03-21 04:30:14,C-023,invoice
+2133,Printer offline,Medium,software,2026/05/17 17:30,2026-05-23 17:30:14,C-033,outlook; invoice; wifi
+2105,Teams crashes on start, HIGH ,network,2026/07/12 15:30,,C-020,vpn; outlook
+2072,MFA code not arriving,Low,software,2026/01/11 22:30,2026-01-19 22:30:14,C-013,printer
+1049,Laptop fan noise,high,software,2026/07/07 10:30,,C-047,outlook; sso; vpn
+1867,Laptop fan noise,High,network,2026-11-24T02:30:14Z,2026-11-25 02:30:14,C-006,printer
+1443,Laptop fan noise,low,hardware,2026-10-30T20:30:14Z,2026-11-02 20:30:14,C-007,refund
+1446,VPN drops every hour,high,billing,not a date,,C-035,mfa; refund; sso
+1482,Printer offline,High,identity,2026/05/15 20:30,,C-036,wifi
+1954,Invoice mismatch,hi,network,2026-05-16T00:30:14Z,,C-044,sso; printer
+2113,Cannot reset password,low,network,2026-06-02T22:30:14Z,2026-06-03 22:30:14,C-022,laptop; teams
+1269,Teams crashes on start,Low,hardware,2026/09/05 06:30,,C-012,printer; teams; mfa
+2177,Invoice mismatch,High,software,2026-05-24,2026-06-01 03:30:14,C-019,sso; vpn
+1064,Teams crashes on start,Medium,identity,2026-05-01,2026-05-05 23:30:14,C-031,invoice; wifi; sso
+1068,Laptop fan noise, low,software,2026-07-10T15:30:14Z,,C-006,mfa; invoice
+1806,Cannot reset password, HIGH ,identity,2026-07-21T10:30:14Z,,C-057,sso; wifi
+1265,Refund not received,High,identity,2026-06-28,2026-07-02 03:30:14,C-029,teams; printer
+1065,Invoice mismatch,med,hardware,2026/09/09 07:30,2026-09-16 07:30:14,C-028,outlook
+1234,Cannot reset password,medium,software,2026-03-17 03:30:14,2026-03-17 03:30:14,C-045,vpn; teams
+2102,Refund not received,High,hardware,2026/10/16 11:30,2026-10-22 11:30:14,C-006,vpn
+1766,Laptop fan noise,hi,hardware,2026/11/11 17:30,2026-11-11 17:30:14,C-021,printer
+2028,Laptop fan noise, HIGH ,hardware,2026-04-27 17:30:14,,C-999,teams; refund; invoice
+1878,Laptop fan noise,med,identity,2026-07-17 18:30:14,2026-07-19 18:30:14,C-021,printer; outlook; vpn
+2125,Cannot reset password,High,identity,2026-09-27T01:30:14Z,,C-004,sso
+1579,Refund not received,hi,software,2026-11-24T08:30:14Z,,C-050,refund; outlook; invoice
+1489,MFA code not arriving,Medium,hardware,2026-06-26T01:30:14Z,2026-07-01 01:30:14,C-016,printer; vpn; teams
+2037,Cannot reset password,low,software,2026-10-28T01:30:14Z,,C-027,mfa; printer; vpn
+1673,Laptop fan noise,high,hardware,2026-02-14,2026-02-14 17:30:14,C-051,mfa
+1029,Refund not received,High,software,2026-06-16 12:30:14,2026-06-24 12:30:14,C-016,laptop
+1474,Laptop fan noise, HIGH ,network,2026-06-23T12:30:14Z,,C-030,laptop; invoice
+1700,MFA code not arriving,Medium,network,2026-03-25 20:30:14,2026-03-25 20:30:14,C-032,vpn; invoice; sso
+1414,MFA code not arriving,High,identity,2026-01-24T05:30:14Z,2026-01-31 05:30:14,C-001,teams; mfa
+1695,Printer offline,medium,network,2026/06/11 05:30,2026-06-19 05:30:14,C-007,vpn; laptop; invoice
+1567,Refund not received,medium,hardware,2026/06/18 10:30,,C-024,printer
+1895,Cannot reset password,high,software,2026-10-14 02:30:14,,C-008,sso; laptop
+1896,Printer offline,low,software,2026-09-25 22:30:14,,C-040,invoice; outlook; laptop
+1800,Cannot reset password,hi,billing,2026-08-08 18:30:14,2026-08-15 18:30:14,C-027,laptop; wifi; outlook
+1850,,hi,billing,2026-05-03,,C-046,invoice; teams; wifi
+2023,Teams crashes on start,High,network,2026-07-11,2026-07-19 20:30:14,C-005,invoice; printer
+1964,Printer offline, low,identity,2026-04-08T23:30:14Z,2026-04-11 23:30:14,C-015,sso; laptop
+1423,VPN drops every hour, low,identity,2026/11/19 08:30,,C-052,sso
+1476,Refund not received,high,identity,2026-03-12,2026-03-15 02:30:14,C-008,outlook; printer; refund
+1931,Teams crashes on start,Medium,network,2026/09/24 06:30,2026-10-02 06:30:14,C-004,mfa; teams; outlook
+1296,Laptop fan noise,Low,network,2026-05-06T19:30:14Z,2026-05-10 19:30:14,C-020,laptop; teams; printer
+1262,VPN drops every hour,low,billing,2026-03-28T02:30:14Z,,C-060,printer; laptop; sso
+1201,MFA code not arriving,high,billing,2026-11-29T17:30:14Z,2026-12-04 17:30:14,C-018,sso; teams; outlook
+1080,Cannot reset password,High,identity,2026-10-31,2026-11-05 04:30:14,C-013,outlook
+1188,Printer offline,med,billing,2026-10-19 09:30:14,2026-10-27 09:30:14,C-056,invoice; wifi; outlook
+1312,Printer offline,Medium,hardware,2026-04-22,2026-04-25 02:30:14,C-057,mfa; sso
+1110,Cannot reset password,hi,identity,2026/10/27 14:30,,C-019,mfa
+1313,Laptop fan noise,urgent,hardware,2026-03-31 01:30:14,,C-022,refund
+1007,Laptop fan noise,med,billing,2026-03-12 20:30:14,2026-03-17 20:30:14,C-043,outlook
+1916,Invoice mismatch,Medium,hardware,2026-10-10T16:30:14Z,,C-052,wifi; sso; outlook
+1383,Laptop fan noise,Low,hardware,2026-02-07T17:30:14Z,2026-02-13 17:30:14,C-019,vpn; invoice; outlook
+1130,VPN drops every hour,High,software,2026-01-10,,C-013,wifi; invoice; teams
+1498,Refund not received,low,software,2026-03-11 10:30:14,,C-043,teams
+2039,Refund not received,High,hardware,2026/09/08 21:30,2026-09-15 21:30:14,C-045,laptop
+1571,Refund not received,urgent,billing,2026-06-09T20:30:14Z,,C-021,sso
+1578,MFA code not arriving, low,network,2026-04-28,2026-05-01 02:30:14,C-018,refund; teams
+1845,Refund not received,low,billing,2026-03-03,,C-042,refund; sso; mfa
+1382,Refund not received, HIGH ,network,2026-01-23,2026-01-28 10:30:14,C-010,teams
+1729,Printer offline, HIGH ,identity,2026/05/04 13:30,2026-05-08 13:30:14,C-011,invoice; sso
+1153,Laptop fan noise,High,identity,2026/08/09 21:30,2026-08-11 21:30:14,C-042,mfa; sso; printer
+1908,Printer offline, HIGH ,hardware,2026/07/27 10:30,2026-08-04 10:30:14,C-034,printer
+1020,VPN drops every hour,high,hardware,2026/08/06 03:30,2026-08-11 03:30:14,C-017,teams
+1010,Refund not received,high,identity,2026-04-07,2026-04-08 22:30:14,C-009,mfa; invoice; outlook
+2104,Printer offline,Medium,hardware,2026/08/12 21:30,2026-08-21 21:30:14,C-018,printer
+1829,Laptop fan noise,med,software,2026-03-24,2026-03-26 07:30:14,C-017,laptop; mfa; refund
+1915,Teams crashes on start,High,network,2026-10-16,,C-052,vpn; teams
+2081,Invoice mismatch, HIGH ,billing,2026/08/04 17:30,2026-08-07 17:30:14,C-010,mfa; vpn
+1696,Teams crashes on start,low,network,2026-04-07T18:30:14Z,2026-04-12 18:30:14,C-032,wifi
+1023,Cannot reset password,Medium,billing,2026/03/31 04:30,2026-04-05 04:30:14,C-048,sso
+1223,Printer offline,med,network,2026/02/21 07:30,,C-054,printer; wifi
+1176,Refund not received,med,identity,2026-06-21T22:30:14Z,,C-052,printer
+1195,Refund not received,High,hardware,2026-04-12T23:30:14Z,2026-04-15 23:30:14,C-022,vpn
+2073,Refund not received,med,software,2026/05/27 19:30,2026-05-27 19:30:14,C-013,vpn; wifi; sso
+1750,Invoice mismatch,low,network,2026-10-28 19:30:14,2026-11-02 19:30:14,C-024,invoice
+1365,Invoice mismatch,High,software,2026-03-12,,C-007,mfa
+1693,Refund not received,High,billing,2026-08-10,,C-051,mfa; printer
+1284,Printer offline,med,network,2026-07-23,2026-07-31 06:30:14,C-007,outlook; printer
+1235,VPN drops every hour,urgent,billing,2026-06-25 11:30:14,,C-038,vpn
+1607,Teams crashes on start,med,identity,2026-07-23,,C-001,refund; mfa
+1684,Cannot reset password,medium,software,2026-02-08T05:30:14Z,2026-02-12 05:30:14,C-007,laptop; outlook
+2156,Teams crashes on start,medium,billing,2026-02-28,,C-023,printer
+1299,MFA code not arriving,med,identity,2026-07-31,2026-07-31 11:30:14,C-056,wifi; mfa; outlook
+1844,Printer offline,High,software,2026-02-28T08:30:14Z,2026-03-07 08:30:14,C-023,printer; wifi
+1842,VPN drops every hour,medium,software,2026-11-23T03:30:14Z,2026-11-26 03:30:14,C-009,sso; printer
+1858,Invoice mismatch,Medium,identity,2026-11-01,2026-11-09 07:30:14,C-013,mfa
+1336,Invoice mismatch,high,hardware,2026-02-07 05:30:14,,C-043,printer
+1846,MFA code not arriving,high,network,2026/09/16 17:30,2026-09-22 17:30:14,C-060,vpn
+2162,MFA code not arriving,high,hardware,2026-04-24T02:30:14Z,2026-05-03 02:30:14,C-018,laptop
+1415,VPN drops every hour,hi,network,2026-01-09T10:30:14Z,,C-052,vpn
+1077,Cannot reset password,hi,billing,2026-08-21T09:30:14Z,,C-020,mfa
+2118,Cannot reset password,urgent,billing,2026-11-12 12:30:14,,C-055,laptop; invoice
+1512,Laptop fan noise,urgent,network,2026-06-09T04:30:14Z,2026-06-15 04:30:14,C-058,teams
+1316,Cannot reset password, HIGH ,billing,2026/06/29 05:30,2026-07-04 05:30:14,C-006,printer; invoice
+2090,Laptop fan noise,Medium,identity,2026-07-11,,C-018,outlook
+1880,Laptop fan noise,medium,billing,2026-05-30 23:30:14,2026-06-06 23:30:14,C-032,wifi; sso; refund
+1833,Teams crashes on start,High,software,2026/10/23 11:30,2026-10-27 11:30:14,C-032,invoice
+1304,Laptop fan noise,low,network,2026-09-11,2026-09-14 07:30:14,C-053,invoice; printer
+1817,Refund not received,high,identity,2026-08-30 08:30:14,2026-09-04 08:30:14,C-056,laptop; printer; refund
+1742,Printer offline,hi,hardware,2026/04/04 07:30,2026-04-10 07:30:14,C-042,refund
+1648,Teams crashes on start, low,network,2026/11/06 14:30,,C-058,printer
+1039,MFA code not arriving,urgent,software,2026-11-24T23:30:14Z,,C-003,mfa; wifi; sso
+1649,VPN drops every hour,medium,hardware,2026-02-07T19:30:14Z,2026-02-11 19:30:14,C-060,invoice; vpn; teams
+1417,Cannot reset password, HIGH ,identity,2026-04-05T09:30:14Z,2026-04-06 09:30:14,C-040,printer; wifi; invoice
+1182,MFA code not arriving,med,software,2026-07-22 15:30:14,,C-035,wifi; mfa
+1799,Teams crashes on start,Medium,software,2026-05-22,,C-013,outlook; mfa
+1449,Invoice mismatch,High,billing,2026-11-23,,C-033,refund; mfa; outlook
+1703,Invoice mismatch,High,network,2026/11/22 07:30,2026-11-27 07:30:14,C-012,wifi
+1826,Laptop fan noise,Low,hardware,2026-05-03 23:30:14,,C-008,outlook
+2135,Refund not received,med,software,2026-03-17T04:30:14Z,,C-024,printer
+1332,VPN drops every hour,Low,hardware,2026-05-19 01:30:14,2026-05-22 01:30:14,C-038,laptop
+2010,MFA code not arriving,High,hardware,2026-09-02 03:30:14,,C-021,invoice; mfa
+1123,Refund not received,low,network,2026/03/15 00:30,2026-03-15 00:30:14,C-055,refund; wifi
+1638,MFA code not arriving, HIGH ,identity,2026-09-11 16:30:14,2026-09-16 16:30:14,C-046,printer; invoice; mfa
+1877,Teams crashes on start,med,software,2026-09-14 07:30:14,2026-09-14 07:30:14,C-049,laptop; wifi; invoice
+1421,Teams crashes on start,urgent,hardware,2026-07-31T06:30:14Z,2026-08-04 06:30:14,C-032,teams; printer; mfa
+1782,Invoice mismatch,medium,identity,2026/08/16 18:30,2026-08-20 18:30:14,C-017,printer; teams
+1444,Refund not received, HIGH ,network,2026/07/17 19:30,,C-041,wifi; mfa
+1104,Laptop fan noise,Medium,hardware,2026-08-28 15:30:14,2026-09-03 15:30:14,C-010,mfa
+1411,Printer offline,medium,software,2026/02/09 16:30,,C-032,mfa; vpn; teams
+2126,MFA code not arriving,high,software,2026-04-03 08:30:14,,C-039,sso
+1479,Teams crashes on start, HIGH ,network,2026-04-11T07:30:14Z,,C-005,teams; vpn
+1044,Teams crashes on start,Low,identity,2026-10-17,,C-003,sso; teams
+1516,VPN drops every hour,Medium,hardware,2026-09-20 05:30:14,2026-09-23 05:30:14,C-047,wifi; sso; teams
+1352,Teams crashes on start,urgent,hardware,2026-06-19T11:30:14Z,2026-06-21 11:30:14,C-010,mfa; invoice; vpn
+1651,VPN drops every hour,hi,network,2026-09-15T23:30:14Z,,C-052,mfa; invoice
+1941,Cannot reset password,med,billing,2026-11-23,,C-001,printer; invoice; refund
+2061,Cannot reset password,low,network,2026-03-07,,C-056,outlook
+1706,VPN drops every hour, low,hardware,2026-03-08 17:30:14,2026-03-10 17:30:14,C-032,invoice; vpn; sso
+2003,,med,hardware,2026/08/10 09:30,2026-08-12 09:30:14,C-033,outlook
+1016,Printer offline,Low,hardware,2026/08/15 14:30,2026-08-19 14:30:14,C-008,refund
+1233,Printer offline,low,billing,2026-10-04T13:30:14Z,,C-034,outlook; mfa
+1047,MFA code not arriving,high,hardware,2026-10-16,2026-10-16 05:30:14,C-041,wifi
+1320,Teams crashes on start, HIGH ,network,2026-08-12,,C-018,vpn
+1629,MFA code not arriving,high,identity,2026/08/27 18:30,,C-026,invoice; mfa; printer
+2141,Printer offline,urgent,billing,2026-04-23T01:30:14Z,,C-051,teams; wifi; laptop
+1086,MFA code not arriving,urgent,billing,2026/03/31 11:30,,C-009,sso; vpn
+1191,Refund not received,high,network,2026-03-12T11:30:14Z,,C-021,mfa
+1920,Laptop fan noise,High,software,2026-08-11T12:30:14Z,2026-08-19 12:30:14,C-048,invoice
+1898,Cannot reset password,High,billing,2026-07-05,2026-07-10 14:30:14,C-037,invoice; printer; refund
+1392,Laptop fan noise,low,software,2026/06/04 04:30,,C-043,sso; mfa
+1173,Laptop fan noise,med,network,2026-10-16,,C-999,mfa; refund; sso
+1325,Printer offline,Low,software,2026/04/10 15:30,2026-04-17 15:30:14,C-016,invoice; printer; wifi
+1033,ok,hi,network,2026/05/27 05:30,2026-05-29 05:30:14,C-057,sso; mfa
+1297,Laptop fan noise,urgent,software,2026-10-24,2026-10-25 03:30:14,C-030,invoice; wifi
+1958,Refund not received,high,billing,2026-07-14 17:30:14,2026-07-22 17:30:14,C-032,wifi; invoice; printer
+1688,Refund not received,urgent,hardware,2026-10-16 15:30:14,,C-999,teams; laptop
+1034,MFA code not arriving,medium,billing,2026-09-08T11:30:14Z,2026-09-16 11:30:14,C-023,wifi; printer
+1781,Laptop fan noise,med,identity,2026-01-07 05:30:14,,C-035,printer; invoice
+1439,Refund not received,urgent,network,2026-05-27 02:30:14,,C-007,invoice; printer; mfa
+1508,Refund not received,Low,software,2026-04-02T01:30:14Z,2026-04-05 01:30:14,C-033,mfa
+1519,Invoice mismatch,medium,network,2026/08/30 03:30,,C-021,invoice; laptop
+1549,Invoice mismatch,medium,identity,2026-04-28 05:30:14,2026-04-28 05:30:14,C-054,teams; invoice
+1861,VPN drops every hour, HIGH ,identity,2026-01-26 08:30:14,2026-01-29 08:30:14,C-025,sso
+1322,Teams crashes on start,Medium,billing,2026-02-25,2026-03-03 00:30:14,C-035,invoice; sso
+1772,MFA code not arriving,hi,network,2026-01-11,,C-039,outlook
+1111,Teams crashes on start, HIGH ,hardware,2026-10-27,,C-058,sso; laptop
+1755,Teams crashes on start,Medium,software,2026-04-01T12:30:14Z,,C-006,outlook
+1918,VPN drops every hour, HIGH ,software,2026-01-06,,C-057,sso; invoice; refund
+1371,Cannot reset password,High,hardware,2026-01-30T16:30:14Z,,C-016,teams
+1979,Cannot reset password,Medium,hardware,2026/05/21 09:30,,C-058,teams; vpn; laptop
+1619,Invoice mismatch,High,software,2026-03-10 04:30:14,2026-03-14 04:30:14,C-027,vpn
+2094,MFA code not arriving,Medium,identity,2026/02/25 11:30,2026-02-26 11:30:14,C-038,laptop; printer; invoice
+1398,VPN drops every hour,high,software,2026/07/12 17:30,2026-07-19 17:30:14,C-008,mfa; laptop
+1090,Invoice mismatch,low,network,2026-04-08,,C-019,teams; laptop
+1951,Invoice mismatch,high,software,2026-10-30,,C-015,wifi
+1277,VPN drops every hour,hi,identity,2026/06/07 17:30,,C-045,sso
+1290,Refund not received,medium,software,2026/01/15 08:30,2026-01-20 08:30:14,C-025,printer; vpn
+1893,MFA code not arriving,High,network,2026-10-17T09:30:14Z,,C-036,mfa; printer; wifi
+1713,Cannot reset password,Low,identity,2026/07/25 17:30,,C-022,teams
+1206,Printer offline,low,billing,2026-02-08 14:30:14,,C-008,mfa; printer
+2066,MFA code not arriving,high,identity,2026-04-10,,C-035,outlook; sso
+1143,Teams crashes on start,urgent,billing,2026-10-09,2026-10-11 03:30:14,C-013,wifi
+1949,Cannot reset password, HIGH ,software,2026-11-28T08:30:14Z,,C-028,vpn
+2176,Invoice mismatch, HIGH ,billing,2026-08-04T11:30:14Z,,C-014,sso; printer
+1767,Invoice mismatch,high,identity,2026-01-17,2026-01-21 03:30:14,C-048,vpn; teams; laptop
+1013,Printer offline, HIGH ,software,2026-11-28 05:30:14,2026-12-03 05:30:14,C-030,outlook; invoice; teams
+2134,Invoice mismatch,urgent,identity,2026-07-11 00:30:14,2026-07-13 00:30:14,C-007,laptop; outlook; printer
+1705,Printer offline,High,identity,2026/09/06 08:30,2026-09-09 08:30:14,C-007,printer
+1910,Invoice mismatch,medium,hardware,2026-08-31T22:30:14Z,2026-08-31 22:30:14,C-043,refund; sso
+1151,Cannot reset password,Low,hardware,2026-05-13 17:30:14,,C-017,invoice; teams
+1388,Laptop fan noise,medium,network,2026-04-13T17:30:14Z,,C-018,refund; outlook; invoice
+1298,Teams crashes on start,high,software,2026-03-26 23:30:14,,C-049,laptop
+1172,Invoice mismatch, HIGH ,network,2026/02/23 06:30,2026-03-02 06:30:14,C-001,wifi
+1785,MFA code not arriving,low,network,2026-02-25 12:30:14,2026-03-06 12:30:14,C-013,laptop; wifi; outlook
+2127,Refund not received,urgent,hardware,2026-11-02T17:30:14Z,2026-11-07 17:30:14,C-034,teams; invoice; printer
+1502,VPN drops every hour,High,network,2026-08-11,,C-058,sso; mfa; laptop
+2000,Cannot reset password,Low,hardware,2026-04-10T20:30:14Z,,C-035,wifi; refund; teams
+1308,Invoice mismatch,low,identity,2026-01-15,2026-01-23 05:30:14,C-039,sso; teams
+1323,Laptop fan noise, low,network,2026-05-15T21:30:14Z,,C-039,laptop; invoice; mfa
+1900,Laptop fan noise,medium,network,2026-02-27,,C-019,refund; wifi
+1593,Cannot reset password,high,identity,2026-10-25,,C-043,laptop; wifi
+2086,MFA code not arriving,med,network,2026-01-08T04:30:14Z,2026-01-10 04:30:14,C-039,printer
+1295,Invoice mismatch,medium,identity,2026-06-17T18:30:14Z,2026-06-20 18:30:14,C-014,refund
+1751,Teams crashes on start,low,network,2026-03-02 01:30:14,,C-035,outlook; printer
+1524,Laptop fan noise,medium,billing,2026-03-29T15:30:14Z,,C-018,teams
+1939,Invoice mismatch, HIGH ,software,2026/01/14 23:30,,C-043,wifi
+1389,Teams crashes on start, low,network,2026-10-22,2026-10-28 01:30:14,C-029,vpn
+1395,MFA code not arriving,Low,hardware,2026-07-06 05:30:14,,C-050,teams; outlook; laptop
+1715,Refund not received,High,hardware,2026-01-07T17:30:14Z,2026-01-07 17:30:14,C-011,outlook; sso
+2067,Teams crashes on start,urgent,billing,2026-03-23T04:30:14Z,2026-03-29 04:30:14,C-014,invoice; mfa
+1994,Printer offline,medium,hardware,2026/05/06 15:30,,C-056,mfa; wifi
+1537,Printer offline, HIGH ,hardware,2026-10-10 16:30:14,2026-10-19 16:30:14,C-024,wifi; sso
+1885,Teams crashes on start,med,identity,2026-03-14T05:30:14Z,2026-03-23 05:30:14,C-015,teams; printer
+1097,MFA code not arriving,High,billing,2026-11-13T18:30:14Z,2026-11-14 18:30:14,C-041,wifi; sso; invoice
+1075,VPN drops every hour,high,identity,2026/05/03 11:30,,C-057,invoice; wifi; laptop
+1533,Laptop fan noise,hi,billing,2026-08-26T17:30:14Z,2026-08-28 17:30:14,C-017,vpn; mfa
+1150,Printer offline,low,hardware,2026/03/13 09:30,,C-048,mfa; sso
+1704,Invoice mismatch,Medium,hardware,2026-03-30T18:30:14Z,,C-010,teams; refund; outlook
+2130,MFA code not arriving,urgent,identity,2026-11-18 08:30:14,,C-015,outlook; teams; vpn
+1818,Teams crashes on start, HIGH ,software,2026-04-04 13:30:14,2026-04-05 13:30:14,C-035,invoice
+1217,VPN drops every hour,high,network,2026-09-28,2026-10-01 17:30:14,C-023,sso; wifi; vpn
+1657,Laptop fan noise, HIGH ,hardware,2026/04/19 13:30,2026-04-24 13:30:14,C-044,teams
+1344,MFA code not arriving,low,hardware,2026-06-28,,C-013,vpn
+1754,Refund not received,med,identity,2026-09-18T07:30:14Z,,C-060,outlook; laptop; printer
+2087,Printer offline,high,billing,2026-04-09T22:30:14Z,2026-04-09 22:30:14,C-008,invoice; sso
+1860,VPN drops every hour,Medium,software,2026-02-18,2026-02-26 08:30:14,C-003,sso; invoice
+1282,ok,medium,network,2026-05-22 14:30:14,2026-05-25 14:30:14,C-045,mfa; refund; laptop
+1897,Printer offline, low,network,not a date,,C-044,teams; outlook; wifi
+1790,MFA code not arriving,low,hardware,2026-05-25,,C-047,teams; invoice
+2148,Refund not received,urgent,billing,2026/08/04 06:30,,C-039,invoice; printer
+1349,Refund not received,hi,hardware,2026-02-15T10:30:14Z,,C-035,sso
+1553,VPN drops every hour,med,network,2026-03-12T20:30:14Z,,C-053,vpn; laptop; teams
+1156,MFA code not arriving,high,network,2026-05-29,,C-051,outlook
+1633,Invoice mismatch,high,hardware,2026-09-01 04:30:14,2026-09-10 04:30:14,C-034,sso
+1602,Laptop fan noise,Medium,identity,2026-04-21T03:30:14Z,,C-021,invoice
+1942,Printer offline, HIGH ,identity,2026-06-12,,C-032,refund; wifi
+1221,MFA code not arriving,Low,billing,2026-06-13 02:30:14,2026-06-21 02:30:14,C-060,sso; mfa
+1653,Printer offline, HIGH ,billing,2026-04-19T17:30:14Z,,C-055,laptop; printer; vpn
+1902,VPN drops every hour,Low,billing,2026-06-14T07:30:14Z,2026-06-15 07:30:14,C-042,laptop; wifi; invoice
+1207,VPN drops every hour,urgent,network,2026/05/18 15:30,,C-029,vpn; outlook; sso
+2095,MFA code not arriving,urgent,software,2026-10-02,,C-028,teams
+2074,MFA code not arriving,medium,identity,2026/02/12 11:30,2026-02-19 11:30:14,C-027,outlook; invoice
+1041,Invoice mismatch,low,billing,2026-11-21T01:30:14Z,2026-11-21 01:30:14,C-060,wifi; invoice
+1113,Printer offline,Medium,identity,2026-09-08,,C-008,vpn; printer; refund
+2164,Laptop fan noise,urgent,network,2026-01-09T20:30:14Z,2026-01-09 20:30:14,C-006,wifi
+2018,Cannot reset password,high,software,2026-06-12T10:30:14Z,2026-06-18 10:30:14,C-013,outlook; teams; invoice
+1303,VPN drops every hour,high,hardware,2026-01-27,2026-02-03 21:30:14,C-004,teams; printer
+1073,Invoice mismatch,Medium,hardware,2026-10-25T00:30:14Z,2026-11-03 00:30:14,C-051,vpn; teams; laptop
+2045,Printer offline,High,billing,2026/10/08 15:30,2026-10-12 15:30:14,C-057,wifi; refund; laptop
+1531,Invoice mismatch,urgent,software,2026-06-02 13:30:14,,C-029,vpn; wifi
+2179,Laptop fan noise,low,software,2026-10-21T01:30:14Z,,C-019,outlook; teams
+1550,Invoice mismatch, low,network,2026/04/24 23:30,2026-04-24 23:30:14,C-033,vpn
+2152,Refund not received,Low,billing,2026/06/14 12:30,2026-06-21 12:30:14,C-037,wifi; vpn
+1665,Cannot reset password,hi,software,2026-04-26T01:30:14Z,2026-05-02 01:30:14,C-033,mfa; vpn
+1105,VPN drops every hour, low,hardware,2026-11-08 16:30:14,,C-025,refund; outlook; laptop
+1132,Printer offline,Medium,hardware,2026-10-10 13:30:14,2026-10-15 13:30:14,C-023,laptop; vpn
+1193,Laptop fan noise, low,network,2026/03/28 21:30,2026-03-31 21:30:14,C-046,vpn
+1676,VPN drops every hour,Medium,hardware,2026-09-28,2026-10-03 08:30:14,C-029,laptop
+2018,Cannot reset password, HIGH ,software,2026-06-12T10:30:14Z,2026-06-18 10:30:14,C-013,outlook; teams; invoice
+2075,VPN drops every hour,medium,software,2026-05-28,2026-06-05 03:30:14,C-048,refund; mfa; invoice
+1459,MFA code not arriving,Medium,identity,2026-08-02T20:30:14Z,2026-08-05 20:30:14,C-024,printer; invoice; refund
+1890,Laptop fan noise, low,software,2026-07-11 11:30:14,2026-07-20 11:30:14,C-059,laptop; invoice
+1347,Refund not received,Medium,billing,2026-08-09T19:30:14Z,2026-08-12 19:30:14,C-057,vpn
+1505,ok, HIGH ,identity,2026-02-16,2026-02-21 12:30:14,C-027,mfa; teams; outlook
+1495,Printer offline, low,network,2026-08-06 03:30:14,2026-08-14 03:30:14,C-030,teams; invoice; vpn
+1594,Teams crashes on start,low,network,2026-08-17 19:30:14,,C-047,mfa; laptop
+1194,Printer offline, HIGH ,billing,2026-09-11 02:30:14,2026-09-20 02:30:14,C-060,vpn; wifi
+1363,Invoice mismatch,hi,network,2026-10-07T08:30:14Z,2026-10-16 08:30:14,C-010,vpn; invoice
+1319,Cannot reset password,low,hardware,2026/02/27 05:30,,C-059,printer
+2172,Teams crashes on start,med,network,2026/01/16 10:30,,C-007,invoice
+1744a,MFA code not arriving, low,identity,2026-05-03T06:30:14Z,2026-05-05 06:30:14,C-015,mfa
+1784,Refund not received,low,network,2026-03-28 05:30:14,2026-04-05 05:30:14,C-021,teams
+1808,MFA code not arriving, HIGH ,identity,2026-03-28 06:30:14,2026-03-29 06:30:14,C-015,vpn
+2111,Cannot reset password,low,identity,2026-11-27,,C-021,teams; invoice; sso
+1196,Refund not received, HIGH ,hardware,2026/08/29 11:30,2026-08-31 11:30:14,C-027,sso
+1599,Invoice mismatch, low,identity,2026-03-16,,C-037,laptop
+1368,Cannot reset password,high,billing,2026-08-21 02:30:14,,C-032,printer; wifi; outlook
+1227,Printer offline,high,billing,2026/05/13 17:30,2026-05-19 17:30:14,C-029,sso; outlook
+1155,Printer offline,hi,hardware,2026-08-26,2026-08-30 18:30:14,C-031,invoice; wifi
+1192,Refund not received,medium,hardware,2026-06-30,2026-07-01 15:30:14,C-025,printer
+1776,Invoice mismatch,high,software,2026/11/08 23:30,,C-005,wifi
+1184,Teams crashes on start,medium,software,2026-10-14,,C-026,sso; mfa; vpn
+1293,Cannot reset password,medium,hardware,2026-10-13T03:30:14Z,,C-056,wifi
+1460,Invoice mismatch,urgent,network,2026-05-28 05:30:14,,C-033,invoice
+1694,Invoice mismatch,hi,software,2026-11-19 18:30:14,,C-045,mfa; wifi
+2068,MFA code not arriving,medium,billing,2026-06-25T10:30:14Z,,C-021,printer; laptop; sso
+1617,MFA code not arriving,low,software,2026-08-19,2026-08-25 23:30:14,C-054,teams
+1101,Laptop fan noise, HIGH ,hardware,2026-02-09,,C-011,sso; wifi; outlook
+1375,Refund not received,Low,network,2026-02-24,2026-03-02 03:30:14,C-022,laptop
+1236,Teams crashes on start, low,software,2026-08-22T04:30:14Z,2026-08-30 04:30:14,C-037,invoice
+2052,Printer offline,hi,hardware,2026/04/21 14:30,2026-04-21 14:30:14,C-028,vpn
+1478,MFA code not arriving,medium,software,2026/03/13 02:30,2026-03-20 02:30:14,C-050,printer; vpn; wifi
+1720,Cannot reset password,hi,network,2026-08-27,,C-036,printer; mfa
+1639,VPN drops every hour,low,hardware,2026-07-04 15:30:14,,C-003,laptop; teams
+1381,VPN drops every hour, low,network,2026/05/27 11:30,,C-029,outlook; sso
+1119,Refund not received,High,network,2026-11-23T02:30:14Z,,C-056,laptop; invoice; teams
+1172,Invoice mismatch,high,network,2026/02/23 06:30,2026-03-02 06:30:14,C-001,wifi
+1824,MFA code not arriving,Low,network,2026-09-09 07:30:14,2026-09-14 07:30:14,C-003,refund; outlook
+1967,Printer offline,High,identity,2026/02/02 19:30,,C-045,printer
+2143,MFA code not arriving, low,identity,2026-07-06 12:30:14,2026-07-12 12:30:14,C-048,invoice; laptop
+1707,Cannot reset password,Medium,identity,2026-06-14,,C-034,sso; invoice
+1886,Teams crashes on start,low,network,2026-11-28 10:30:14,,C-046,refund; teams; laptop
+1422,Invoice mismatch,low,billing,2026/11/27 07:30,2026-11-28 07:30:14,C-027,teams; mfa; wifi
+2132,Laptop fan noise,high,network,2026-04-03T11:30:14Z,,C-047,laptop
+1247,MFA code not arriving, low,software,2026-05-25T22:30:14Z,2026-05-31 22:30:14,C-020,outlook; mfa
+1425,Refund not received,Low,hardware,2026-04-18,,C-052,vpn
+1809,,low,hardware,2026-06-18 07:30:14,,C-046,vpn; outlook; sso
+1507,Teams crashes on start, HIGH ,billing,2026/08/23 15:30,2026-08-31 15:30:14,C-054,teams; refund
+1944,VPN drops every hour,Medium,identity,2026-05-31,,C-031,sso; teams
+2046,MFA code not arriving,Medium,network,2026-10-26 03:30:14,2026-10-30 03:30:14,C-053,sso; wifi; mfa
+1471,Refund not received,Low,billing,2026-01-16T07:30:14Z,,C-001,teams
+1092,MFA code not arriving,urgent,identity,2026-07-08T15:30:14Z,2026-07-09 15:30:14,C-042,refund
+1624,Teams crashes on start, low,billing,2026-10-09,2026-10-12 20:30:14,C-012,invoice; vpn; laptop
+1582,Laptop fan noise,High,software,2026/03/10 22:30,,C-008,laptop; outlook
+1644,Refund not received,Medium,billing,2026-02-02 20:30:14,2026-02-06 20:30:14,C-042,vpn; printer; teams
+1346,VPN drops every hour,low,network,2026/02/18 12:30,2026-02-23 12:30:14,C-037,vpn; laptop
+1473,Teams crashes on start,hi,billing,2026-08-04T10:30:14Z,2026-08-12 10:30:14,C-058,mfa
+1690,Invoice mismatch, HIGH ,software,2026/11/13 03:30,,C-023,printer; vpn
+2016,Refund not received, low,network,2026-05-30T03:30:14Z,,C-009,laptop; refund; invoice
+1529,Invoice mismatch,low,software,2026/10/27 13:30,2026-11-01 13:30:14,C-050,laptop; refund; printer
+1721,VPN drops every hour,Low,network,2026-07-04 01:30:14,,C-002,teams
+1275,Printer offline,low,billing,2026/02/13 03:30,2026-02-21 03:30:14,C-035,sso; invoice; wifi
+1107,Refund not received,hi,billing,2026/11/28 14:30,,C-054,refund
+1012,Invoice mismatch, low,identity,2026-08-04 05:30:14,2026-08-06 05:30:14,C-032,sso; laptop; outlook
+1198,VPN drops every hour, low,identity,2026/10/03 05:30,,C-054,wifi; laptop
+1875,Cannot reset password,High,software,2026-02-17 02:30:14,,C-042,wifi; outlook; refund
+1870,Laptop fan noise,medium,billing,2026-02-26T11:30:14Z,,C-031,refund
+1115,Refund not received,hi,identity,2026-05-29 23:30:14,,C-019,laptop; teams; printer
+1976,Laptop fan noise,high,hardware,2026/03/06 00:30,2026-03-06 00:30:14,C-060,vpn; printer
+1998,MFA code not arriving,med,hardware,2026/02/07 08:30,2026-02-15 08:30:14,C-017,teams; vpn
+2057,VPN drops every hour, low,software,2026-07-12 10:30:14,2026-07-14 10:30:14,C-055,teams; outlook
+1917,Laptop fan noise,low,network,2026-11-10T15:30:14Z,2026-11-14 15:30:14,C-017,refund
+1216,Teams crashes on start, low,software,2026-11-12 13:30:14,,C-040,laptop
+1830,Teams crashes on start,low,identity,2026-02-15T01:30:14Z,,C-011,refund; printer
+1793,Teams crashes on start, low,billing,2026-06-28 20:30:14,,C-029,printer; outlook
+1504,VPN drops every hour,med,network,2026/07/13 20:30,,C-056,wifi
+1239,Cannot reset password,medium,identity,2026/07/16 13:30,2026-07-25 13:30:14,C-040,vpn; teams
+1408,Invoice mismatch,medium,hardware,2026-03-04 15:30:14,2026-03-10 15:30:14,C-059,laptop
+1488,VPN drops every hour, low,billing,2026-07-08T06:30:14Z,,C-053,vpn; sso; outlook
+1018,VPN drops every hour,low,hardware,2026-08-16 17:30:14,2026-08-24 17:30:14,C-045,outlook; printer
+1628,Invoice mismatch,Medium,billing,2026-09-01T22:30:14Z,2026-09-10 22:30:14,C-046,wifi; laptop; teams
+1404,VPN drops every hour,Low,network,2026-07-18 03:30:14,2026-07-22 03:30:14,C-023,invoice
+1683,Teams crashes on start,Medium,hardware,2026-03-01 18:30:14,2026-03-04 18:30:14,C-007,printer; mfa
+1912,Invoice mismatch,high,network,2026-05-07,2026-05-07 05:30:14,C-056,sso; wifi
+1116,Teams crashes on start,Low,billing,2026/11/29 10:30,2026-12-01 10:30:14,C-033,vpn; sso
+1656,Laptop fan noise,urgent,identity,2026-09-30 03:30:14,,C-004,wifi; sso
+1796,Teams crashes on start, HIGH ,hardware,2026-01-13,2026-01-18 16:30:14,C-021,invoice; refund; vpn
+1889,Refund not received,low,software,2026-03-05T12:30:14Z,,C-017,sso; printer
+2091,Cannot reset password,hi,billing,2026-11-19,2026-11-27 17:30:14,C-052,laptop; sso; vpn
+1499,Laptop fan noise, HIGH ,network,2026-05-20 16:30:14,,C-056,printer; vpn; outlook
+1434,Printer offline, low,hardware,2026-05-16,2026-05-19 02:30:14,C-040,mfa
+1574,Cannot reset password,medium,hardware,2026-05-20T09:30:14Z,,C-044,teams
+1914,VPN drops every hour,High,hardware,2026-10-20T03:30:14Z,2026-10-22 03:30:14,C-005,sso
+1129,,medium,identity,2026-11-14 09:30:14,2026-11-23 09:30:14,C-002,sso
+1457,Invoice mismatch,Medium,hardware,2026-07-23,2026-07-27 15:30:14,C-044,vpn
+1825,Cannot reset password, low,network,2026-11-20T14:30:14Z,2026-11-25 14:30:14,C-013,wifi; laptop; refund
+1853,Printer offline,High,network,2026-05-27 18:30:14,,C-026,printer
+1102,Invoice mismatch,urgent,identity,2026-05-17 18:30:14,,C-059,printer; vpn
+1043,Laptop fan noise,high,network,2026-05-06,,C-028,vpn
+1134,Invoice mismatch,High,software,2026-03-10,2026-03-10 06:30:14,C-011,vpn; outlook
+1149,Printer offline,High,software,2026/07/24 16:30,2026-07-27 16:30:14,C-035,refund
+1364,Cannot reset password,High,software,2026-05-12T14:30:14Z,2026-05-16 14:30:14,C-015,teams
+1189,MFA code not arriving, HIGH ,billing,2026-07-21T23:30:14Z,2026-07-22 23:30:14,C-024,mfa
+1522,VPN drops every hour,low,software,2026-05-11T17:30:14Z,,C-032,invoice
+1511,VPN drops every hour, low,identity,2026-09-10,,C-044,printer; mfa
+2026,VPN drops every hour,hi,identity,2026-02-15,,C-048,teams; wifi
+1981,Invoice mismatch,Low,billing,2026/08/22 16:30,,C-033,refund; teams
+1139,Laptop fan noise,low,software,2026-01-12 02:30:14,,C-023,printer; outlook; sso
+1934,MFA code not arriving,Low,software,2026/06/20 05:30,2026-06-20 05:30:14,C-012,printer; mfa; laptop
+1165,Printer offline,hi,billing,2026-06-12 17:30:14,,C-022,printer
+1950,Refund not received,medium,hardware,2026-07-24 03:30:14,2026-08-02 03:30:14,C-018,wifi; outlook
+1921,Refund not received, low,network,2026-04-13,,C-055,vpn
+1670,Refund not received, low,billing,2026-05-22,2026-05-31 03:30:14,C-025,mfa
+1906,Laptop fan noise,hi,software,2026-03-08 12:30:14,,C-030,refund; vpn; outlook
+1380,Teams crashes on start,medium,hardware,2026/03/11 14:30,2026-03-15 14:30:14,C-034,vpn; refund; outlook
+1348,Cannot reset password,high,identity,2026-08-29 20:30:14,,C-053,refund; sso; vpn
+1566,MFA code not arriving,low,hardware,2026-07-25,,C-026,vpn; laptop; refund
+1686,MFA code not arriving,urgent,hardware,2026-08-04 23:30:14,,C-047,laptop; teams; vpn
+1355,VPN drops every hour,med,network,2026-03-06T07:30:14Z,2026-03-11 07:30:14,C-032,laptop; outlook
+1788,Invoice mismatch,hi,identity,2026-03-22T16:30:14Z,,C-026,refund
+1094,Invoice mismatch,High,hardware,2026-08-24T14:30:14Z,,C-029,laptop; vpn; wifi
+1530,Refund not received,High,network,2026-05-08T12:30:14Z,,C-052,laptop; vpn; sso
+1170,Refund not received,Low,software,2026-02-13 13:30:14,2026-02-13 13:30:14,C-053,invoice
+1733,Teams crashes on start,High,hardware,2026-11-02,,C-022,sso; refund; outlook
+1399,Invoice mismatch,hi,software,2026-01-11T23:30:14Z,,C-019,outlook; vpn; mfa
+1339,Invoice mismatch,Medium,software,2026-03-13 09:30:14,,C-060,laptop; outlook; printer
+1637,Cannot reset password,Low,network,2026/10/31 22:30,2026-10-31 22:30:14,C-036,invoice
+1975,Printer offline,medium,identity,2026/07/18 20:30,,C-012,printer
+2101,VPN drops every hour, low,network,2026-01-29 17:30:14,2026-02-06 17:30:14,C-003,laptop; outlook
+1708,Cannot reset password,med,network,2026-07-19,2026-07-28 22:30:14,C-047,invoice
+1161,Refund not received,Low,billing,2026-01-27,2026-02-01 10:30:14,C-054,printer; invoice
+1888,Teams crashes on start,hi,network,2026-11-20T07:30:14Z,,C-030,printer; sso
+1627,Invoice mismatch, HIGH ,software,2026-04-06T01:30:14Z,,C-052,vpn; wifi; laptop
+2116,Invoice mismatch,low,billing,2026-05-02,2026-05-03 07:30:14,C-040,invoice
+2024,Teams crashes on start, HIGH ,identity,2026-06-12,2026-06-19 11:30:14,C-040,vpn; printer; refund
+2071,Teams crashes on start,med,network,2026-03-16,2026-03-18 20:30:14,C-034,vpn; printer; sso
+1779,Laptop fan noise,med,hardware,2026/01/10 19:30,,C-004,mfa; outlook
+1777,VPN drops every hour,High,software,2026-10-07 00:30:14,2026-10-14 00:30:14,C-014,sso
+1623,Cannot reset password,low,billing,2026-07-24,2026-07-24 15:30:14,C-039,wifi
+1317,VPN drops every hour,high,identity,2026-06-12T08:30:14Z,2026-06-15 08:30:14,C-037,wifi; vpn
+1051,Invoice mismatch,med,hardware,2026-04-12 16:30:14,2026-04-12 16:30:14,C-030,outlook
+1661,MFA code not arriving,High,identity,2026-11-27T07:30:14Z,,C-030,vpn; invoice; refund
+1948,Invoice mismatch,urgent,billing,2026-04-15T03:30:14Z,,C-034,printer
+1943,Refund not received,High,billing,2026/04/30 02:30,,C-036,wifi; teams
+1487,,medium,hardware,2026-08-05,,C-040,invoice; teams
+1865,Invoice mismatch,urgent,billing,2026-03-18 15:30:14,,C-008,printer
+1601,Laptop fan noise, HIGH ,hardware,2026-07-23 05:30:14,2026-08-01 05:30:14,C-051,invoice; refund; teams
+1758,MFA code not arriving,urgent,identity,2026-01-27T22:30:14Z,2026-01-27 22:30:14,C-038,refund
+1357,VPN drops every hour, HIGH ,hardware,2026-08-23,,C-029,mfa; printer
+1991,Laptop fan noise,urgent,network,2026/10/22 13:30,2026-10-30 13:30:14,C-038,wifi; sso
+1224,Laptop fan noise,Medium,hardware,2026-03-09,,C-009,mfa; laptop; wifi
+1429,MFA code not arriving,High,identity,2026/07/06 09:30,,C-040,sso; laptop; invoice
+2087,Printer offline,urgent,billing,2026-04-09T22:30:14Z,2026-04-09 22:30:14,C-008,invoice; sso
+2139,MFA code not arriving,low,identity,2026/11/10 10:30,2026-11-14 10:30:14,C-045,mfa; vpn
+2093,MFA code not arriving,High,hardware,2026-04-08T02:30:14Z,,C-030,vpn; laptop; wifi
+1555,MFA code not arriving,High,identity,2026/07/30 19:30,2026-08-02 19:30:14,C-006,laptop; printer; outlook
+1247,MFA code not arriving,high,software,2026-05-25T22:30:14Z,2026-05-31 22:30:14,C-020,outlook; mfa
+1626,Teams crashes on start,urgent,hardware,2026-05-26T06:30:14Z,2026-06-03 06:30:14,C-027,laptop; mfa; invoice
+1558,Refund not received,urgent,network,2026/10/10 12:30,,C-009,wifi
+1632,Refund not received,med,hardware,2026-05-30,,C-039,sso; outlook
+1636,Refund not received,Medium,software,2026-07-24 02:30:14,2026-07-25 02:30:14,C-016,laptop; mfa
+1797,Printer offline,hi,billing,2026-09-15,,C-025,teams
+1246,Laptop fan noise,low,billing,2026/09/25 07:30,2026-10-03 07:30:14,C-054,sso
+1562,VPN drops every hour, HIGH ,network,2026-05-20,,C-006,teams; printer
+1643,MFA code not arriving,low,network,2026/11/15 09:30,,C-015,vpn
+1244,Cannot reset password,Medium,hardware,2026-03-01T21:30:14Z,2026-03-02 21:30:14,C-025,refund
+1570,Refund not received,High,hardware,2026-06-10T18:30:14Z,2026-06-12 18:30:14,C-018,vpn; sso
+1663,Teams crashes on start,urgent,network,2026-09-25T21:30:14Z,2026-10-01 21:30:14,C-028,refund; laptop
+1728,Laptop fan noise, HIGH ,hardware,2026-06-21,2026-06-21 05:30:14,C-999,wifi; outlook; sso
+1214,Invoice mismatch,Medium,network,2026-06-16,2026-06-21 17:30:14,C-007,sso; wifi; printer
+1217,VPN drops every hour,urgent,network,2026-09-28,2026-10-01 17:30:14,C-023,sso; wifi; vpn
+1835,Laptop fan noise,Low,hardware,2026-07-30,2026-07-31 00:30:14,C-054,mfa; laptop; vpn
+1773,Laptop fan noise,low,network,2026-05-01 11:30:14,,C-012,mfa
+1739,Invoice mismatch, low,hardware,2026-07-11,,C-036,refund; vpn; printer
+2120,Laptop fan noise, HIGH ,network,2026-11-27T17:30:14Z,2026-12-06 17:30:14,C-018,teams; invoice
+1662,Invoice mismatch,Low,billing,2026-10-02,2026-10-05 09:30:14,C-051,outlook; printer
+1168,Laptop fan noise,High,identity,2026-10-19 03:30:14,2026-10-26 03:30:14,C-027,vpn
+1209,Teams crashes on start,high,software,2026/11/15 09:30,2026-11-18 09:30:14,C-034,refund
+1305,Laptop fan noise, low,software,2026-02-27,2026-03-07 12:30:14,C-015,teams; laptop; refund
+1821,Refund not received,Low,network,2026-05-28 02:30:14,,C-014,laptop; vpn; teams
+1592,Invoice mismatch,medium,hardware,2026-03-03 02:30:14,,C-009,printer; wifi
+1930,Teams crashes on start,low,software,2026/01/24 19:30,2026-01-30 19:30:14,C-004,invoice; wifi; teams
+1052,Cannot reset password,med,hardware,2026-03-01 07:30:14,,C-055,mfa; teams
+2117,Teams crashes on start, HIGH ,billing,2026-06-26,,C-058,printer
+1350,Invoice mismatch,High,network,31/02/2026,2026-08-17 17:30:14,C-015,laptop; refund; invoice
+2121,Invoice mismatch,Low,software,2026-05-09 16:30:14,2026-05-09 16:30:14,C-052,teams; vpn; laptop
+1556,Printer offline,hi,network,2026/07/26 01:30,,C-027,invoice; wifi; sso
+1329,Teams crashes on start,Medium,network,2026-05-28,2026-05-30 20:30:14,C-023,outlook; teams; laptop
+2011,Printer offline,Low,hardware,2026-04-25 09:30:14,2026-05-01 09:30:14,C-002,laptop; vpn; sso
+1719,Invoice mismatch, HIGH ,identity,2026-05-29,,C-044,laptop; vpn; invoice
+1765,Refund not received, low,billing,2026-10-25 00:30:14,2026-10-27 00:30:14,C-026,teams
+1937,Invoice mismatch,high,billing,2026-11-27,,C-017,outlook; sso
+1734,Cannot reset password,medium,network,2026-11-07,2026-11-15 23:30:14,C-046,outlook; invoice; printer
+1390,Printer offline,urgent,identity,2026-03-02 11:30:14,2026-03-07 11:30:14,C-057,wifi; invoice; teams
+1955,Printer offline, low,identity,2026/04/09 07:30,,C-059,invoice
+1053,Refund not received,med,billing,2026-08-03 10:30:14,,C-031,laptop; vpn; mfa
+1542,Teams crashes on start,high,billing,2026-02-05 11:30:14,,C-018,teams; vpn
+1017,Laptop fan noise,High,hardware,2026-04-05,2026-04-06 18:30:14,C-031,sso; outlook; vpn
+1933,Cannot reset password,Low,billing,2026-06-03 14:30:14,,C-003,printer
+1791,, low,software,2026-02-16 16:30:14,,C-020,mfa
+1089,MFA code not arriving,med,billing,2026-07-17T14:30:14Z,2026-07-18 14:30:14,C-015,invoice
+1486,,high,hardware,2026-11-02 09:30:14,,C-058,printer
+1925,Cannot reset password, low,software,2026-03-14,,C-034,sso
+1465,VPN drops every hour, HIGH ,identity,2026-11-28T04:30:14Z,2026-12-01 04:30:14,C-017,mfa; vpn; outlook
+1810,Refund not received,medium,network,2026-02-26,2026-03-07 17:30:14,C-045,wifi
+1678,Cannot reset password,low,hardware,2026/05/28 12:30,2026-05-31 12:30:14,C-015,printer; vpn; outlook
+2060,MFA code not arriving,medium,identity,2026-04-07 12:30:14,,C-055,sso; teams; vpn
+2147,MFA code not arriving,Low,identity,2026/07/31 20:30,2026-08-06 20:30:14,C-014,sso; laptop
+1330,Teams crashes on start,med,network,2026/04/12 12:30,2026-04-18 12:30:14,C-041,sso; outlook
+1500,Invoice mismatch,low,billing,2026-08-15T17:30:14Z,2026-08-23 17:30:14,C-036,sso
+1078,Cannot reset password,Low,billing,2026-04-06T02:30:14Z,2026-04-10 02:30:14,C-058,refund
+1527,Cannot reset password,Low,identity,2026-04-25 11:30:14,,C-025,wifi; invoice
+2007,Invoice mismatch,High,billing,2026-09-20 04:30:14,2026-09-25 04:30:14,C-048,laptop; teams
+1588,Laptop fan noise,med,software,2026-03-14 23:30:14,2026-03-22 23:30:14,C-009,laptop; teams
+1748,Cannot reset password,medium,network,2026-07-14,,C-059,invoice; wifi
+2004,, HIGH ,billing,2026-07-23T22:30:14Z,2026-07-23 22:30:14,C-030,wifi
+1131,VPN drops every hour, low,network,2026-07-27,2026-07-27 03:30:14,C-031,sso
+1710,Invoice mismatch, low,identity,2026/04/05 12:30,2026-04-05 12:30:14,C-017,refund; teams; invoice
+2169,VPN drops every hour,high,software,2026-08-02T07:30:14Z,,C-022,teams; invoice
+1552,Invoice mismatch, low,identity,2026-06-26T07:30:14Z,2026-07-03 07:30:14,C-020,printer; wifi
+1464,VPN drops every hour,hi,network,2026/04/11 12:30,,C-047,laptop; vpn; wifi
+1709,Printer offline,high,identity,2026-03-21 19:30:14,2026-03-22 19:30:14,C-010,laptop
+1922,Laptop fan noise,low,software,2026-02-11T04:30:14Z,2026-02-15 04:30:14,C-052,teams
+1340,Cannot reset password,Low,network,2026-05-15 19:30:14,2026-05-18 19:30:14,C-032,mfa
+2092,Refund not received,Low,hardware,2026-04-03 23:30:14,2026-04-05 23:30:14,C-006,outlook; invoice; laptop
+1971,Laptop fan noise,med,software,2026-04-28T11:30:14Z,,C-057,laptop
+1061,Teams crashes on start, low,identity,2026-07-13T08:30:14Z,2026-07-13 08:30:14,C-018,outlook; printer
+1987,Teams crashes on start, HIGH ,network,2026-11-28 22:30:14,,C-021,laptop; printer; mfa
+1613,Teams crashes on start,high,billing,2026/09/17 13:30,2026-09-17 13:30:14,C-047,outlook; mfa
+2021,Printer offline,hi,hardware,2026-03-23T08:30:14Z,2026-03-29 08:30:14,C-005,printer; teams
+1492,VPN drops every hour,hi,hardware,2026-06-16 09:30:14,,C-040,refund
+1450,Teams crashes on start,hi,hardware,2026-08-23 18:30:14,2026-08-30 18:30:14,C-027,printer
+1494,Printer offline,Low,network,2026-06-06 10:30:14,,C-031,invoice; vpn
+1946,VPN drops every hour,med,billing,2026-02-11T02:30:14Z,,C-012,refund
+1056,Refund not received,high,hardware,2026/02/22 03:30,2026-02-23 03:30:14,C-005,refund; laptop; invoice
+1929,VPN drops every hour,Medium,network,2026-10-21T07:30:14Z,2026-10-29 07:30:14,C-035,printer; laptop; vpn
+1521,VPN drops every hour,med,software,2026-03-03 14:30:14,,C-029,vpn; printer
+1326,Cannot reset password, low,software,2026-05-12T17:30:14Z,2026-05-17 17:30:14,C-060,laptop; teams; refund
+2178,Laptop fan noise,Low,billing,2026-09-29T13:30:14Z,2026-10-02 13:30:14,C-001,printer; wifi
+1037,Refund not received,medium,network,2026-09-14,,C-004,sso; invoice; wifi
+1472,Refund not received,hi,hardware,2026/08/12 06:30,,C-034,printer; vpn; outlook
+1393,Cannot reset password,low,network,2026-06-09T12:30:14Z,2026-06-15 12:30:14,C-037,invoice; mfa
+2171,Cannot reset password,Low,network,2026-11-10,,C-023,wifi
+1428,Invoice mismatch,Medium,software,2026-08-13 17:30:14,2026-08-21 17:30:14,C-042,mfa
+1645,VPN drops every hour,high,network,2026-01-23 20:30:14,2026-01-28 20:30:14,C-055,refund; teams
+1310,Cannot reset password, low,billing,2026-06-18,2026-06-18 09:30:14,C-004,teams
+1988,MFA code not arriving, low,software,2026/05/22 03:30,2026-05-23 03:30:14,C-001,invoice; teams; printer
+2047,Teams crashes on start,high,software,2026-04-30,,C-023,outlook; invoice; teams
+1256,Printer offline,high,network,2026-04-21,,C-058,teams
+1687,Cannot reset password, low,hardware,2026-03-13,2026-03-18 01:30:14,C-008,sso; invoice; laptop
+1147,MFA code not arriving,hi,billing,2026-04-11T20:30:14Z,2026-04-12 20:30:14,C-017,refund; teams
+1783,Refund not received, low,network,2026-09-16T09:30:14Z,2026-09-20 09:30:14,C-006,refund; mfa
+1424,Teams crashes on start,urgent,hardware,2026-01-18 00:30:14,2026-01-20 00:30:14,C-021,wifi; sso
+1743,Teams crashes on start,low,software,2026-02-27,,C-032,mfa; invoice; wifi
+1446,VPN drops every hour, low,billing,not a date,,C-035,mfa; refund; sso
+2097,Invoice mismatch, low,identity,2026-08-02,2026-08-11 17:30:14,C-009,outlook; teams
+2110,Cannot reset password, HIGH ,identity,2026-05-26,2026-06-01 07:30:14,C-029,mfa; printer; outlook
+1485,Printer offline,medium,identity,2026-07-22,2026-07-24 17:30:14,C-044,invoice
+1306a,Refund not received,low,hardware,2026-11-13,2026-11-21 13:30:14,C-034,laptop; sso; teams
+1927,Laptop fan noise,High,hardware,2026-04-30,2026-05-02 08:30:14,C-034,vpn
+2165,Teams crashes on start,low,hardware,2026-07-06,2026-07-10 15:30:14,C-014,invoice; wifi; vpn
+2098,Invoice mismatch,Low,billing,2026-08-07T20:30:14Z,2026-08-09 20:30:14,C-060,vpn
+1409,MFA code not arriving, HIGH ,billing,2026-03-09T20:30:14Z,,C-009,wifi
+1091,Invoice mismatch,med,identity,2026-05-24T01:30:14Z,,C-016,sso
+1536,MFA code not arriving, HIGH ,identity,2026/03/08 12:30,2026-03-13 12:30:14,C-031,laptop; printer
+1970,Refund not received, HIGH ,identity,2026/11/17 09:30,2026-11-21 09:30:14,C-015,refund; wifi
+1652,Printer offline,Low,software,2026-08-06T10:30:14Z,,C-052,mfa
+2082,MFA code not arriving,Medium,hardware,2026/11/20 20:30,,C-031,mfa; sso
+1871,Invoice mismatch,med,billing,2026-08-27,2026-09-04 03:30:14,C-054,invoice; vpn
+1405,Teams crashes on start,low,hardware,2026-11-23T13:30:14Z,,C-037,printer; teams; laptop
+1866,ok,Medium,hardware,2026/03/04 09:30,,C-042,teams; mfa; vpn
+1448,Invoice mismatch,urgent,hardware,2026-08-11T08:30:14Z,2026-08-13 08:30:14,C-005,vpn; sso
+1756,Printer offline, HIGH ,billing,2026/02/28 15:30,2026-03-07 15:30:14,C-055,laptop; invoice; mfa
+1924,VPN drops every hour, low,hardware,2026-10-16 00:30:14,,C-019,wifi; teams
+1159,Cannot reset password,med,network,2026-08-20 18:30:14,,C-017,mfa; sso
+1096,VPN drops every hour,medium,billing,2026-08-18,2026-08-21 01:30:14,C-012,laptop; wifi; mfa
+1418,Cannot reset password,low,software,2026-11-29 07:30:14,,C-046,outlook
+1400,Teams crashes on start,Medium,hardware,2026-09-03 09:30:14,,C-041,wifi; teams
+1660,Cannot reset password,medium,billing,2026-04-05T16:30:14Z,2026-04-06 16:30:14,C-011,wifi
+1406,Printer offline,Medium,network,2026/10/08 08:30,,C-050,printer
+1032,,Medium,network,2026-09-28T21:30:14Z,2026-09-29 21:30:14,C-043,wifi; sso
+1771,Refund not received,High,network,2026-05-01,,C-001,wifi; outlook
+1477,Cannot reset password, low,network,2026/03/05 00:30,,C-028,wifi; laptop
+1962,Teams crashes on start,Medium,billing,2026/01/07 18:30,2026-01-11 18:30:14,C-010,mfa; outlook
+1009,VPN drops every hour,urgent,software,2026/04/01 11:30,,C-019,invoice; printer; vpn
+1980,Invoice mismatch,medium,billing,not a date,,C-049,invoice; wifi
+1004,Printer offline,High,software,2026-10-08 15:30:14,2026-10-11 15:30:14,C-037,teams
+1614,Teams crashes on start,high,hardware,2026-06-11,2026-06-12 07:30:14,C-051,sso; wifi; outlook
+1692,Laptop fan noise, low,network,2026-07-12T22:30:14Z,2026-07-14 22:30:14,C-056,sso; laptop
+1003,Teams crashes on start,Medium,identity,2026-11-05 02:30:14,2026-11-07 02:30:14,C-037,outlook; sso
+1454,Teams crashes on start,Medium,network,2026-02-11 12:30:14,2026-02-13 12:30:14,C-028,vpn
+1807,Laptop fan noise, HIGH ,identity,2026-06-22,2026-06-28 19:30:14,C-026,teams
+1995,Invoice mismatch,urgent,network,2026-06-01T10:30:14Z,2026-06-08 10:30:14,C-008,refund; mfa; outlook
+1386,Laptop fan noise,urgent,hardware,2026/05/17 22:30,,C-013,printer; refund; invoice
+1171,Refund not received,High,network,2026/02/08 11:30,,C-039,sso; refund; invoice
+2150,Cannot reset password,Low,billing,2026-02-20,2026-02-24 14:30:14,C-025,wifi; refund; mfa
+2154,MFA code not arriving,medium,billing,2026/08/07 09:30,,C-022,mfa
+1470,Cannot reset password,High,software,2026-06-24T07:30:14Z,,C-013,refund; teams; mfa
+1546,MFA code not arriving, HIGH ,hardware,2026-11-02,,C-036,printer
+1128,Invoice mismatch,Medium,software,2026-08-02 15:30:14,,C-037,sso
+1202,Invoice mismatch,Low,network,2026-03-08 02:30:14,,C-057,refund; laptop; sso
+1726,Laptop fan noise,high,network,2026-01-11T12:30:14Z,2026-01-15 12:30:14,C-002,printer
+1526,Laptop fan noise,Medium,network,2026/07/13 07:30,2026-07-13 07:30:14,C-059,teams; outlook
+1576,Printer offline,High,network,2026-04-02,,C-034,teams; wifi; refund
+1654,VPN drops every hour,High,identity,2026-03-05 01:30:14,,C-026,wifi; printer; outlook
+1672,Printer offline,urgent,billing,2026-01-13,2026-01-19 15:30:14,C-032,refund; vpn; teams
+1899,Refund not received,urgent,hardware,2026-09-23,,C-058,wifi
+1031,Invoice mismatch,low,hardware,2026-07-11T19:30:14Z,2026-07-18 19:30:14,C-054,sso; invoice
+1737,Refund not received, low,software,2026-07-26 06:30:14,,C-060,vpn
+1837,Refund not received, low,hardware,2026-10-23T12:30:14Z,2026-10-23 12:30:14,C-052,vpn; printer; teams
+2149,Refund not received,med,identity,2026-04-09 21:30:14,2026-04-11 21:30:14,C-031,sso
+1378,Invoice mismatch, HIGH ,billing,2026-06-19 17:30:14,,C-001,wifi
+1458,VPN drops every hour,med,billing,2026-01-14,2026-01-19 12:30:14,C-044,sso; refund; printer
+1747,Printer offline, HIGH ,software,2026-10-11 19:30:14,,C-055,refund; sso; mfa
+1816,Printer offline, low,billing,2026/07/31 07:30,2026-07-31 07:30:14,C-037,teams; invoice
+1840,Invoice mismatch,Medium,billing,2026-07-28,,C-039,outlook; printer
+2009,Teams crashes on start,High,billing,2026-05-27 20:30:14,2026-06-01 20:30:14,C-047,vpn; invoice
+1892,Printer offline,low,billing,2026-09-26,2026-10-02 01:30:14,C-044,wifi
+1965,Laptop fan noise,urgent,software,2026-02-13 23:30:14,,C-027,refund; outlook; laptop
+1266,VPN drops every hour,med,billing,2026-07-05 04:30:14,2026-07-05 04:30:14,C-048,printer; laptop; wifi
+1586,VPN drops every hour,high,billing,2026-09-02T11:30:14Z,2026-09-07 11:30:14,C-057,invoice; vpn
+1621,VPN drops every hour,Medium,hardware,2026-06-28T17:30:14Z,,C-052,wifi; vpn
+1292,Teams crashes on start,medium,software,2026-07-13T21:30:14Z,2026-07-21 21:30:14,C-045,outlook
+1832,Printer offline,high,software,2026/03/27 05:30,,C-031,mfa; outlook; sso
+2058,Cannot reset password,medium,hardware,2026/04/27 06:30,,C-050,teams; sso
+1740,Refund not received, HIGH ,software,2026-04-21,,C-042,refund
+1985,Laptop fan noise,Medium,identity,2026-04-30 00:30:14,2026-05-05 00:30:14,C-012,outlook
+1280,Cannot reset password,low,software,2026-02-19 19:30:14,2026-02-28 19:30:14,C-055,wifi; refund
+1278,Printer offline,low,identity,2026/02/06 22:30,2026-02-12 22:30:14,C-026,wifi; mfa
+1977,Printer offline,med,network,2026-11-25T12:30:14Z,,C-054,refund; outlook; sso
+1213,Printer offline,Medium,software,2026-11-03,2026-11-06 22:30:14,C-053,outlook; vpn
+1251,Teams crashes on start,hi,network,2026-02-15,,C-006,laptop
+1302,Laptop fan noise,high,billing,2026-01-21 12:30:14,,C-006,teams; printer; refund
+1372,VPN drops every hour,Medium,billing,2026-04-09,2026-04-16 16:30:14,C-053,invoice; wifi
+2078,Printer offline,Medium,network,2026-09-01,,C-047,teams; sso
+1571,Refund not received,high,billing,2026-06-09T20:30:14Z,,C-021,sso
+1503,Invoice mismatch,Low,identity,2026-08-03T17:30:14Z,,C-038,wifi; refund; mfa
+1140,Laptop fan noise,med,billing,2026-04-13,2026-04-18 12:30:14,C-038,sso
+1589,Invoice mismatch, low,billing,2026-08-19,,C-037,printer
+1760,Laptop fan noise,Medium,billing,2026-06-16T20:30:14Z,2026-06-23 20:30:14,C-021,refund; sso
+1106,MFA code not arriving, low,hardware,2026/04/29 00:30,2026-05-05 00:30:14,C-033,sso; vpn
+1098,Teams crashes on start,Medium,network,2026-07-14,,C-048,printer; invoice; outlook
+1864,Cannot reset password,Medium,software,2026-09-02,,C-030,vpn; invoice; printer
+2157,Laptop fan noise,Medium,hardware,2026-10-17 06:30:14,,C-033,wifi
+1770,Printer offline,high,network,2026-03-02 19:30:14,2026-03-07 19:30:14,C-058,vpn; outlook
+1634,Printer offline,urgent,hardware,2026-02-21 02:30:14,,C-018,invoice
+1255,Teams crashes on start, low,identity,2026-09-11T21:30:14Z,,C-037,outlook; laptop
+1848,Invoice mismatch, HIGH ,software,2026-03-09,2026-03-17 01:30:14,C-013,printer; vpn; teams
+1279,Invoice mismatch,urgent,network,2026-08-30T03:30:14Z,2026-08-31 03:30:14,C-034,laptop; refund; mfa
+1024,Refund not received, low,identity,2026/09/04 05:30,2026-09-13 05:30:14,C-043,sso; outlook
+1254,MFA code not arriving,high,software,2026-01-22T10:30:14Z,2026-01-22 10:30:14,C-028,laptop
+1259,Refund not received,low,network,2026-03-17T10:30:14Z,,C-028,outlook; sso; refund
+1714,Printer offline,High,hardware,2026-06-17 07:30:14,2026-06-19 07:30:14,C-008,invoice; sso
+1868,Cannot reset password,low,billing,2026/05/03 14:30,2026-05-08 14:30:14,C-012,sso; wifi
+1938,Laptop fan noise,low,software,2026-03-05,2026-03-13 22:30:14,C-013,printer; invoice
+1167,VPN drops every hour,low,software,2026/10/06 09:30,2026-10-13 09:30:14,C-040,teams
+1260,Teams crashes on start, HIGH ,software,2026-08-26T08:30:14Z,,C-050,mfa; outlook; laptop
+1270,Teams crashes on start,hi,network,2026-05-26 05:30:14,2026-05-31 05:30:14,C-007,invoice; vpn; mfa
+1019,Printer offline, low,identity,2026-09-05T22:30:14Z,,C-052,invoice
+1157,Invoice mismatch,High,hardware,2026-06-06,2026-06-06 13:30:14,C-039,teams
+1394,Laptop fan noise,high,identity,2026-02-09 10:30:14,2026-02-11 10:30:14,C-058,vpn; invoice
+1461,Refund not received,Low,billing,2026-01-18,,C-037,printer; teams; invoice
+1175,Cannot reset password,Medium,hardware,2026-11-25,2026-12-04 08:30:14,C-047,sso; refund; vpn
+1647,Refund not received,Medium,software,2026-10-07 18:30:14,2026-10-08 18:30:14,C-008,teams; refund; laptop
+1727,MFA code not arriving,Low,billing,2026-03-11T17:30:14Z,2026-03-19 17:30:14,C-003,wifi; vpn
+1606,VPN drops every hour,Low,network,2026-09-13T01:30:14Z,2026-09-14 01:30:14,C-016,wifi
+2065,MFA code not arriving, low,software,2026-02-22T20:30:14Z,,C-019,vpn; refund; wifi
+2020,VPN drops every hour,High,software,2026/03/30 17:30,2026-04-05 17:30:14,C-046,invoice; refund
+2036,Refund not received,low,network,2026-02-12,2026-02-18 08:30:14,C-999,sso
+1249,Cannot reset password,low,hardware,2026/01/22 17:30,2026-01-23 17:30:14,C-002,teams; sso; laptop
+1179,Invoice mismatch,med,hardware,2026-07-26 21:30:14,2026-08-01 21:30:14,C-021,laptop; invoice
+1625,Teams crashes on start, low,software,2026-04-10 15:30:14,2026-04-18 15:30:14,C-007,refund; printer; mfa
+1001,Cannot reset password,medium,software,2026-11-06 07:30:14,,C-059,mfa; vpn; wifi
+2054,Refund not received, low,billing,2026-10-03,2026-10-10 05:30:14,C-002,vpn
+1963,Teams crashes on start,Medium,software,2026-10-12 10:30:14,2026-10-12 10:30:14,C-019,teams
+1174,Laptop fan noise,High,hardware,2026/11/04 22:30,,C-030,laptop; vpn; outlook
+1117,VPN drops every hour,high,network,2026-03-25 02:30:14,,C-037,laptop; wifi
+1126,Printer offline,hi,billing,2026-08-01,2026-08-03 10:30:14,C-039,invoice
+1953,MFA code not arriving,urgent,billing,2026/05/30 14:30,2020-01-01 00:00:00,C-015,printer; vpn
+2096,MFA code not arriving,Low,software,2026-03-29,,C-024,vpn; invoice; outlook
+1641,Laptop fan noise,hi,identity,2026-10-03T02:30:14Z,,C-032,printer; mfa; teams
+1232,Laptop fan noise,medium,hardware,2026-03-03,,C-005,outlook; sso
+1358,Cannot reset password,low,billing,2026-05-28 04:30:14,2026-06-01 04:30:14,C-048,wifi; sso; invoice
+1919,MFA code not arriving,hi,hardware,2026/03/25 08:30,2026-04-01 08:30:14,C-002,laptop
+2031,Cannot reset password,urgent,software,2026-06-14 17:30:14,2026-06-18 17:30:14,C-038,invoice
+1264,VPN drops every hour,medium,billing,2026-08-17T06:30:14Z,,C-003,laptop
+1314,Refund not received,hi,software,2026-07-26 04:30:14,2026-08-04 04:30:14,C-057,printer
+1876,Laptop fan noise,Low,software,2026-06-24T16:30:14Z,,C-027,wifi
+2063,Invoice mismatch, HIGH ,hardware,2026-05-28 23:30:14,,C-051,refund; mfa; outlook
+2019,MFA code not arriving,Low,identity,2026-01-19,,C-025,teams
+1208,Invoice mismatch,Low,identity,2026-11-20T02:30:14Z,,C-007,laptop; outlook
+1436,Invoice mismatch,high,network,2026-10-12,2026-10-13 08:30:14,C-001,sso; printer
+1540,Teams crashes on start,urgent,identity,2026-05-30 03:30:14,,C-027,mfa
+1590,VPN drops every hour, low,network,2026-03-22 19:30:14,2026-03-24 19:30:14,C-040,vpn; outlook; sso
+1435,Teams crashes on start, low,hardware,2026-10-24T07:30:14Z,2026-11-02 07:30:14,C-003,refund
+1999,Cannot reset password,low,network,2026-07-25 18:30:14,,C-039,refund
+1030,VPN drops every hour,High,billing,2026-11-09,2026-11-17 06:30:14,C-040,teams; outlook; mfa
+1761,Cannot reset password,med,software,2026/03/01 06:30,,C-007,mfa
+1152,Printer offline,Low,hardware,2026-10-30 09:30:14,2026-11-05 09:30:14,C-015,invoice; outlook
+1416,VPN drops every hour,low,software,2026/04/06 08:30,2026-04-09 08:30:14,C-017,sso
+1535,MFA code not arriving,hi,billing,2026/04/03 23:30,,C-053,mfa; laptop; sso
+1431,Cannot reset password,High,software,2026-10-26 11:30:14,2026-10-27 11:30:14,C-005,wifi; sso
+1127,Refund not received,med,software,2026-01-11 11:30:14,,C-055,invoice
+2027,Printer offline,Low,hardware,2026/01/05 12:30,2020-01-01 00:00:00,C-009,mfa
+1231,Laptop fan noise,hi,billing,2026/05/04 22:30,2026-05-12 22:30:14,C-026,teams; printer
+1974,Refund not received,urgent,identity,2026/08/20 11:30,2026-08-27 11:30:14,C-015,invoice
+1534,MFA code not arriving,low,software,2026/09/08 14:30,2026-09-09 14:30:14,C-014,invoice
+1466,Invoice mismatch, HIGH ,billing,2026-10-03,,C-005,printer; teams; laptop
+1391,Cannot reset password,Medium,billing,2026-06-26,,C-026,refund; printer
+2123,Cannot reset password,Low,billing,2026-04-08,,C-031,teams; mfa
+1569,VPN drops every hour,Medium,software,2026-02-23,2026-03-01 08:30:14,C-052,printer
+1401,MFA code not arriving,hi,network,2026-05-09,2026-05-18 21:30:14,C-035,laptop; wifi
+1717,Printer offline, HIGH ,billing,2026-02-03,2026-02-06 03:30:14,C-026,invoice; sso
+1099,MFA code not arriving,Medium,identity,2026-11-20 22:30:14,,C-028,invoice
+1736,Teams crashes on start,low,software,2026-04-24T08:30:14Z,2026-05-02 08:30:14,C-027,outlook; wifi; sso
+1250,Laptop fan noise,hi,hardware,2026-11-22T21:30:14Z,,C-043,wifi
+1181,Invoice mismatch,hi,hardware,2026-02-26 16:30:14,2026-03-04 16:30:14,C-044,refund; mfa
+1452,Laptop fan noise,urgent,identity,2026-02-15 16:30:14,,C-018,sso; teams
+1135,VPN drops every hour,high,hardware,2026/08/19 00:30,,C-007,sso; refund
+1469,Laptop fan noise,Medium,billing,2026-01-24,,C-046,mfa
+1362,Invoice mismatch, HIGH ,identity,2026-05-27T03:30:14Z,2026-06-04 03:30:14,C-057,vpn
+1515,Laptop fan noise,Medium,network,2026-07-11 23:30:14,2026-07-18 23:30:14,C-013,vpn
+1230,Printer offline,med,network,2026-05-14 19:30:14,2026-05-23 19:30:14,C-034,wifi
+1823,Printer offline,hi,network,2026-11-02 18:30:14,2026-11-07 18:30:14,C-033,refund; printer; mfa
+2128,VPN drops every hour,Medium,identity,2026-10-17,2026-10-23 23:30:14,C-025,vpn
+2174,Printer offline,High,network,2026-04-04T10:30:14Z,2026-04-08 10:30:14,C-056,vpn; sso
+1635,VPN drops every hour,med,billing,2026-11-23 20:30:14,2026-11-30 20:30:14,C-007,invoice
+1324,VPN drops every hour,high,billing,2026-08-20,2026-08-29 12:30:14,C-044,refund; outlook; printer
+1770,Printer offline,high,network,2026-03-02 19:30:14,2026-03-07 19:30:14,C-058,vpn; outlook
+1462,VPN drops every hour, low,identity,2026/06/22 04:30,,C-024,laptop
+2080,MFA code not arriving,High,software,2026-08-13T02:30:14Z,,C-046,invoice; wifi
+1496,Laptop fan noise,low,hardware,2026-09-23,,C-007,teams
+1307,Laptop fan noise, low,identity,2026/11/25 16:30,2026-11-30 16:30:14,C-049,vpn
+1261,MFA code not arriving,High,identity,2026-07-26,2026-07-31 08:30:14,C-009,refund
+2122,Printer offline, low,billing,2026/07/06 09:30,2026-07-15 09:30:14,C-014,wifi; laptop
+1801,Refund not received,High,billing,2026-10-09,2026-10-12 22:30:14,C-017,refund
+1984,Refund not received,Medium,billing,2026/10/22 13:30,2026-10-28 13:30:14,C-047,printer
+1046,Refund not received,urgent,software,2026-08-29T09:30:14Z,2026-08-30 09:30:14,C-016,vpn; wifi; laptop
+1356,Invoice mismatch,Low,hardware,2026-10-16 03:30:14,2026-10-20 03:30:14,C-038,wifi; vpn; printer
+1749,Printer offline,urgent,identity,2026-06-09T23:30:14Z,,C-051,teams
+1585,Laptop fan noise, low,identity,2026/11/18 22:30,2026-11-18 22:30:14,C-024,laptop; mfa
+1839,Refund not received,hi,hardware,2026-07-05,2026-07-06 07:30:14,C-055,teams
+1547,Laptop fan noise, HIGH ,identity,2026-05-25 01:30:14,2026-05-27 01:30:14,C-038,sso
+1551,Cannot reset password,medium,network,2026-01-25,2026-01-29 04:30:14,C-042,invoice
+1561,MFA code not arriving,hi,identity,2026-04-20,2026-04-21 04:30:14,C-046,wifi
+2012,Printer offline, HIGH ,network,2026-01-14,2026-01-15 01:30:14,C-058,laptop; invoice; refund
+1831,Refund not received,high,hardware,2026-05-20,,C-007,wifi
+2159,Invoice mismatch,urgent,hardware,2026/08/05 22:30,2026-08-09 22:30:14,C-041,vpn; sso; refund
+1430,Cannot reset password,hi,hardware,2026-07-25T23:30:14Z,2026-07-25 23:30:14,C-042,teams
+1712,Refund not received,Low,identity,2026-04-26 10:30:14,2026-05-03 10:30:14,C-045,vpn; invoice; outlook
+1120,Printer offline,Low,software,2026/11/25 08:30,,C-039,refund; mfa; sso
+2079,Teams crashes on start,hi,identity,2026-09-16T20:30:14Z,,C-001,outlook; sso; refund
+1271,Teams crashes on start,Low,software,2026-03-21 20:30:14,2026-03-23 20:30:14,C-010,mfa; sso; outlook
+2032,Refund not received,High,software,2026-05-18 14:30:14,2026-05-25 14:30:14,C-002,laptop; mfa
+2144,Laptop fan noise,high,software,2026/11/06 23:30,2026-11-12 23:30:14,C-060,laptop
+1334,Teams crashes on start,Low,hardware,2026-09-25 20:30:14,,C-046,invoice; printer
+1501,MFA code not arriving, HIGH ,software,2026-09-12,2026-09-12 13:30:14,C-039,mfa; invoice
+2005,Cannot reset password, HIGH ,billing,2026-03-11T23:30:14Z,,C-039,outlook; wifi; printer
+1273,MFA code not arriving, HIGH ,hardware,2026-11-29 08:30:14,,C-043,outlook
+2168,Cannot reset password,med,hardware,2026-06-18T05:30:14Z,2026-06-22 05:30:14,C-029,vpn; wifi; outlook
+1538,MFA code not arriving,Low,software,2026-03-19T15:30:14Z,2026-03-24 15:30:14,C-021,printer
+1633,Invoice mismatch,med,hardware,2026-09-01 04:30:14,2026-09-10 04:30:14,C-034,sso
+1170,Refund not received,high,software,2026-02-13 13:30:14,2026-02-13 13:30:14,C-053,invoice
+1989,Laptop fan noise,Medium,software,2026-07-31T20:30:14Z,2026-07-31 20:30:14,C-031,laptop
+1863,MFA code not arriving,High,software,2026/08/12 18:30,2026-08-13 18:30:14,C-015,refund
+1252,MFA code not arriving,med,identity,2026-09-26,2026-10-01 11:30:14,C-012,printer
+1730,Printer offline,low,identity,2026/09/27 00:30,2026-10-05 00:30:14,C-024,outlook
+1118,Teams crashes on start,Low,identity,2026-03-07T22:30:14Z,2026-03-13 22:30:14,C-024,refund; sso; outlook
+1318,Cannot reset password,med,identity,2026/11/05 23:30,2026-11-06 23:30:14,C-001,mfa
+1154,Laptop fan noise,med,hardware,2026-01-06T20:30:14Z,2026-01-10 20:30:14,C-018,invoice; laptop; teams
+1874,Teams crashes on start,low,hardware,2026-09-13T07:30:14Z,2026-09-13 07:30:14,C-043,mfa; refund
+1338,MFA code not arriving,med,identity,2026-04-07 11:30:14,,C-029,refund; sso
+1093,Refund not received,medium,network,2026-11-12,2026-11-15 06:30:14,C-015,vpn
+2151,Laptop fan noise,Low,billing,2026/01/15 23:30,,C-024,outlook; teams
+1220,Refund not received,low,hardware,2026/05/17 03:30,2026-05-22 03:30:14,C-031,vpn; mfa
+1718,Laptop fan noise,low,hardware,2026-05-28T08:30:14Z,2026-06-01 08:30:14,C-025,sso; teams
+2044,VPN drops every hour,urgent,network,2026-04-28,,C-048,printer; wifi
+1354,Cannot reset password,high,hardware,2026-04-23 23:30:14,,C-043,outlook
+1778,MFA code not arriving,Medium,identity,2026-01-16,2026-01-25 17:30:14,C-023,printer
+2049,Printer offline,low,identity,2026/08/31 20:30,2026-09-04 20:30:14,C-022,outlook
+1212,Laptop fan noise,high,billing,2026/02/09 19:30,,C-039,outlook; vpn; invoice
+1040,Teams crashes on start,low,identity,2026-07-19,2026-07-23 08:30:14,C-029,sso; laptop; printer
+1025,Laptop fan noise,Medium,identity,2026-02-23T05:30:14Z,2026-02-24 05:30:14,C-002,mfa; laptop
+2166,Refund not received,high,hardware,2026-08-14T21:30:14Z,2026-08-17 21:30:14,C-050,teams
+1076,Invoice mismatch,med,network,2026-08-05,2026-08-10 12:30:14,C-046,printer; invoice
+1646,Printer offline,high,billing,2026-05-23,2026-06-01 06:30:14,C-027,wifi; refund; invoice
+1774,MFA code not arriving,high,hardware,2026/09/01 23:30,,C-043,outlook
+1367,Laptop fan noise,low,identity,2026-11-14T07:30:14Z,,C-052,sso; mfa
+1827,Cannot reset password,Low,software,2026-01-17,,C-012,sso; refund
+1596,Invoice mismatch, HIGH ,hardware,2026/07/10 01:30,,C-003,wifi
+1027,MFA code not arriving,low,identity,2026-06-01T19:30:14Z,,C-034,vpn; refund; sso
+1960,MFA code not arriving,high,software,2026-07-15T20:30:14Z,,C-051,vpn; printer; teams
+1008,Refund not received,Low,billing,2026-02-09 23:30:14,2026-02-14 23:30:14,C-999,laptop
+1973,Teams crashes on start,medium,software,2026-11-29,,C-015,printer; mfa
+1210,Laptop fan noise,high,hardware,2026-10-08 22:30:14,,C-030,teams; outlook
+1834,MFA code not arriving,high,hardware,2026-02-20 13:30:14,2026-02-25 13:30:14,C-042,sso; refund
+1226,Cannot reset password,Medium,billing,2026/05/10 15:30,2026-05-14 15:30:14,C-019,printer; laptop; teams
+1283,Invoice mismatch,Low,network,2026-09-29,2026-09-30 11:30:14,C-011,printer; vpn
+1067,Invoice mismatch,Medium,hardware,2026-05-17,,C-049,refund
+2084,MFA code not arriving,hi,identity,2026-05-03 11:30:14,,C-015,invoice
+1203,Invoice mismatch,Low,hardware,2026-08-17T05:30:14Z,,C-001,outlook
+2069,Invoice mismatch, low,hardware,2026/04/20 09:30,,C-016,invoice
+1604,Cannot reset password,low,billing,2026-11-22T03:30:14Z,2026-12-01 03:30:14,C-055,teams; mfa
+2001,VPN drops every hour,hi,identity,2026/07/23 19:30,2026-07-31 19:30:14,C-053,wifi
+2050,MFA code not arriving,Low,identity,2026-10-16T11:30:14Z,2026-10-19 11:30:14,C-006,vpn; laptop; invoice
+1855,VPN drops every hour, HIGH ,identity,2026-04-11,,C-056,teams; laptop
+2043,MFA code not arriving,med,hardware,2026/09/15 06:30,2026-09-19 06:30:14,C-011,wifi; vpn
+1838,Teams crashes on start,Low,software,2026-01-14T11:30:14Z,,C-007,printer
+2059,VPN drops every hour, HIGH ,billing,2026/10/18 19:30,,C-050,sso; outlook
+1291,VPN drops every hour,high,billing,2026-06-11 15:30:14,2026-06-14 15:30:14,C-041,sso
+1978,Refund not received, low,billing,2026-04-26,2026-05-05 18:30:14,C-038,invoice
+1442,VPN drops every hour,High,software,2026-05-29T19:30:14Z,2026-06-03 19:30:14,C-031,mfa; invoice; wifi
+1577,MFA code not arriving,medium,network,2026-09-29T02:30:14Z,2026-10-03 02:30:14,C-008,invoice; mfa
+1300,Cannot reset password,High,software,2026-11-01,,C-047,vpn
+1583,Printer offline,medium,software,2026-08-15,,C-019,teams
+2089,Printer offline,High,identity,2026-04-20,,C-041,laptop
+2042,VPN drops every hour,urgent,billing,2026/11/17 10:30,2026-11-21 10:30:14,C-004,sso
+1114,Teams crashes on start,low,billing,2026-02-18,2026-02-19 17:30:14,C-017,printer; sso
+2055,VPN drops every hour,Low,software,2026-03-30T08:30:14Z,2026-04-06 08:30:14,C-048,laptop; mfa; invoice
+1088,VPN drops every hour,med,software,2026-05-14,2026-05-15 04:30:14,C-011,wifi; teams
+1618,Laptop fan noise,med,billing,2026-11-08,2026-11-11 13:30:14,C-024,teams
+1242,Invoice mismatch,Medium,hardware,2026/07/28 12:30,2026-08-06 12:30:14,C-057,refund; vpn; mfa
+1333,Teams crashes on start,hi,hardware,2026/02/25 01:30,,C-006,refund; wifi; mfa
+1166,VPN drops every hour,Medium,software,2026/06/30 05:30,2026-07-01 05:30:14,C-035,vpn; invoice; laptop
+1545,Cannot reset password,urgent,software,2026-01-28T11:30:14Z,,C-028,vpn; teams
+1872,MFA code not arriving,med,hardware,2026/04/29 21:30,2026-05-06 21:30:14,C-050,mfa
+1969,Laptop fan noise,medium,identity,2026/02/02 04:30,,C-011,refund; laptop; wifi
+1608,MFA code not arriving,High,identity,2026-05-24 02:30:14,,C-008,wifi; refund
+1859,Cannot reset password,low,billing,2026-08-10,2026-08-18 13:30:14,C-008,refund; printer; invoice
+1503,Invoice mismatch,high,identity,2026-08-03T17:30:14Z,,C-038,wifi; refund; mfa
+1798,Invoice mismatch,medium,network,2026-04-19T15:30:14Z,2026-04-19 15:30:14,C-035,teams; wifi; laptop
+1682,Teams crashes on start,urgent,identity,2026/08/10 23:30,2026-08-10 23:30:14,C-052,teams; mfa; laptop
+1993,VPN drops every hour, low,billing,2026-10-16,,C-033,refund; invoice; laptop
+1884,Teams crashes on start,High,hardware,2026-11-22 05:30:14,,C-031,refund; outlook; wifi
+1775,VPN drops every hour,hi,hardware,2026/03/21 03:30,,C-014,refund; mfa; laptop
+2088,Laptop fan noise,low,billing,2026-11-15T05:30:14Z,2026-11-18 05:30:14,C-002,outlook
+2124,Teams crashes on start,urgent,identity,2026/06/26 22:30,2026-06-29 22:30:14,C-060,sso; invoice
+2142,Refund not received,med,software,2026-01-19,,C-009,outlook; wifi
+1121,MFA code not arriving, HIGH ,identity,2026-11-30T08:30:14Z,2026-11-30 08:30:14,C-004,vpn
+1668,MFA code not arriving,high,hardware,2026/01/06 17:30,,C-024,invoice
+1145,Teams crashes on start,Low,billing,2026-01-11 00:30:14,2026-01-13 00:30:14,C-048,invoice
+1109,Cannot reset password,high,software,2026/10/18 10:30,2026-10-26 10:30:14,C-042,vpn
+1983,Cannot reset password,urgent,identity,2026-01-27 12:30:14,2026-02-03 12:30:14,C-020,outlook
+2160,VPN drops every hour,high,billing,2026-06-14T14:30:14Z,,C-035,vpn; wifi; printer
+2170,Printer offline,Low,identity,2026-01-25T04:30:14Z,2026-02-02 04:30:14,C-027,outlook
+1410,VPN drops every hour,high,network,2026/08/12 10:30,2026-08-18 10:30:14,C-050,mfa
+1595,Laptop fan noise,Medium,software,2026/10/14 12:30,2026-10-23 12:30:14,C-025,mfa; teams
+1680,Printer offline,Medium,network,2026-01-09 22:30:14,2026-01-16 22:30:14,C-037,teams
+1631,Refund not received,high,network,2026-09-18T17:30:14Z,,C-044,wifi; outlook; sso
+2175,Teams crashes on start,urgent,identity,2026/09/09 23:30,,C-038,mfa
+1005,MFA code not arriving,medium,billing,2026/08/16 18:30,,C-024,mfa; sso
+2112,Printer offline, low,billing,2026-02-13T20:30:14Z,2026-02-18 20:30:14,C-025,invoice
+1309,Refund not received,med,identity,2026-09-08,2026-09-11 17:30:14,C-058,refund; mfa
+1453,Laptop fan noise,hi,billing,2026-03-08T05:30:14Z,2026-03-08 05:30:14,C-006,refund; invoice; laptop
+1451,, HIGH ,identity,2026-05-02 12:30:14,,C-010,laptop; refund; outlook
+1972,Cannot reset password,Low,hardware,2026-09-20 04:30:14,2026-09-20 04:30:14,C-007,laptop; printer; outlook
+1342,VPN drops every hour, HIGH ,software,2026-01-14,2026-01-17 05:30:14,C-034,wifi; printer
+1815,MFA code not arriving,low,billing,2026-07-06,,C-031,teams
+1968,Teams crashes on start,med,hardware,2026-11-03 00:30:14,2026-11-12 00:30:14,C-037,printer
+1267,Printer offline,high,hardware,2026-03-24 20:30:14,2026-04-01 20:30:14,C-042,teams; laptop
+1935,Refund not received,Medium,billing,2026-08-26 23:30:14,,C-015,teams
+1616,Refund not received,med,billing,2026-09-29 06:30:14,2026-10-03 06:30:14,C-028,invoice
+1580,Refund not received,High,hardware,2026/09/10 06:30,,C-056,vpn
+1361,Cannot reset password,medium,billing,2026-07-31T06:30:14Z,2026-08-04 06:30:14,C-011,outlook; vpn; laptop
+1746,Laptop fan noise,med,billing,2026/02/09 11:30,,C-055,invoice; vpn
+1006,Refund not received,medium,billing,2026-07-29,2026-08-06 07:30:14,C-039,wifi
+1762,,med,billing,2026-05-25T05:30:14Z,2026-05-31 05:30:14,C-040,refund; sso
+1509,Cannot reset password,Medium,network,2026-10-23,,C-047,printer; teams
+1928,MFA code not arriving,high,network,2026/03/09 06:30,2026-03-12 06:30:14,C-046,vpn; sso
+1240,Refund not received,high,software,2026-08-09T21:30:14Z,2026-08-09 21:30:14,C-016,vpn
+1095,Printer offline,hi,network,2026-01-07,,C-022,vpn
+1828,Invoice mismatch, HIGH ,network,2026-11-06 12:30:14,,C-051,outlook; invoice; printer
+1879,Laptop fan noise,hi,hardware,2026-09-25 03:30:14,2026-09-25 03:30:14,C-045,mfa
+1735,Teams crashes on start, HIGH ,network,2026-02-19,2026-02-26 16:30:14,C-041,mfa
+1598,MFA code not arriving, HIGH ,software,2026-05-09T03:30:14Z,2026-05-16 03:30:14,C-028,refund
+1691,MFA code not arriving,low,billing,2026-08-23T12:30:14Z,,C-003,printer; vpn; wifi
+1610,Refund not received, low,billing,2026/05/14 02:30,2026-05-15 02:30:14,C-018,invoice
+1786,MFA code not arriving,urgent,identity,2026-09-03,2026-09-06 19:30:14,C-026,wifi; invoice; mfa
+1591,VPN drops every hour,high,software,2026-07-17T07:30:14Z,2026-07-25 07:30:14,C-029,refund
+1218,Cannot reset password,med,software,2026-01-29T17:30:14Z,,C-029,outlook
+1932,Teams crashes on start,medium,network,2026-11-21 15:30:14,2026-11-23 15:30:14,C-057,wifi
+1178,Printer offline,Low,network,2026-10-29T14:30:14Z,,C-039,teams; invoice
+1723,Cannot reset password,Medium,hardware,2026-06-27,,C-046,mfa
+1144,Refund not received,high,network,2026/07/10 03:30,,C-055,mfa; outlook
+1887,Cannot reset password, HIGH ,billing,2026-03-14T16:30:14Z,,C-020,wifi; invoice
+1849,Teams crashes on start,Medium,identity,2026-05-28,,C-035,wifi; laptop; refund
+1108,MFA code not arriving,medium,network,2026/05/10 06:30,2026-05-15 06:30:14,C-033,vpn; teams; sso
+1921,Refund not received,high,network,2026-04-13,,C-055,vpn
+1620,Teams crashes on start,Low,billing,2026-01-19 19:30:14,,C-007,invoice
+1433,Cannot reset password,med,hardware,2026-09-02,,C-054,vpn
+2006,MFA code not arriving,high,hardware,2026-04-21 08:30:14,2026-04-23 08:30:14,C-003,mfa; outlook
+1265,Refund not received,high,identity,2026-06-28,2026-07-02 03:30:14,C-029,teams; printer
+1141,Invoice mismatch,low,identity,2026-06-11,,C-020,teams; sso; outlook
+1741,Refund not received,Medium,hardware,2026-02-20 16:30:14,2026-02-25 16:30:14,C-042,vpn; wifi
+1022,VPN drops every hour,med,hardware,2026-08-21 23:30:14,2026-08-30 23:30:14,C-054,wifi; invoice; mfa
+1263,Cannot reset password,low,billing,2026-09-18T15:30:14Z,2026-09-23 15:30:14,C-044,sso; refund; invoice
+1183,Printer offline,med,software,2026-05-10T15:30:14Z,2026-05-14 15:30:14,C-013,mfa
+1642,Laptop fan noise,high,identity,2026/04/15 18:30,,C-005,refund
+1768,Cannot reset password,high,billing,2026/11/22 14:30,,C-048,printer; vpn
+1345,Refund not received, low,billing,2026-08-15T16:30:14Z,,C-024,mfa; refund
+1074,Invoice mismatch,med,software,2026-04-09T01:30:14Z,,C-036,vpn
+1961,Printer offline,Medium,hardware,2026-06-07 15:30:14,,C-024,outlook
+1911,Printer offline,urgent,network,2026-05-04T02:30:14Z,2026-05-04 02:30:14,C-049,laptop; teams; mfa
+1341,Printer offline,med,network,2026/02/14 19:30,2026-02-17 19:30:14,C-054,sso; invoice; vpn
+1158,Printer offline, HIGH ,identity,2026/09/18 02:30,2026-09-25 02:30:14,C-051,sso; wifi; laptop
+1813,Cannot reset password,High,hardware,2026-09-02T01:30:14Z,2026-09-05 01:30:14,C-036,vpn; sso; mfa
+1493,MFA code not arriving,urgent,billing,2026/11/04 03:30,,C-020,teams; refund; printer
+1374,Refund not received,Medium,billing,2026-03-24,2026-03-25 14:30:14,C-030,printer
+1197,Printer offline, HIGH ,hardware,2026/11/17 01:30,2026-11-21 01:30:14,C-007,refund; teams
+1164,Teams crashes on start,low,network,2026-08-15,2026-08-21 00:30:14,C-019,refund; invoice
+1996,Refund not received,hi,software,2026-01-09,,C-060,laptop; invoice
+1568,MFA code not arriving, low,hardware,2026-08-16,,C-045,laptop
+1936,Refund not received,medium,software,2026/07/10 04:30,,C-037,refund; teams; mfa
+2114,MFA code not arriving,high,software,2026/10/28 22:30,2026-11-04 22:30:14,C-053,outlook; teams; printer
+2025,Cannot reset password,Low,billing,2026-09-28,,C-027,refund; invoice; sso
+1463,Invoice mismatch,medium,hardware,2026-02-21,2026-02-24 13:30:14,C-011,teams
+1811,Teams crashes on start,Low,software,2026-05-10 06:30:14,2026-05-13 06:30:14,C-022,wifi; refund
+1804,Refund not received, HIGH ,billing,2026-01-18 17:30:14,,C-010,outlook
+1557,Teams crashes on start, low,network,2026/10/18 07:30,2026-10-21 07:30:14,C-033,refund; laptop; mfa
+1142,Printer offline, HIGH ,identity,2026-07-26,2026-08-03 10:30:14,C-013,wifi; sso
+1873,Teams crashes on start, HIGH ,identity,2026-06-05 00:30:14,,C-006,printer
+1597,Printer offline,med,software,2026-08-10,,C-033,vpn; printer
+1133,Refund not received,urgent,software,2026-05-25 23:30:14,,C-051,vpn; invoice
+2163,Refund not received,Medium,hardware,2026-07-02 19:30:14,,C-043,printer
+1671,Refund not received,Medium,hardware,2026/10/26 00:30,2026-11-04 00:30:14,C-041,mfa
+1199,Invoice mismatch,hi,network,2026/08/18 22:30,2026-08-22 22:30:14,C-019,sso; vpn
+1945,VPN drops every hour,hi,network,2026-07-16,2026-07-21 23:30:14,C-044,wifi; mfa
+1015,Laptop fan noise,low,network,2026-06-08,2026-06-08 14:30:14,C-040,wifi
+1506,Teams crashes on start,urgent,identity,2026-09-08T20:30:14Z,2026-09-14 20:30:14,C-029,sso
+1812,Invoice mismatch, HIGH ,network,2026-07-28T14:30:14Z,2026-07-31 14:30:14,C-040,vpn; teams; wifi
+1419,Invoice mismatch,high,identity,2026/01/20 00:30,2026-01-20 00:30:14,C-014,mfa
+1438,Laptop fan noise,urgent,billing,2026-10-04 02:30:14,,C-015,mfa; teams; invoice
+1058,MFA code not arriving,high,identity,2026-05-28 02:30:14,2026-06-04 02:30:14,C-032,refund; invoice; laptop
+2161,VPN drops every hour, HIGH ,network,2026-06-07 23:30:14,,C-032,wifi; refund
+1681,Refund not received,hi,billing,2026-02-23T11:30:14Z,2026-02-28 11:30:14,C-032,refund
+1377,Laptop fan noise,medium,identity,2026-05-22T04:30:14Z,2026-05-27 04:30:14,C-023,invoice; laptop; refund
+1103,Laptop fan noise, low,identity,2026/01/22 13:30,2026-01-31 13:30:14,C-040,refund
+1066,Cannot reset password,medium,identity,2026-08-24,2026-08-29 02:30:14,C-017,mfa; vpn; invoice
+1205,Teams crashes on start,hi,identity,2026-03-31,,C-003,printer
+2008,Teams crashes on start,Low,network,2026-09-17,,C-005,sso; vpn; laptop
+2155,Teams crashes on start,Medium,software,2026/10/27 23:30,,C-030,sso
+2138,Refund not received,urgent,software,2026-05-07T10:30:14Z,,C-034,mfa; wifi
+1805,Printer offline,med,network,2026-06-07T00:30:14Z,2026-06-07 00:30:14,C-025,refund; sso
+2136,Teams crashes on start,hi,identity,2026-09-23T22:30:14Z,,C-028,wifi; sso; mfa
+1062,MFA code not arriving,high,billing,2026-08-24T22:30:14Z,,C-047,vpn
+1952,Cannot reset password,high,software,2026-02-13 10:30:14,2026-02-20 10:30:14,C-017,laptop; printer
+1630,Teams crashes on start,Medium,software,2026/02/15 10:30,2020-01-01 00:00:00,C-033,mfa; invoice
+1699,Invoice mismatch,hi,identity,2026-07-15 05:30:14,2026-07-18 05:30:14,C-058,teams; laptop; sso
+1071,Cannot reset password,low,network,2026-03-07 12:30:14,2026-03-14 12:30:14,C-051,mfa
+2076,Cannot reset password,Low,identity,2026-04-10T15:30:14Z,,C-017,laptop; teams; vpn
+1650,Laptop fan noise,Low,billing,2026-04-08,,C-041,vpn; laptop; teams
+1081,Printer offline,medium,billing,2026-04-05T08:30:14Z,2026-04-11 08:30:14,C-007,wifi
+1525,Printer offline, low,software,2026-11-27,,C-052,printer; sso; refund
+1468,Teams crashes on start, HIGH ,hardware,2026-01-15,,C-033,sso; mfa
+1177,Refund not received,Medium,billing,2026-09-07,,C-051,printer; laptop; outlook
+1520a,Laptop fan noise, HIGH ,identity,2026-04-16T02:30:14Z,2026-04-16 02:30:14,C-051,vpn; refund
+1384,Refund not received,medium,hardware,2026-10-17,,C-011,refund; vpn; printer
+2137,Cannot reset password,High,identity,2026/08/10 18:30,,C-047,vpn; outlook; mfa
+1745,VPN drops every hour,high,software,2026/06/09 09:30,2026-06-13 09:30:14,C-020,outlook; invoice; laptop
+2173,Teams crashes on start, HIGH ,software,2026/01/28 16:30,2026-01-31 16:30:14,C-049,vpn; sso
+1335,MFA code not arriving,Medium,software,2026-11-08,,C-023,invoice
+1722,MFA code not arriving,hi,identity,2026/07/20 17:30,2026-07-29 17:30:14,C-035,refund; vpn
+1572,Printer offline,high,identity,2026-09-10 22:30:14,2026-09-13 22:30:14,C-028,mfa; sso
+1517,VPN drops every hour,med,billing,2026/09/14 20:30,,C-006,sso; teams; laptop
+1336,Invoice mismatch,Low,hardware,2026-02-07 05:30:14,,C-043,printer
+1548,Refund not received,Medium,billing,2026-06-24 17:30:14,2026-06-25 17:30:14,C-047,mfa
+1276,Teams crashes on start,Low,software,2026/10/30 10:30,,C-024,sso; laptop
+1353,Invoice mismatch, low,software,2026-06-15 21:30:14,2026-06-19 21:30:14,C-013,sso; teams
+1100,Refund not received, HIGH ,identity,2026-10-03 07:30:14,2026-10-08 07:30:14,C-004,sso; invoice; wifi
+1581,Laptop fan noise,medium,network,2026/10/27 07:30,,C-027,refund; laptop; printer
+1490,Laptop fan noise, low,software,2026-09-02 23:30:14,,C-051,refund; printer; teams
+2103,Printer offline,medium,identity,2026-01-25 12:30:14,,C-018,teams
+1852,Teams crashes on start,High,network,2026/08/28 19:30,2026-09-06 19:30:14,C-028,outlook; refund; wifi
+1148,Laptop fan noise, low,hardware,2026-11-19 14:30:14,,C-025,wifi; vpn
+1379,Printer offline, low,network,2026/07/27 19:30,2026-07-31 19:30:14,C-009,invoice; wifi
+1716,Teams crashes on start,med,identity,2026-03-12,2026-03-21 01:30:14,C-017,refund; mfa; sso
+1011,Teams crashes on start, HIGH ,billing,2026-03-21,2026-03-27 07:30:14,C-046,printer; invoice
+1057,Laptop fan noise,low,hardware,2026-08-15,2026-08-16 03:30:14,C-009,outlook; laptop; wifi
+1412,Cannot reset password,Low,identity,2026-08-17T22:30:14Z,2026-08-18 22:30:14,C-029,teams; refund
+1780,Printer offline, low,network,2026-08-05T18:30:14Z,2026-08-14 18:30:14,C-005,mfa
+1909,MFA code not arriving,med,hardware,2026-09-17,,C-030,invoice; teams; printer
+2056,MFA code not arriving,urgent,identity,2026-10-14T00:30:14Z,,C-054,laptop
+2167,MFA code not arriving,medium,software,2026-09-28,,C-057,invoice; vpn; teams
+1575,Invoice mismatch,urgent,network,2026-08-26T03:30:14Z,2026-09-04 03:30:14,C-046,mfa
+1481,Cannot reset password,medium,identity,2026/07/05 12:30,2026-07-06 12:30:14,C-011,sso
+1059,Cannot reset password,medium,network,2026-09-18,2026-09-23 20:30:14,C-049,invoice; wifi
+2100,Invoice mismatch,med,network,2026-03-24,2026-03-24 01:30:14,C-041,wifi
+1528,Cannot reset password,med,hardware,2026-04-17 10:30:14,,C-003,laptop; mfa
+2153,Cannot reset password,low,software,2026/04/03 21:30,2026-04-05 21:30:14,C-031,teams; invoice; mfa
+1138,Printer offline,hi,hardware,,2026-05-11 10:30:14,C-028,outlook; sso; invoice
+1881,Laptop fan noise, HIGH ,identity,2026-10-28,2026-11-05 02:30:14,C-008,mfa
+1480,MFA code not arriving,low,network,2026-06-29T12:30:14Z,2026-07-04 12:30:14,C-026,wifi; vpn; outlook
+1563,Invoice mismatch,urgent,software,2026-02-16T15:30:14Z,2026-02-25 15:30:14,C-031,printer; sso; teams
+1257,Cannot reset password,high,hardware,2026-01-23T11:30:14Z,2026-01-26 11:30:14,C-050,wifi; invoice
+1689,Laptop fan noise,hi,hardware,2026-02-16 04:30:14,2026-02-21 04:30:14,C-016,mfa
+1697,MFA code not arriving,hi,network,2026-08-17 22:30:14,,C-034,vpn; sso; teams
+1402,Refund not received, low,software,2026/01/05 18:30,2026-01-11 18:30:14,C-013,teams; mfa
+1819,Laptop fan noise,urgent,hardware,2026-03-20T02:30:14Z,2026-03-24 02:30:14,C-020,teams
+1982,Laptop fan noise,hi,network,2026/04/24 18:30,,C-040,teams; printer; laptop
+1373,Printer offline, low,software,2026/08/05 13:30,,C-051,vpn; laptop
+1491,Invoice mismatch,medium,hardware,2026-04-07T10:30:14Z,,C-005,wifi
+1125,Teams crashes on start,urgent,identity,2026-01-08 16:30:14,,C-057,vpn; sso; laptop
+1622,Cannot reset password,low,identity,2026-11-17 05:30:14,2026-11-18 05:30:14,C-009,invoice; refund
+1752,Teams crashes on start,high,hardware,2026/10/23 15:30,2026-10-29 15:30:14,C-002,laptop; vpn
+1087,Invoice mismatch,medium,hardware,2026/06/27 11:30,,C-024,wifi; outlook; mfa
+1724,Printer offline,urgent,hardware,2026-01-24,,C-040,mfa
+1532,Refund not received,High,hardware,2026-10-20,2026-10-29 08:30:14,C-054,sso; teams; wifi
+1674,Refund not received,low,billing,2026-07-31 18:30:14,,C-003,wifi; sso; mfa
+2062,Invoice mismatch,Medium,billing,2026-05-21 04:30:14,,C-030,sso
+1394,Laptop fan noise,hi,identity,2026-02-09 10:30:14,2026-02-11 10:30:14,C-058,vpn; invoice
+1364,Cannot reset password,high,software,2026-05-12T14:30:14Z,2026-05-16 14:30:14,C-015,teams
+1215,Invoice mismatch, HIGH ,billing,2026/04/23 03:30,2026-04-23 03:30:14,C-050,vpn; teams
+1669,Invoice mismatch, low,network,2026-11-19 19:30:14,,C-041,laptop
+1369,MFA code not arriving,High,hardware,2026-08-20T13:30:14Z,2026-08-25 13:30:14,C-052,refund; sso
+1615,Teams crashes on start,high,hardware,2026-01-06T07:30:14Z,,C-040,outlook; invoice
+1294,Invoice mismatch,medium,software,2026/06/27 23:30,,C-022,printer
+1787,Laptop fan noise, HIGH ,identity,2026-07-23,2026-07-29 21:30:14,C-010,sso; outlook; mfa
+1331,ok,med,software,2026-09-15T09:30:14Z,,C-040,outlook; printer
+1497,Laptop fan noise,Medium,network,2026/11/01 02:30,2026-11-07 02:30:14,C-013,laptop; printer
+1701a,MFA code not arriving, HIGH ,software,2026/03/22 18:30,2026-03-30 18:30:14,C-018,wifi; mfa
+2030,Cannot reset password,Low,identity,2026/01/29 05:30,2026-02-05 05:30:14,C-023,invoice; laptop
+1802,Invoice mismatch,Low,billing,2026-09-27T08:30:14Z,,C-015,laptop; refund
+1990,Teams crashes on start,urgent,hardware,2026-08-23T01:30:14Z,2026-08-24 01:30:14,C-029,wifi; printer
+1587,Laptop fan noise,High,identity,2026-03-20T16:30:14Z,2026-03-23 16:30:14,C-017,outlook; sso; teams
+1397,Printer offline,hi,network,2026/10/25 06:30,,C-041,refund
+2146,Laptop fan noise,High,identity,2026/01/15 07:30,2026-01-21 07:30:14,C-042,refund
+1420,Cannot reset password,low,software,2026-04-25,,C-044,wifi
+1370,VPN drops every hour,med,software,2026-07-20T11:30:14Z,,C-028,outlook; laptop
+1028,Laptop fan noise, HIGH ,identity,2026/01/23 09:30,,C-040,wifi; outlook; vpn
+2048,Refund not received,medium,identity,2026/05/25 22:30,2026-06-03 22:30:14,C-033,outlook; printer
+1311,MFA code not arriving, low,identity,2026-05-21 20:30:14,,C-017,laptop
+2064,Laptop fan noise,hi,network,2026-04-19 06:30:14,2026-04-20 06:30:14,C-038,wifi; sso; laptop
+2158,Invoice mismatch, HIGH ,network,2026/06/27 17:30,2026-07-06 17:30:14,C-006,outlook; printer
+1026,Printer offline,urgent,software,2026/03/19 02:30,,C-054,vpn
+1862,Cannot reset password,low,billing,2026-08-08T13:30:14Z,,C-001,refund; vpn
+1564,Teams crashes on start, low,software,,2026-06-04 17:30:14,C-033,invoice
+1455,Laptop fan noise,Medium,network,2026/07/05 07:30,2026-07-07 07:30:14,C-055,outlook; wifi
+1079,Laptop fan noise,Medium,network,2026-04-30T12:30:14Z,2026-05-09 12:30:14,C-002,sso; invoice; vpn
+2145,Laptop fan noise,hi,identity,2026/10/12 10:30,2026-10-18 10:30:14,C-023,wifi
+1776,Invoice mismatch,Medium,software,2026/11/08 23:30,,C-005,wifi
+1238,Printer offline, HIGH ,identity,2026-10-29,2026-11-07 13:30:14,C-018,vpn
+1854,Teams crashes on start,high,identity,2026-06-23T22:30:14Z,,C-005,outlook; mfa; printer
+1048,Laptop fan noise, low,software,2026/02/03 17:30,,C-049,refund; sso
+1847,MFA code not arriving,High,billing,2026/02/22 05:30,,C-046,printer; invoice
+1287,Teams crashes on start,med,network,2026-02-27 11:30:14,,C-022,refund
+1883,MFA code not arriving,Low,software,2026-01-11,,C-009,laptop
+1851,Laptop fan noise,Low,identity,2026-07-02,2026-07-07 06:30:14,C-015,mfa
+1396,Teams crashes on start,High,hardware,2026-01-23 03:30:14,,C-024,outlook
+1731,Cannot reset password,low,software,2026-06-14 14:30:14,,C-037,teams; wifi
+1843,Laptop fan noise,medium,network,2026-08-25,2026-09-02 16:30:14,C-031,mfa; laptop; refund
+1248,Teams crashes on start,Low,billing,2026-08-05,,C-035,invoice
+1514,Teams crashes on start,high,hardware,2026/06/13 01:30,2026-06-22 01:30:14,C-005,outlook; vpn
+1843,Laptop fan noise,high,network,2026-08-25,2026-09-02 16:30:14,C-031,mfa; laptop; refund
+1907,MFA code not arriving,medium,hardware,2026-11-07,2026-11-11 12:30:14,C-014,laptop; refund
+1426,Printer offline,medium,network,2026-05-02T16:30:14Z,2026-05-05 16:30:14,C-057,wifi; outlook
+1413,VPN drops every hour,med,identity,2026/10/26 15:30,,C-042,mfa; refund; outlook
+1169,Teams crashes on start,urgent,identity,2026/05/26 05:30,,C-003,vpn; invoice
+1268,VPN drops every hour,Medium,identity,2026-07-28,2026-07-28 07:30:14,C-024,outlook
+1544,Printer offline, low,billing,2026/08/15 06:30,2026-08-23 06:30:14,C-045,wifi
+1764,MFA code not arriving,low,identity,2026-05-13T17:30:14Z,,C-015,printer; wifi
+1475,VPN drops every hour,Low,hardware,2026-06-21 17:30:14,,C-019,printer
+1904,MFA code not arriving, low,software,2026-08-03T21:30:14Z,2026-08-06 21:30:14,C-004,teams; outlook
+1432,Teams crashes on start,med,identity,2026-02-18 06:30:14,,C-017,invoice; teams
+1085,Teams crashes on start,urgent,network,2026-06-11 14:30:14,2026-06-16 14:30:14,C-002,wifi
+1792,MFA code not arriving,med,identity,2026-09-06 15:30:14,2026-09-09 15:30:14,C-032,invoice; laptop
+2129,Invoice mismatch,High,billing,2026-10-21,2026-10-29 03:30:14,C-053,refund; printer
+1186,Cannot reset password,high,identity,2026/06/07 01:30,2026-06-07 01:30:14,C-038,mfa; laptop; outlook
+1050,Invoice mismatch,High,network,2026-02-03 11:30:14,,C-009,printer; wifi; invoice
+1082,Invoice mismatch,Medium,hardware,2026-07-10,2026-07-11 07:30:14,C-053,wifi; vpn
+1225,Laptop fan noise,Medium,network,2026-04-01 01:30:14,,C-027,teams; wifi; refund
+1072,Teams crashes on start, HIGH ,hardware,2026/02/12 08:30,,C-045,wifi
+1640,Refund not received,med,billing,2026/07/12 20:30,,C-049,printer; wifi; sso
+1038,Teams crashes on start,High,software,2026-07-16T09:30:14Z,,C-005,wifi; refund
+1063,Laptop fan noise, low,hardware,2026/05/03 19:30,,C-004,sso; teams; refund
+1124,Teams crashes on start,hi,network,2026-04-13 04:30:14,2026-04-14 04:30:14,C-022,laptop; vpn; teams
+1337,MFA code not arriving,Medium,software,2026/10/25 07:30,,C-032,vpn; wifi; refund
+1258,Invoice mismatch,urgent,software,2026-05-12 10:30:14,,C-023,refund; printer
+1822,MFA code not arriving,med,network,2026-01-06,2026-01-13 13:30:14,C-019,refund
+1565,Teams crashes on start,urgent,network,2026/04/23 12:30,2026-04-23 12:30:14,C-050,outlook; refund
+2038,Printer offline,Medium,billing,2026-06-22,2026-07-01 03:30:14,C-037,teams; mfa; laptop
+2014,VPN drops every hour, low,billing,2026-02-24 08:30:14,,C-010,printer; sso; invoice
+2107,Cannot reset password,urgent,identity,2026/07/06 11:30,2026-07-08 11:30:14,C-021,printer
+1228,Invoice mismatch,High,hardware,2026-06-28,2026-07-04 05:30:14,C-054,mfa; printer; teams
+2085,Invoice mismatch,low,software,2026/02/23 17:30,2026-02-23 17:30:14,C-027,sso
+1002a,MFA code not arriving,high,software,2026-04-21 20:30:14,2026-04-22 20:30:14,C-015,teams; vpn; invoice
+1351,Laptop fan noise,high,identity,2026/09/12 08:30,,C-019,teams
+1679,Printer offline,urgent,billing,2026-04-16T11:30:14Z,,C-037,mfa; laptop; teams
+2040,MFA code not arriving,med,billing,2026/03/23 04:30,2026-03-31 04:30:14,C-044,printer
+1543,Laptop fan noise,high,software,2026-03-11T20:30:14Z,2026-03-20 20:30:14,C-012,wifi
+1407,Refund not received,High,hardware,2026-10-07,2026-10-14 05:30:14,C-031,wifi
+1291,VPN drops every hour,hi,billing,2026-06-11 15:30:14,2026-06-14 15:30:14,C-041,sso
+2015,Cannot reset password,med,software,2026-11-23 21:30:14,,C-044,wifi; vpn; teams
+1229,Refund not received,urgent,software,2026-04-26,2026-04-30 09:30:14,C-035,invoice; outlook; teams
+1387,Printer offline,Medium,billing,2026-10-05,2026-10-11 12:30:14,C-008,teams
+1315,Teams crashes on start, low,network,2026-11-06 19:30:14,2026-11-08 19:30:14,C-010,sso
+1803,Teams crashes on start,High,hardware,2026-11-27 06:30:14,2026-11-30 06:30:14,C-017,sso; mfa; teams
+2131,Invoice mismatch,medium,network,2026-08-31T00:30:14Z,2026-09-06 00:30:14,C-056,laptop; teams
+1573,Refund not received,low,billing,2026-05-22,2026-05-26 17:30:14,C-002,invoice; sso
+1923,Teams crashes on start, low,software,2026-02-10,2026-02-11 14:30:14,C-060,laptop; invoice
+1122,Invoice mismatch, HIGH ,billing,2026-01-20T16:30:14Z,,C-034,outlook; invoice; sso
+1112,Invoice mismatch,medium,hardware,2026-03-17 18:30:14,2026-03-21 18:30:14,C-013,invoice
+1187,Laptop fan noise,urgent,network,2026-04-26,,C-013,invoice
+1667,Refund not received,med,hardware,2026/05/03 17:30,2026-05-08 17:30:14,C-040,sso; teams; laptop
+2070,Refund not received, low,network,2026/05/02 22:30,2026-05-04 22:30:14,C-018,sso
+1992,Cannot reset password,urgent,identity,2026-11-05 23:30:14,,C-011,invoice; vpn
+1376,MFA code not arriving, low,software,2026-08-26T11:30:14Z,,C-008,vpn
+1659,Invoice mismatch,urgent,network,2026-11-19,,C-021,laptop
+1986,MFA code not arriving,med,identity,2026-03-14,2026-03-16 13:30:14,C-008,outlook; refund; sso
+1289,Cannot reset password,medium,hardware,2026-05-13T02:30:14Z,,C-020,teams
+1180,VPN drops every hour,urgent,identity,2026-09-10T15:30:14Z,,C-018,refund; printer; wifi
+1160,Refund not received, HIGH ,billing,2026-04-01T18:30:14Z,2026-04-08 18:30:14,C-032,outlook
+1711,Cannot reset password,medium,software,2026/10/02 02:30,2026-10-07 02:30:14,C-059,vpn

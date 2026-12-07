@@ -226,5 +226,14 @@ __marimo__/
 .env
 .env.*
 !.env.example
+data/telemetry.jsonl
 
 .python-version
+
+# Atlas Copilot web client
+web/node_modules/
+web/dist/
+web/coverage/
+web/.vite/
+frontend/node_modules/
+.data/

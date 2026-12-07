@@ -4,11 +4,14 @@ import asyncio
 from collections.abc import AsyncIterator, Iterator, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, HTTPException, Query, Response, status
+from openai import AsyncOpenAI
 
 from atlas.api.fetch import EndpointResult, UpstreamPayloadError, fetch_endpoint
+from atlas.api.routes.summarize import router as summarize_router
 from atlas.api.schemas import (
     CorpusDocumentResponse,
     DocumentListResponse,
@@ -17,8 +20,18 @@ from atlas.api.schemas import (
     IngestResponse,
     RejectedRecordResponse,
 )
-from atlas.ingest import IngestError, IngestResult, IngestSettings, run_ingestion
+from atlas.ingest import (
+    CsvSource,
+    IngestError,
+    IngestResult,
+    IngestSettings,
+    run_ingestion,
+)
 from atlas.ingest.sources import SourceLoadError, SourceRejection
+from atlas.llm.contracts import LLMClient
+from atlas.llm.provider import OpenAICompatible
+from atlas.llm.settings import LLMSettings
+from atlas.llm.telemetry import DEFAULT_TELEMETRY_PATH, TelemetryWriter
 
 
 @dataclass(slots=True)
@@ -36,10 +49,15 @@ def create_app(
     settings: IngestSettings | None = None,
     *,
     transport: httpx.AsyncBaseTransport | None = None,
+    llm_client: LLMClient | None = None,
+    llm_settings: LLMSettings | None = None,
+    telemetry_path: Path | None = None,
+    sample_tickets_path: Path | None = None,
 ) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         configured = settings or IngestSettings.from_env()
+        configured_llm = llm_settings or LLMSettings.from_env()
         headers = {"Accept": "application/json"}
         if configured.api_token:
             headers["Authorization"] = f"Bearer {configured.api_token}"
@@ -57,18 +75,42 @@ def create_app(
             if configured.api_base_url is not None
             else None
         )
+        model_client: OpenAICompatible | None = None
+        if llm_client is None and configured_llm.api_key:
+            openai_client = AsyncOpenAI(
+                api_key=configured_llm.api_key,
+                base_url=configured_llm.base_url,
+                timeout=configured_llm.timeout_seconds,
+                max_retries=2,
+            )
+            model_client = OpenAICompatible(openai_client, configured_llm.model)
         app.state.settings = configured
+        app.state.llm_settings = configured_llm
+        app.state.llm = llm_client or model_client
+        app.state.telemetry_writer = TelemetryWriter(
+            telemetry_path or DEFAULT_TELEMETRY_PATH
+        )
         app.state.http_client = client
         app.state.upstream_semaphore = asyncio.Semaphore(
             configured.max_concurrency
         )
-        app.state.documents = {}
+        sample_documents = (
+            run_ingestion(
+                [CsvSource(sample_tickets_path)],
+                max_reject_rate=1.0,
+            ).records
+            if sample_tickets_path is not None
+            else []
+        )
+        app.state.documents = {record.id: record for record in sample_documents}
         app.state.documents_lock = asyncio.Lock()
         try:
             yield
         finally:
             if client is not None:
                 await client.aclose()
+            if model_client is not None:
+                await model_client.aclose()
 
     app = FastAPI(
         title="Atlas Copilot API",
@@ -76,6 +118,7 @@ def create_app(
         version="0.2.0",
         lifespan=lifespan,
     )
+    app.include_router(summarize_router)
 
     @app.get("/health", response_model=HealthResponse, tags=["service"])
     async def health() -> HealthResponse:
@@ -242,4 +285,9 @@ def _response_from_result(
     )
 
 
-app = create_app()
+_SAMPLE_TICKETS_PATH = Path(__file__).resolve().parents[3] / "data" / "tickets.csv"
+app = create_app(
+    sample_tickets_path=(
+        _SAMPLE_TICKETS_PATH if _SAMPLE_TICKETS_PATH.is_file() else None
+    )
+)
