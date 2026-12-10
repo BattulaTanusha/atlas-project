@@ -1,6 +1,6 @@
 """OpenAI-compatible adapter implementing Atlas's provider-independent LLM API."""
 
-from collections.abc import Sequence
+from collections.abc import AsyncGenerator, Sequence
 from time import perf_counter
 from typing import cast
 
@@ -59,6 +59,30 @@ class OpenAICompatible:
             latency_ms=elapsed_ms,
             refusal=choice.message.refusal,
         )
+
+    async def stream(
+        self,
+        messages: Sequence[ChatMessage],
+        *,
+        max_tokens: int,
+        temperature: float,
+    ) -> AsyncGenerator[str, None]:
+        response = await self.client.chat.completions.create(
+            model=self.model,
+            messages=cast(list[ChatCompletionMessageParam], list(messages)),
+            max_tokens=max_tokens,
+            temperature=temperature,
+            stream=True,
+        )
+        try:
+            async for chunk in response:
+                if not chunk.choices:
+                    continue
+                content = chunk.choices[0].delta.content
+                if content:
+                    yield content
+        finally:
+            await response.close()
 
     async def aclose(self) -> None:
         await self.client.close()

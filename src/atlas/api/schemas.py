@@ -99,7 +99,17 @@ class SummarizeOut(BaseModel):
     telemetry: RequestTelemetry
 
 
+class ChatStreamIn(BaseModel):
+    """Question submitted to the token-streaming chat endpoint."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    message: str = Field(min_length=3, max_length=500)
+    document_id: str | None = Field(default=None, min_length=1, max_length=256)
+
+
 __all__ = [
+    "ChatStreamIn",
     "CorpusDocumentResponse",
     "DocumentListResponse",
     "HealthResponse",

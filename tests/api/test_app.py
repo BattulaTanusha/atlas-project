@@ -147,6 +147,33 @@ def test_invalid_request_and_pagination_are_validated():
     assert invalid_query.status_code == 422
 
 
+def test_cors_allows_local_vite_origins_and_rejects_unknown_origins():
+    with TestClient(create_app(IngestSettings())) as client:
+        preflight = client.options(
+            "/ingest",
+            headers={
+                "Origin": "http://localhost:5173",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        disallowed = client.get(
+            "/documents",
+            headers={"Origin": "https://untrusted.example"},
+        )
+
+    assert preflight.status_code == 200
+    assert (
+        preflight.headers["access-control-allow-origin"]
+        == "http://localhost:5173"
+    )
+    assert "POST" in preflight.headers["access-control-allow-methods"]
+    assert "content-type" in preflight.headers[
+        "access-control-allow-headers"
+    ].lower()
+    assert "access-control-allow-origin" not in disallowed.headers
+
+
 def test_quality_gate_failure_does_not_store_records():
     async def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(

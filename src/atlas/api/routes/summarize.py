@@ -20,19 +20,10 @@ from atlas.llm.structured import (
     call_with_timeout,
 )
 from atlas.llm.telemetry import RequestTelemetry, TelemetryWriter
+from atlas.prompts import prompt
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["summarization"])
-
-SYSTEM_PROMPT = (
-    "You summarize IT support tickets for triage. Be factual and use only "
-    "information present in the ticket. Severity: critical means many users "
-    "or revenue are blocked now; high means a team is blocked or a deadline is "
-    "at risk; medium means service is degraded but workable; low means a "
-    "request or question. Classify the category using the required enum. "
-    "Return an empty entities list when no entities are named."
-)
-
 
 @router.post(
     "/summarize",
@@ -47,7 +38,8 @@ SYSTEM_PROMPT = (
 )
 async def summarize(body: SummarizeIn, request: Request) -> SummarizeOut:
     settings: LLMSettings = request.app.state.llm_settings
-    telemetry = RequestTelemetry.start(settings.model)
+    system_prompt, prompt_id = prompt("summarize")
+    telemetry = RequestTelemetry.start(settings.model, prompt_id)
     started = perf_counter()
     writer: TelemetryWriter = request.app.state.telemetry_writer
     llm: LLMClient | None = request.app.state.llm
@@ -86,7 +78,7 @@ async def summarize(body: SummarizeIn, request: Request) -> SummarizeOut:
             )
 
         messages: list[ChatMessage] = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": text},
         ]
         summary, _ = await call_with_timeout(

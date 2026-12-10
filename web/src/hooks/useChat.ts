@@ -1,17 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ApiError } from "../api/client";
+import { streamChat } from "../api/sse";
 
 export type ChatMessage = {
   id: string;
   role: "assistant" | "user";
   content: string;
   timestamp: string;
-  status: "sending" | "sent";
+  status: "sending" | "sent" | "error" | "stopped";
 };
 
 export type MessageSender = (
   content: string,
   signal: AbortSignal,
-) => Promise<string>;
+  onToken: (token: string) => void,
+) => Promise<void>;
 
 const welcomeMessage: ChatMessage = {
   id: "welcome",
@@ -29,36 +32,54 @@ function formatTime(): string {
   }).format(new Date());
 }
 
-export const sendDemoMessage: MessageSender = (content, signal) =>
-  new Promise((resolve, reject) => {
-    const timeoutId = window.setTimeout(() => {
-      signal.removeEventListener("abort", handleAbort);
-      resolve(`I received: “${content}” This is a simulated reply from Atlas.`);
-    }, 800);
+export const sendAtlasMessage: MessageSender = async (
+  content,
+  signal,
+  onToken,
+) => {
+  await streamChat({ message: content }, signal, onToken);
+};
 
-    function handleAbort() {
-      window.clearTimeout(timeoutId);
-      reject(new DOMException("Message request cancelled.", "AbortError"));
+function formatError(error: unknown): string {
+  if (error instanceof ApiError) {
+    switch (error.kind) {
+      case "client":
+        return `Request rejected${error.status ? ` (${error.status})` : ""}: ${error.message}`;
+      case "server":
+        return `Atlas service error${error.status ? ` (${error.status})` : ""}: ${error.message}`;
+      case "timeout":
+        return error.message;
+      case "network":
+        return `Network error: ${error.message}`;
+      case "aborted":
+        return "The request was cancelled.";
     }
+  }
+  return error instanceof Error ? error.message : "The answer stream failed.";
+}
 
-    if (signal.aborted) {
-      handleAbort();
-      return;
-    }
+type ActiveRequest = {
+  controller: AbortController;
+  content: string;
+  userMessageId: string;
+  assistantMessageId: string;
+};
 
-    signal.addEventListener("abort", handleAbort, { once: true });
-  });
-
-export function useChat(sender: MessageSender = sendDemoMessage) {
+export function useChat(sender: MessageSender = sendAtlasMessage) {
   const [messages, setMessages] = useState<ChatMessage[]>([welcomeMessage]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const activeRequest = useRef<AbortController | null>(null);
+  const [streamStatus, setStreamStatus] = useState<
+    "idle" | "waiting" | "streaming" | "complete" | "stopped"
+  >("idle");
+  const [firstTokenMs, setFirstTokenMs] = useState<number | null>(null);
+  const activeRequest = useRef<ActiveRequest | null>(null);
+  const failedRequest = useRef<ActiveRequest | null>(null);
   const nextMessageId = useRef(0);
 
   useEffect(
     () => () => {
-      activeRequest.current?.abort();
+      activeRequest.current?.controller.abort();
       activeRequest.current = null;
     },
     [],
@@ -72,60 +93,107 @@ export function useChat(sender: MessageSender = sendDemoMessage) {
       }
 
       const controller = new AbortController();
-      const userMessageId = `user-${++nextMessageId.current}`;
-      const timestamp = formatTime();
-      activeRequest.current = controller;
+      const request: ActiveRequest = {
+        controller,
+        content: trimmedContent,
+        userMessageId: `user-${++nextMessageId.current}`,
+        assistantMessageId: `assistant-${++nextMessageId.current}`,
+      };
+      activeRequest.current = request;
+      failedRequest.current = null;
       setMessages((current) => [
         ...current,
         {
-          id: userMessageId,
+          id: request.userMessageId,
           role: "user",
           content: trimmedContent,
-          timestamp,
+          timestamp: formatTime(),
+          status: "sending",
+        },
+        {
+          id: request.assistantMessageId,
+          role: "assistant",
+          content: "",
+          timestamp: formatTime(),
           status: "sending",
         },
       ]);
       setIsLoading(true);
       setError(null);
+      setStreamStatus("waiting");
+      setFirstTokenMs(null);
+      const startedAt = performance.now();
+      let receivedToken = false;
 
       try {
-        const reply = await sender(trimmedContent, controller.signal);
+        await sender(trimmedContent, controller.signal, (token) => {
+          if (!receivedToken) {
+            receivedToken = true;
+            setFirstTokenMs(Math.round(performance.now() - startedAt));
+            setStreamStatus("streaming");
+          }
+          setMessages((current) =>
+            current.map((message) =>
+              message.id === request.assistantMessageId
+                ? { ...message, content: message.content + token }
+                : message,
+            ),
+          );
+        });
         if (controller.signal.aborted) {
           return false;
         }
 
-        const assistantMessageId = `assistant-${++nextMessageId.current}`;
-        setMessages((current) => [
-          ...current.map((message) =>
-            message.id === userMessageId
+        setMessages((current) =>
+          current.map((message) =>
+            message.id === request.userMessageId ||
+            message.id === request.assistantMessageId
               ? { ...message, status: "sent" as const }
               : message,
           ),
-          {
-            id: assistantMessageId,
-            role: "assistant",
-            content: reply,
-            timestamp: formatTime(),
-            status: "sent",
-          },
-        ]);
+        );
+        setStreamStatus("complete");
         return true;
       } catch (sendError) {
         if (controller.signal.aborted) {
           return false;
         }
 
+        failedRequest.current =
+          sendError instanceof ApiError && sendError.kind === "client"
+            ? null
+            : request;
         setMessages((current) =>
-          current.filter((message) => message.id !== userMessageId),
+          current.flatMap((message) => {
+            if (
+              !receivedToken &&
+              (message.id === request.userMessageId ||
+                message.id === request.assistantMessageId)
+            ) {
+              return [];
+            }
+            if (
+              message.id === request.userMessageId ||
+              message.id === request.assistantMessageId
+            ) {
+              return [
+                {
+                  ...message,
+                  status:
+                    message.id === request.assistantMessageId
+                      ? ("error" as const)
+                      : ("sent" as const),
+                },
+              ];
+            }
+            return [message];
+          }),
         );
-        setError(
-          sendError instanceof Error
-            ? sendError.message
-            : "The message could not be sent. Please try again.",
-        );
+        setError(formatError(sendError));
+        setStreamStatus("idle");
         return false;
       } finally {
-        if (activeRequest.current === controller) {
+        if (activeRequest.current === request) {
           activeRequest.current = null;
         }
         if (!controller.signal.aborted) {
@@ -136,5 +204,58 @@ export function useChat(sender: MessageSender = sendDemoMessage) {
     [sender],
   );
 
-  return { messages, isLoading, error, sendMessage };
+  const stopMessage = useCallback(() => {
+    const request = activeRequest.current;
+    if (!request) {
+      return;
+    }
+    failedRequest.current = request;
+    request.controller.abort();
+    activeRequest.current = null;
+    setMessages((current) =>
+      current.map((message) =>
+        message.id === request.userMessageId ||
+        message.id === request.assistantMessageId
+          ? {
+              ...message,
+              status:
+                message.id === request.assistantMessageId
+                  ? ("stopped" as const)
+                  : ("sent" as const),
+            }
+          : message,
+      ),
+    );
+    setError(null);
+    setIsLoading(false);
+    setStreamStatus("stopped");
+  }, []);
+
+  const retryLast = useCallback(async () => {
+    const request = failedRequest.current;
+    if (!request || activeRequest.current) {
+      return false;
+    }
+    setMessages((current) =>
+      current.filter(
+        (message) =>
+          message.id !== request.userMessageId &&
+          message.id !== request.assistantMessageId,
+      ),
+    );
+    failedRequest.current = null;
+    return sendMessage(request.content);
+  }, [sendMessage]);
+
+  return {
+    messages,
+    isLoading,
+    error,
+    streamStatus,
+    firstTokenMs,
+    canRetry: failedRequest.current !== null,
+    sendMessage,
+    stopMessage,
+    retryLast,
+  };
 }

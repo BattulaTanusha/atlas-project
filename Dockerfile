@@ -10,6 +10,7 @@ WORKDIR /app
 
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
+COPY data/tickets.csv ./data/tickets.csv
 
 RUN uv sync --locked --no-dev --no-editable
 

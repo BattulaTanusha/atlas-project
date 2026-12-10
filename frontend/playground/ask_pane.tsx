@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 type AskState = "idle" | "sending" | "error" | "done";
 type Message = {
@@ -7,31 +8,24 @@ type Message = {
 };
 type DocumentRecord = {
   id: string;
+  source: "markdown" | "csv" | "api";
+  kind: "document" | "ticket";
   title: string;
-  summary: string;
+  text: string;
+  created_at: string | null;
+  metadata: Record<string, string>;
 };
-type DocumentLoadState =
-  | { status: "loading" }
-  | { status: "ready"; document: DocumentRecord }
-  | { status: "error"; message: string }
-  | { status: "cancelled" };
-
-const demoDocuments: Record<string, DocumentRecord> = {
-  "ticket-1042": {
-    id: "ticket-1042",
-    title: "Checkout fails on mobile",
-    summary: "A customer reports an intermittent payment error on mobile.",
-  },
-  "ticket-2086": {
-    id: "ticket-2086",
-    title: "Invoice export is delayed",
-    summary: "A team export is taking longer than expected to finish.",
-  },
-  "customer-317": {
-    id: "customer-317",
-    title: "Northstar Studio",
-    summary: "A customer account with an open onboarding conversation.",
-  },
+type DocumentListResponse = {
+  items: DocumentRecord[];
+  total: number;
+  limit: number;
+  offset: number;
+};
+type IngestResponse = {
+  records_stored: number;
+  complete: boolean;
+  quality_gate_passed: boolean;
+  rejected: { reason: string }[];
 };
 
 const initialMessages: Message[] = [
@@ -66,34 +60,81 @@ async function fakeSend(question: string): Promise<string> {
   return `I received: “${question}” This is a simulated reply from the Ask Pane.`;
 }
 
-function fakeLoadDocument(
-  id: string,
-  signal: AbortSignal,
-): Promise<DocumentRecord> {
-  return new Promise((resolve, reject) => {
-    const timeoutId = window.setTimeout(() => {
-      signal.removeEventListener("abort", handleAbort);
-      const document = demoDocuments[id];
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
 
-      if (document) {
-        resolve(document);
-      } else {
-        reject(new Error(`No demo document found for ${id}.`));
+async function getApiError(response: Response): Promise<ApiError> {
+  let message = `Request failed with status ${response.status}.`;
+
+  try {
+    const body: unknown = await response.json();
+    if (typeof body === "object" && body !== null && "detail" in body) {
+      const detail = body.detail;
+      if (typeof detail === "string") {
+        message = detail;
+      } else if (Array.isArray(detail)) {
+        message = detail
+          .map((item) =>
+            typeof item === "object" &&
+            item !== null &&
+            "msg" in item &&
+            typeof item.msg === "string"
+              ? item.msg
+              : "The request was invalid.",
+          )
+          .join(" ");
       }
-    }, 1400);
-
-    function handleAbort() {
-      window.clearTimeout(timeoutId);
-      reject(new DOMException("Document request cancelled.", "AbortError"));
+    } else if (
+      typeof body === "object" &&
+      body !== null &&
+      "quality_gate_passed" in body &&
+      body.quality_gate_passed === false &&
+      "rejected" in body &&
+      Array.isArray(body.rejected)
+    ) {
+      message = `The quality gate rejected the batch (${body.rejected.length} records rejected).`;
     }
+  } catch {
+    message = `Request failed with status ${response.status}.`;
+  }
 
-    if (signal.aborted) {
-      handleAbort();
-      return;
-    }
+  return new ApiError(response.status, message);
+}
 
-    signal.addEventListener("abort", handleAbort, { once: true });
+async function loadDocuments(signal: AbortSignal): Promise<DocumentListResponse> {
+  const response = await fetch("/api/documents?limit=100", { signal });
+  if (!response.ok) {
+    throw await getApiError(response);
+  }
+
+  return (await response.json()) as DocumentListResponse;
+}
+
+async function ingestDocuments(): Promise<IngestResponse> {
+  const response = await fetch("/api/ingest", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ endpoints: ["/tickets"] }),
   });
+  if (!response.ok) {
+    throw await getApiError(response);
+  }
+
+  const result = (await response.json()) as IngestResponse;
+  if (!result.quality_gate_passed) {
+    throw new ApiError(
+      409,
+      `The quality gate rejected the batch (${result.rejected.length} records rejected).`,
+    );
+  }
+  return result;
 }
 
 export default function AskPanePlayground() {
@@ -102,14 +143,25 @@ export default function AskPanePlayground() {
   const [touched, setTouched] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  const [documentId, setDocumentId] = useState("ticket-1042");
-  const [documentState, setDocumentState] = useState<DocumentLoadState>({
-    status: "loading",
+  const [documentId, setDocumentId] = useState("");
+  const queryClient = useQueryClient();
+  const documentsQuery = useQuery({
+    queryKey: ["documents"],
+    queryFn: ({ signal }) => loadDocuments(signal),
+    select: (result) => result.items,
   });
-  const documentController = useRef<AbortController | null>(null);
+  const ingestMutation = useMutation({
+    mutationFn: ingestDocuments,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["documents"] });
+    },
+  });
 
   const validationError = validateQuestion(question);
   const visibleValidationError = touched ? validationError : "";
+  const documents = documentsQuery.data ?? [];
+  const selectedDocument =
+    documents.find(({ id }) => id === documentId) ?? documents[0];
 
   useEffect(() => {
     if (status !== "sending") {
@@ -124,37 +176,6 @@ export default function AskPanePlayground() {
 
     return () => window.clearInterval(intervalId);
   }, [status]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    documentController.current = controller;
-    setDocumentState({ status: "loading" });
-
-    fakeLoadDocument(documentId, controller.signal)
-      .then((document) => {
-        setDocumentState({ status: "ready", document });
-      })
-      .catch((error: unknown) => {
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        setDocumentState({
-          status: "error",
-          message:
-            error instanceof Error
-              ? error.message
-              : "The document could not be loaded.",
-        });
-      });
-
-    return () => {
-      controller.abort();
-      if (documentController.current === controller) {
-        documentController.current = null;
-      }
-    };
-  }, [documentId]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -187,11 +208,6 @@ export default function AskPanePlayground() {
     if (status !== "sending") {
       setStatus("idle");
     }
-  }
-
-  function cancelDocumentLoad() {
-    documentController.current?.abort();
-    setDocumentState({ status: "cancelled" });
   }
 
   const statusLabel: Record<AskState, string> = {
@@ -299,24 +315,28 @@ export default function AskPanePlayground() {
           <p>Controlled input, derived validation, and draft-safe retries.</p>
           <span className="footer-divider" aria-hidden="true" />
           <span>Try it 3</span>
-          <p>Clean up the timer and cancel stale document requests.</p>
+          <p>Cache document lists, then invalidate after a successful add.</p>
         </footer>
       </section>
       <section className="document-card" aria-labelledby="document-heading">
         <div className="document-heading">
           <div>
-            <p className="eyebrow">TRY IT 3 · EFFECTS + CLEANUP</p>
-            <h2 id="document-heading">Load a document</h2>
-            <p>Changing the ID cancels the previous simulated request.</p>
+            <p className="eyebrow">TRY IT 3 · CACHE + INVALIDATION</p>
+            <h2 id="document-heading">Cached documents</h2>
+            <p>
+              The list stays fresh for 30 seconds. Adding a document invalidates
+              and refreshes the list.
+            </p>
           </div>
           <label className="document-select-label" htmlFor="document-id">
             Document ID
             <select
               id="document-id"
-              value={documentId}
+              value={selectedDocument?.id ?? ""}
               onChange={(event) => setDocumentId(event.target.value)}
+              disabled={documents.length === 0}
             >
-              {Object.values(demoDocuments).map((document) => (
+              {documents.map((document) => (
                 <option key={document.id} value={document.id}>
                   {document.id}
                 </option>
@@ -324,44 +344,69 @@ export default function AskPanePlayground() {
             </select>
           </label>
         </div>
-        <div className="document-result" aria-live="polite" aria-busy={documentState.status === "loading"}>
-          {documentState.status === "loading" && (
+        <div
+          className="document-result"
+          aria-live="polite"
+          aria-busy={documentsQuery.isFetching}
+        >
+          {documentsQuery.isPending && (
             <p className="document-message">
               <span className="loading-dot" aria-hidden="true" />
-              Loading {documentId}...
+              Loading documents...
             </p>
           )}
-          {documentState.status === "ready" && (
+          {selectedDocument && (
             <article className="loaded-document">
-              <span>{documentState.document.id}</span>
-              <h3>{documentState.document.title}</h3>
-              <p>{documentState.document.summary}</p>
+              <span>{selectedDocument.id}</span>
+              <h3>{selectedDocument.title}</h3>
+              <p>{selectedDocument.text}</p>
             </article>
           )}
-          {documentState.status === "error" && (
+          {documentsQuery.isError && (
             <p className="document-error" role="alert">
-              {documentState.message}
+              {documentsQuery.error.message}
             </p>
           )}
-          {documentState.status === "cancelled" && (
-            <p className="document-message">Document request cancelled.</p>
+          {documentsQuery.isFetching && !documentsQuery.isPending && (
+            <p className="cache-message">Refreshing stale document cache...</p>
           )}
         </div>
         <div className="document-actions">
-          <p>Fake fetch takes 1.4 seconds. The effect aborts on ID changes or unmount.</p>
-          <button
-            className="cancel-button"
-            type="button"
-            onClick={cancelDocumentLoad}
-            disabled={documentState.status !== "loading"}
-          >
-            Cancel load
-          </button>
+          <p>
+            Ingest configured upstream tickets; successful ingestion refreshes
+            this cached list.
+          </p>
+          <div className="document-create-form">
+            <button
+              className="document-add-button"
+              type="button"
+              onClick={() => ingestMutation.mutate()}
+              disabled={ingestMutation.isPending}
+            >
+              {ingestMutation.isPending
+                ? "Ingesting..."
+                : "Ingest tickets"}
+            </button>
+          </div>
         </div>
+        {ingestMutation.isError && (
+          <p className="document-error mutation-error" role="alert">
+            {ingestMutation.error.message}
+          </p>
+        )}
+        {ingestMutation.isSuccess && (
+          <p className="cache-message mutation-error" role="status">
+            Ingestion complete: {ingestMutation.data.records_stored}{" "}
+            records stored
+            {!ingestMutation.data.complete &&
+              " (some upstream pages could not be loaded)"}
+            .
+          </p>
+        )}
       </section>
       <p className="demo-note">
         This playground simulates a request: it waits 800 ms and fails about
-        one time in three. The document lookup is also simulated.
+        one time in three. Document reads and ingestion use the Atlas API.
       </p>
     </main>
   );
@@ -452,18 +497,22 @@ const styles = `
   .document-heading > div > p:last-child { margin: 6px 0 0; color: #7a8698; font-size: 12px; line-height: 1.5; }
   .document-select-label { display: grid; flex: 0 0 auto; gap: 6px; color: #526077; font-size: 11px; font-weight: 700; }
   .document-select-label select { min-width: 154px; padding: 9px 30px 9px 10px; border: 1px solid #dce3ed; border-radius: 9px; background: #fff; color: #344156; font: inherit; font-size: 12px; }
-  .document-select-label select:focus-visible, .cancel-button:focus-visible { outline: 3px solid rgba(73, 116, 183, .28); outline-offset: 2px; }
+  .document-select-label select:focus-visible, .document-add-button:focus-visible { outline: 3px solid rgba(73, 116, 183, .28); outline-offset: 2px; }
   .document-result { min-height: 92px; padding: 17px 24px; border-top: 1px solid #edf0f5; border-bottom: 1px solid #edf0f5; background: #fbfcfe; }
   .document-message { display: flex; align-items: center; gap: 9px; margin: 0; color: #637087; font-size: 13px; }
+  .cache-message { margin: 8px 0 0; color: #637087; font-size: 11px; }
   .loaded-document > span { color: #526b92; font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
   .loaded-document h3 { margin: 5px 0; color: #28354a; font-size: 15px; }
   .loaded-document p { margin: 0; color: #637087; font-size: 13px; line-height: 1.5; }
   .document-error { margin: 0; color: #b5473b; font-size: 13px; }
   .document-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; }
   .document-actions p { margin: 0; color: #7a8698; font-size: 11px; line-height: 1.5; }
-  .cancel-button { flex: 0 0 auto; padding: 8px 11px; border: 1px solid #dce3ed; border-radius: 8px; background: #fff; color: #526077; cursor: pointer; font: inherit; font-size: 11px; font-weight: 700; }
-  .cancel-button:hover:not(:disabled) { border-color: #b5473b; color: #a63c30; }
-  .cancel-button:disabled { cursor: not-allowed; opacity: .48; }
+  .document-create-form { display: flex; flex: 0 0 auto; gap: 8px; }
+  .document-add-button { flex: 0 0 auto; padding: 8px 11px; border: 1px solid #dce3ed; border-radius: 8px; background: #fff; color: #526077; cursor: pointer; font: inherit; font-size: 11px; font-weight: 700; }
+  .document-add-button:hover:not(:disabled) { border-color: #b9c9df; background: #f5f8fc; }
+  .document-add-button:disabled { cursor: not-allowed; opacity: .48; }
+  .mutation-error { margin: 0; padding: 0 24px 14px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
   @media (max-width: 600px) {
     .ask-playground { padding: 38px 14px; }
@@ -479,6 +528,7 @@ const styles = `
     .document-heading { align-items: flex-start; flex-direction: column; padding: 18px 16px; }
     .document-select-label, .document-select-label select { width: 100%; }
     .document-result { padding: 16px; }
-    .document-actions { align-items: flex-start; padding: 12px 16px; }
+    .document-actions { align-items: stretch; flex-direction: column; padding: 12px 16px; }
+    .mutation-error { padding: 0 16px 14px; }
   }
 `;

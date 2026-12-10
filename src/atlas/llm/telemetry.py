@@ -28,12 +28,14 @@ class RequestTelemetry(BaseModel):
     outcome: str = "pending"
 
     @classmethod
-    def start(cls, model: str) -> "RequestTelemetry":
+    def start(
+        cls, model: str, prompt_version: str = "summarize-v1"
+    ) -> "RequestTelemetry":
         return cls(
             request_id=uuid4().hex,
             timestamp=datetime.now(UTC),
             model=model,
-            prompt_version="summarize-v1",
+            prompt_version=prompt_version,
         )
 
     def record_reply(self, reply: LLMReply, budget: Budget) -> None:

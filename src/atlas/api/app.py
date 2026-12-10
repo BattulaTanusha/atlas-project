@@ -1,6 +1,7 @@
 """FastAPI application for asynchronous Atlas ingestion."""
 
 import asyncio
+import os
 from collections.abc import AsyncIterator, Iterator, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -8,9 +9,11 @@ from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, HTTPException, Query, Response, status
+from fastapi.middleware.cors import CORSMiddleware
 from openai import AsyncOpenAI
 
 from atlas.api.fetch import EndpointResult, UpstreamPayloadError, fetch_endpoint
+from atlas.api.routes.chat import router as chat_router
 from atlas.api.routes.summarize import router as summarize_router
 from atlas.api.schemas import (
     CorpusDocumentResponse,
@@ -28,7 +31,7 @@ from atlas.ingest import (
     run_ingestion,
 )
 from atlas.ingest.sources import SourceLoadError, SourceRejection
-from atlas.llm.contracts import LLMClient
+from atlas.llm.contracts import LLMClient, LLMStreamingClient
 from atlas.llm.provider import OpenAICompatible
 from atlas.llm.settings import LLMSettings
 from atlas.llm.telemetry import DEFAULT_TELEMETRY_PATH, TelemetryWriter
@@ -50,9 +53,11 @@ def create_app(
     *,
     transport: httpx.AsyncBaseTransport | None = None,
     llm_client: LLMClient | None = None,
+    stream_client: LLMStreamingClient | None = None,
     llm_settings: LLMSettings | None = None,
     telemetry_path: Path | None = None,
     sample_tickets_path: Path | None = None,
+    bearer_token: str | None = None,
 ) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -86,7 +91,16 @@ def create_app(
             model_client = OpenAICompatible(openai_client, configured_llm.model)
         app.state.settings = configured
         app.state.llm_settings = configured_llm
+        app.state.bearer_token = bearer_token or os.getenv("ATLAS_BEARER_TOKEN")
         app.state.llm = llm_client or model_client
+        app.state.stream_llm = (
+            stream_client
+            or (
+                llm_client
+                if isinstance(llm_client, LLMStreamingClient)
+                else model_client
+            )
+        )
         app.state.telemetry_writer = TelemetryWriter(
             telemetry_path or DEFAULT_TELEMETRY_PATH
         )
@@ -118,7 +132,15 @@ def create_app(
         version="0.2.0",
         lifespan=lifespan,
     )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_cors_origins(),
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type", "Authorization"],
+        max_age=600,
+    )
     app.include_router(summarize_router)
+    app.include_router(chat_router)
 
     @app.get("/health", response_model=HealthResponse, tags=["service"])
     async def health() -> HealthResponse:
@@ -285,7 +307,20 @@ def _response_from_result(
     )
 
 
-_SAMPLE_TICKETS_PATH = Path(__file__).resolve().parents[3] / "data" / "tickets.csv"
+def _cors_origins() -> list[str]:
+    configured = os.getenv(
+        "ATLAS_CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    )
+    return [origin.strip() for origin in configured.split(",") if origin.strip()]
+
+
+_DEFAULT_SAMPLE_TICKETS_PATH = (
+    Path(__file__).resolve().parents[3] / "data" / "tickets.csv"
+)
+_SAMPLE_TICKETS_PATH = Path(
+    os.getenv("ATLAS_SAMPLE_TICKETS_PATH", str(_DEFAULT_SAMPLE_TICKETS_PATH))
+)
 app = create_app(
     sample_tickets_path=(
         _SAMPLE_TICKETS_PATH if _SAMPLE_TICKETS_PATH.is_file() else None

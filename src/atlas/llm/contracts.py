@@ -1,8 +1,8 @@
 """Provider-independent contracts for language-model calls."""
 
-from collections.abc import Sequence
+from collections.abc import AsyncGenerator, Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 
 from pydantic import BaseModel
 
@@ -37,3 +37,18 @@ class LLMClient(Protocol):
         max_tokens: int,
         temperature: float,
     ) -> LLMReply: ...
+
+
+@runtime_checkable
+class LLMStreamingClient(Protocol):
+    """Streaming text-completion capability used by the chat endpoint."""
+
+    model: str
+
+    def stream(
+        self,
+        messages: Sequence[ChatMessage],
+        *,
+        max_tokens: int,
+        temperature: float,
+    ) -> AsyncGenerator[str, None]: ...

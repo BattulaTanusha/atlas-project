@@ -52,6 +52,28 @@ models, plus the ticket-store protocol and in-memory implementation.
 `atlas.api` provides an async FastAPI service for bounded, retrying ingestion,
 health checks, browsing the in-memory corpus, and ticket summarization.
 
+### Versioned prompts and regression checks
+
+Prompts live under `src/atlas/prompts/templates/<task>/<version>.j2`. The
+`atlas.prompts` loader renders templates with strict undefined-variable checks
+and returns a prompt ID containing the task, version, and source hash. The
+summarize endpoint records that ID in telemetry; streaming chat returns it in
+the `X-Atlas-Prompt-ID` response header. Golden cases for summarization and
+knowledge Q&A are kept in separate dev and held-out splits under
+`src/atlas/prompts/golden/`.
+
+The normal `uv run pytest` suite exercises the regression scorer against both
+golden sets with a local fake model. To score a version against held-out cases
+with the configured model and write a report under `reports/`, run:
+
+```powershell
+uv run python -m atlas.prompts.regression summarize v1 heldout
+uv run python -m atlas.prompts.regression qa v1 heldout
+```
+
+These live checks make model calls and incur provider cost. Use the `dev`
+split while tuning; reserve `heldout` for the final comparison.
+
 ## Requirements and setup
 
 - Python 3.13 (the selected version is recorded in `.python-version`)
@@ -67,22 +89,40 @@ uv sync --locked --group dev
 `uv.lock` pins the resolved dependency versions so contributors can reproduce
 the environment with the same command.
 
-## Web client
+## Web clients
 
-The React client in `web/` includes the Day 7 interactive Ask Atlas chat panel;
-the existing `frontend/` demo remains unchanged. From `web/`, run
-`npm install` followed by `npm run dev` to start the Vite app.
+The React client in `web/` contains the Day 7 Ask Atlas dashboard, now connected
+to the FastAPI service with a generated OpenAPI TypeScript contract, TanStack
+Query document caching, and a cancellable SSE chat panel. The separate
+`frontend/` folder remains a small playground for React state and form exercises.
 
-The chat panel uses a controlled, validated input and keeps the conversation,
-loading state, and send errors in the reusable `useChat` hook. Messages appear
-optimistically while sending; on failure the pending message is removed, an
-error is shown, and the draft remains available for retry. In-flight sends are
-aborted when the panel unmounts. The default sender returns a simulated local
-reply; the chat is not connected to the backend yet.
+Start the API in one terminal from the repository root:
 
-Use `npm run build` for a TypeScript check and production build, or `npm test`
-for the component and chat behavior tests. See [web/README.md](web/README.md)
-for the component library and design-token overview.
+```powershell
+uv run uvicorn atlas.api.app:app --reload --host 127.0.0.1 --port 8000
+```
+
+In another terminal:
+
+```powershell
+Set-Location web
+npm install
+npm run dev
+```
+
+The API allows local Vite origins by default. Set `ATLAS_CORS_ORIGINS` to a
+comma-separated list of exact origins to override them. Vite proxies `/api` to
+the API on port 8000. `GET /documents` provides the cached document list,
+`POST /ingest` refreshes it from the configured upstream, and
+`POST /chat/stream` returns named SSE events (`status`, `token`, `done`, and
+`error`). The chat UI preserves partial output on stream failure, supports
+Stop/Retry, and displays first-token latency. Ingestion requires
+`ATLAS_API_BASE_URL`; sample CSV documents load at API startup when available.
+
+Regenerate the frontend contract after changing API routes or schemas with
+`npm run gen:api` from `web/` while the API is running. Use `npm run build` for
+a TypeScript check and production build, or `npm test` for component and stream
+behavior tests. See [web/README.md](web/README.md) for client setup.
 
 ## Run
 
@@ -103,12 +143,25 @@ Generate the Day 3 data and API plumbing lesson fixtures (standard library
 only; writes to `data/` beside the script):
 
 ```powershell
-python generate_sample_data.py
+uv run python generate_sample_data.py
 ```
 
 Use `--output-dir` to choose another destination, or `--seed` to change the
 random sample values. The generated `data/kb/` and `data/tickets.csv` can be
-loaded by the Markdown and CSV ingestion sources.
+loaded by the Markdown and CSV ingestion sources. Generated fixtures are
+valid by default; pass `--include-invalid-examples` only when demonstrating
+ingestion rejection and data-quality reporting.
+
+### Try the streaming demo
+
+Set `OPENAI_API_KEY` or `ATLAS_LLM_API_KEY` in the API process environment, then
+start the API and web client using the commands in [web/README.md](web/README.md).
+Open the Vite URL (normally `http://localhost:5173/`), enter a prompt in **Ask
+Atlas**, and watch the answer and first-token status update. The API key belongs
+only in the backend environment; never put it in a `VITE_*` variable or commit
+it. The demo uses `fetch` plus SSE because chat is a cancellable JSON `POST`;
+the client buffers partial network chunks into complete event frames before
+decoding them.
 
 ## Quality checks
 

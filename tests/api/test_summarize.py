@@ -11,6 +11,7 @@ from atlas.ingest import IngestSettings
 from atlas.ingest.schemas import CorpusRecord
 from atlas.llm.contracts import ChatMessage, LLMReply
 from atlas.llm.settings import LLMSettings
+from atlas.prompts import prompt
 
 GOOD_SUMMARY = {
     "severity": "high",
@@ -88,6 +89,7 @@ def test_summarize_returns_valid_output_and_persists_telemetry(tmp_path: Path) -
     body = response.json()
     assert body["summary"] == GOOD_SUMMARY
     assert body["telemetry"]["outcome"] == "ok"
+    assert body["telemetry"]["prompt_version"] == prompt("summarize")[1]
     assert body["telemetry"]["attempts"] == 1
     assert body["telemetry"]["input_tokens"] == 100
     assert body["telemetry"]["output_tokens"] == 20

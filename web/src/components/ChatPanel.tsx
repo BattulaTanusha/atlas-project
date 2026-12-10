@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useChat, type MessageSender } from "../hooks/useChat";
 import { Button } from "./Button";
 import { Icon } from "./Icon";
@@ -29,11 +29,56 @@ export interface ChatPanelProps {
 }
 
 export function ChatPanel({ sender }: ChatPanelProps) {
-  const { messages, isLoading, error, sendMessage } = useChat(sender);
+  const {
+    messages,
+    isLoading,
+    error,
+    streamStatus,
+    firstTokenMs,
+    canRetry,
+    sendMessage,
+    stopMessage,
+    retryLast,
+  } = useChat(sender);
   const [draft, setDraft] = useState("");
   const [touched, setTouched] = useState(false);
+  const conversationRef = useRef<HTMLDivElement>(null);
+  const shouldFollowConversation = useRef(true);
   const validationError = validateMessage(draft);
   const visibleValidationError = touched ? validationError : "";
+
+  useEffect(() => {
+    const conversation = conversationRef.current;
+    if (conversation && shouldFollowConversation.current) {
+      conversation.scrollTop = conversation.scrollHeight;
+    }
+  }, [messages]);
+
+  useEffect(() => {
+    if (!isLoading) {
+      return;
+    }
+
+    function stopOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        stopMessage();
+      }
+    }
+
+    document.addEventListener("keydown", stopOnEscape);
+    return () => document.removeEventListener("keydown", stopOnEscape);
+  }, [isLoading, stopMessage]);
+
+  function handleConversationScroll() {
+    const conversation = conversationRef.current;
+    if (conversation) {
+      shouldFollowConversation.current =
+        conversation.scrollHeight -
+          conversation.scrollTop -
+          conversation.clientHeight <=
+        48;
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,6 +93,13 @@ export function ChatPanel({ sender }: ChatPanelProps) {
     }
   }
 
+  async function handleRetry() {
+    if (await retryLast()) {
+      setDraft("");
+      setTouched(false);
+    }
+  }
+
   function chooseSuggestion(suggestion: string) {
     setDraft(suggestion);
     setTouched(false);
@@ -57,9 +109,12 @@ export function ChatPanel({ sender }: ChatPanelProps) {
   return (
     <div className="space-y-5">
       <div
-        aria-live="polite"
-        aria-relevant="additions text"
+        aria-label="Conversation"
+        aria-busy={isLoading}
         className="max-h-96 space-y-5 overflow-y-auto"
+        onScroll={handleConversationScroll}
+        ref={conversationRef}
+        role="region"
       >
         {messages.map((message) => (
           <MessageBubble
@@ -67,21 +122,74 @@ export function ChatPanel({ sender }: ChatPanelProps) {
             key={message.id}
             role={message.role}
             timestamp={
-              message.status === "sending" ? "Sending..." : message.timestamp
+              message.status === "sending"
+                ? "Streaming..."
+                : message.status === "stopped"
+                  ? "Stopped"
+                  : message.status === "error"
+                    ? "Interrupted"
+                    : message.timestamp
             }
           />
         ))}
       </div>
 
-      {isLoading && (
+      <div className="flex items-center justify-between gap-3">
         <p className="text-xs text-atlas-muted" role="status">
-          Atlas is thinking…
+          {isLoading
+            ? streamStatus === "waiting"
+              ? "Waiting for the first token…"
+              : `Streaming answer · first token in ${firstTokenMs ?? 0} ms`
+            : streamStatus === "complete"
+              ? `Answer complete · first token in ${firstTokenMs ?? "—"} ms`
+              : streamStatus === "stopped"
+                ? "Stopped · partial answer kept"
+                : ""}
         </p>
-      )}
+        {isLoading && (
+          <Button
+            aria-keyshortcuts="Escape"
+            onClick={stopMessage}
+            size="sm"
+            type="button"
+            variant="secondary"
+          >
+            Stop
+          </Button>
+        )}
+      </div>
       {error && (
-        <p className="rounded-lg bg-atlas-rose px-3 py-2 text-xs text-atlas-red" role="alert">
-          Could not send your message. Your draft is still here. {error}
-        </p>
+        <div
+          className="flex items-center justify-between gap-3 rounded-lg bg-atlas-rose px-3 py-2 text-xs text-atlas-red"
+          role="alert"
+        >
+          <p>
+            Could not complete the answer. Your draft and partial response are
+            kept. {error}
+          </p>
+          {canRetry && (
+            <Button
+              className="shrink-0"
+              onClick={() => void handleRetry()}
+              size="sm"
+              type="button"
+              variant="secondary"
+            >
+              Retry
+            </Button>
+          )}
+        </div>
+      )}
+
+      {canRetry && !error && !isLoading && (
+        <Button
+          onClick={() => void handleRetry()}
+          size="sm"
+          type="button"
+          variant="secondary"
+        >
+          Retry
+        </Button>
       )}
 
       <div>

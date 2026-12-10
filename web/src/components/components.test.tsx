@@ -1,5 +1,11 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { useState } from "react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Badge } from "./Badge";
 import { Button } from "./Button";
 import { Card } from "./Card";
@@ -8,6 +14,8 @@ import { MessageBubble } from "./MessageBubble";
 import { Modal } from "./Modal";
 import { Skeleton } from "./Skeleton";
 import { Toast } from "./Toast";
+
+afterEach(cleanup);
 
 describe("shared components", () => {
   it("renders button children and preserves native disabled behavior", () => {
@@ -114,6 +122,40 @@ describe("shared components", () => {
     );
     fireEvent.keyDown(document, { key: "Escape" });
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it("traps modal focus and restores focus to the opener on close", () => {
+    function DialogHarness() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button onClick={() => setOpen(true)} type="button">
+            Open dialog
+          </button>
+          {open && (
+            <Modal
+              onClose={() => setOpen(false)}
+              open
+              title="Focusable dialog"
+            >
+              <button type="button">Dialog action</button>
+            </Modal>
+          )}
+        </>
+      );
+    }
+
+    render(<DialogHarness />);
+    const opener = screen.getByRole("button", { name: "Open dialog" });
+    opener.focus();
+    fireEvent.click(opener);
+    expect(screen.getByRole("button", { name: "Close dialog" })).toHaveFocus();
+
+    fireEvent.keyDown(document, { key: "Tab", shiftKey: true });
+    expect(screen.getByRole("button", { name: "Dialog action" })).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
+
+    expect(opener).toHaveFocus();
   });
 
   it("renders an empty state and its optional action", () => {

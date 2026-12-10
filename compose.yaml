@@ -1,0 +1,36 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ATLAS_API_BASE_URL: ${ATLAS_API_BASE_URL:-}
+      ATLAS_BEARER_TOKEN: ${ATLAS_BEARER_TOKEN:-}
+      ATLAS_CORS_ORIGINS: http://localhost:${ATLAS_WEB_PORT:-8080}
+      ATLAS_LLM_API_KEY: ${ATLAS_LLM_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ATLAS_SAMPLE_TICKETS_PATH: /app/data/tickets.csv
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)"
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${ATLAS_WEB_PORT:-8080}:80"
+    restart: unless-stopped

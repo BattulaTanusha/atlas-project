@@ -84,7 +84,12 @@ def _format_date(value: datetime, rng: random.Random) -> str:
     return value.strftime(rng.choice(formats))
 
 
-def generate_sample_data(data_dir: Path, seed: int = 7) -> list[Path]:
+def generate_sample_data(
+    data_dir: Path,
+    seed: int = 7,
+    *,
+    include_invalid_examples: bool = False,
+) -> list[Path]:
     """Create the lesson's Markdown, CSV, JSON, JSONL, YAML, and text fixtures."""
     rng = random.Random(seed)
     kb_dir = data_dir / "kb"
@@ -132,20 +137,20 @@ def generate_sample_data(data_dir: Path, seed: int = 7) -> list[Path]:
             }
         )
 
-    for row in rng.sample(rows, 12):
-        row["title"] = ""
-    for row in rng.sample(rows, 6):
-        row["title"] = "ok"
-    for row in rng.sample(rows, 5):
-        row["id"] += "a"
-    for row in rng.sample(rows, 8):
-        row["created_at"] = rng.choice(["not a date", "31/02/2026", ""])
-    for row in rng.sample(rows, 4):
-        row["closed_at"] = "2020-01-01 00:00:00"
-    for row in rng.sample(rows, 7):
-        row["customer_id"] = "C-999"
-
-    rows.extend(dict(row, priority="high") for row in rng.sample(rows, 24))
+    if include_invalid_examples:
+        for row in rng.sample(rows, 12):
+            row["title"] = ""
+        for row in rng.sample(rows, 6):
+            row["title"] = "ok"
+        for row in rng.sample(rows, 5):
+            row["id"] += "a"
+        for row in rng.sample(rows, 8):
+            row["created_at"] = rng.choice(["not a date", "31/02/2026", ""])
+        for row in rng.sample(rows, 4):
+            row["closed_at"] = "2020-01-01 00:00:00"
+        for row in rng.sample(rows, 7):
+            row["customer_id"] = "C-999"
+        rows.extend(dict(row, priority="high") for row in rng.sample(rows, 24))
     rng.shuffle(rows)
 
     with (data_dir / "tickets.csv").open(
@@ -188,7 +193,12 @@ def generate_sample_data(data_dir: Path, seed: int = 7) -> list[Path]:
         json.dumps({"event": "login", "user": f"u{number}"})
         for number in range(5)
     ]
-    events.insert(3, '{"event": "logout", "user": ')
+    logout = (
+        '{"event": "logout", "user": '
+        if include_invalid_examples
+        else json.dumps({"event": "logout", "user": "u2"})
+    )
+    events.insert(3, logout)
     (data_dir / "events.jsonl").write_text(
         "\n".join(events) + "\n",
         encoding="utf-8",
@@ -201,7 +211,11 @@ def generate_sample_data(data_dir: Path, seed: int = 7) -> list[Path]:
         "markdown:\n  path: data/kb\n"
         "csv:\n  path: data/tickets.csv\n  encoding: utf-8-sig\n"
         "api:\n  page_size: 20\n"
-        "region: NO   # intentionally unquoted for the YAML parsing demo\n",
+        + (
+            "region: NO   # intentionally unquoted for the YAML parsing demo\n"
+            if include_invalid_examples
+            else 'region: "NO"\n'
+        ),
         encoding="utf-8",
     )
 
@@ -230,10 +244,19 @@ def main() -> None:
         default=7,
         help="random seed for reproducible sample values (default: 7)",
     )
+    parser.add_argument(
+        "--include-invalid-examples",
+        action="store_true",
+        help="add malformed rows for ingestion rejection exercises",
+    )
     args = parser.parse_args()
 
     data_dir = args.output_dir.resolve()
-    files = generate_sample_data(data_dir, seed=args.seed)
+    files = generate_sample_data(
+        data_dir,
+        seed=args.seed,
+        include_invalid_examples=args.include_invalid_examples,
+    )
     print(f"Generated {len(files)} files in {data_dir}:")
     for path in files:
         print(f"  {path.relative_to(data_dir)}")
