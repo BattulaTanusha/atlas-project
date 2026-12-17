@@ -1,6 +1,7 @@
 """Validated request and response contracts for the Atlas API."""
 
 from typing import Annotated, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -105,11 +106,19 @@ class ChatStreamIn(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     message: str = Field(min_length=3, max_length=500)
+    session_id: UUID
     document_id: str | None = Field(default=None, min_length=1, max_length=256)
+    owner: str | None = Field(default=None, min_length=1, max_length=100)
+    category: str | None = Field(default=None, min_length=1, max_length=100)
+
+
+class ChatSessionOut(BaseModel):
+    session_id: UUID
 
 
 __all__ = [
     "ChatStreamIn",
+    "ChatSessionOut",
     "CorpusDocumentResponse",
     "DocumentListResponse",
     "HealthResponse",

@@ -9,12 +9,103 @@ import {
 import axe from "axe-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "../api/client";
+import { setAccessToken } from "../auth/token";
 import type { MessageSender } from "../hooks/useChat";
 import { ChatPanel } from "./ChatPanel";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  setAccessToken(null);
+});
 
 describe("ChatPanel", () => {
+  it("creates a server session, streams messages, and renders sources", async () => {
+    setAccessToken("demo-token");
+    const firstSources = [{
+      n: 1,
+      doc_id: "kb:vpn#1",
+      title: "VPN setup",
+      quote: "Search for Acme VPN in Software Center.",
+    }];
+    const secondSources = [{
+      n: 1,
+      doc_id: "kb:vpn#2",
+      title: "VPN setup",
+      quote: "Open Self Service and search for Acme VPN.",
+    }];
+    const streamResponse = (sources: typeof firstSources, answer: string) =>
+      new Response(
+        'event: status\ndata: {"status":"started"}\n\n' +
+          `event: sources\ndata: ${JSON.stringify({ sources })}\n\n` +
+          `event: token\ndata: ${JSON.stringify({ text: answer })}\n\n` +
+          `event: done\ndata: ${JSON.stringify({ status: "complete", citations: sources })}\n\n`,
+        { status: 200, headers: { "Content-Type": "text/event-stream" } },
+      );
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ session_id: "session-uuid" }), {
+        status: 201,
+        headers: { "Content-Type": "application/json" },
+      }))
+      .mockResolvedValueOnce(streamResponse(firstSources, "Install it from Software Center [1]."))
+      .mockResolvedValueOnce(streamResponse(secondSources, "On macOS, use Self Service [1]."));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<ChatPanel />);
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Ask Atlas a question" }),
+      { target: { value: "How do I install VPN?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+
+    const sourceLink = await screen.findByRole("link", { name: "Source 1: VPN setup" });
+    expect(sourceLink).toHaveAttribute("href", expect.stringMatching(/-source-1$/));
+    expect(screen.getByText("Search for Acme VPN in Software Center.")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Answer complete"));
+    expect(fetchMock).toHaveBeenNthCalledWith(1, expect.stringMatching(/\/chat\/session$/),
+      expect.objectContaining({ method: "POST" }));
+    expect(fetchMock).toHaveBeenNthCalledWith(2, expect.stringMatching(/\/chat\/stream$/),
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ message: "How do I install VPN?", session_id: "session-uuid" }),
+      }));
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Ask Atlas a question" }),
+      { target: { value: "And on macOS?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    await screen.findByText(/On macOS, use Self Service/);
+    expect(fetchMock).toHaveBeenNthCalledWith(3, expect.stringMatching(/\/chat\/stream$/),
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ message: "And on macOS?", session_id: "session-uuid" }),
+      }));
+  });
+
+  it("links inline citations to their source excerpts", async () => {
+    const sender: MessageSender = async (_content, _signal, onToken) => {
+      onToken("Use the VPN client [1].");
+      return [{ n: 1, doc_id: "kb:vpn#1", title: "VPN setup", quote: "Install the VPN client." }];
+    };
+    render(<ChatPanel sender={sender} />);
+    fireEvent.change(screen.getByRole("textbox", { name: "Ask Atlas a question" }),
+      { target: { value: "How do I install VPN?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    const link = await screen.findByRole("link", { name: "Source 1: VPN setup" });
+    const target = link.getAttribute("href")?.slice(1);
+    expect(target && document.getElementById(target)).toHaveTextContent("Install the VPN client.");
+  });
+
+  it("shows a refusal without a sources section", async () => {
+    const sender: MessageSender = async (_content, _signal, onToken) => {
+      onToken("I can't find this in the knowledge base.");
+      return [];
+    };
+    render(<ChatPanel sender={sender} />);
+    fireEvent.change(screen.getByRole("textbox", { name: "Ask Atlas a question" }),
+      { target: { value: "What is the capital of Mars?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    expect(await screen.findByText("I can't find this in the knowledge base.")).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Sources" })).not.toBeInTheDocument();
+  });
+
   it("shows a message optimistically while sending, then renders the reply", async () => {
     let resolveReply: () => void = () => undefined;
     let emitToken: (token: string) => void = () => undefined;
@@ -42,12 +133,15 @@ describe("ChatPanel", () => {
 
     expect(screen.getByText("Summarize recent tickets")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Waiting for the first token",
+      "Finding sources",
     );
     expect(screen.getByRole("button", { name: "Send message" })).toBeDisabled();
     expect(sender).toHaveBeenCalledWith(
       "Summarize recent tickets",
       expect.any(AbortSignal),
+      expect.any(Function),
+      expect.any(Function),
+      null,
       expect.any(Function),
     );
 
@@ -66,7 +160,7 @@ describe("ChatPanel", () => {
     ).toBeInTheDocument();
     expect(input).toHaveValue("");
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Answer complete · first token in",
+      "Answer complete ·",
     );
   });
 
@@ -173,7 +267,7 @@ describe("ChatPanel", () => {
       { target: { value: "Explain the latest ticket" } },
     );
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
-    expect(await screen.findByText("Waiting for the first token…")).toBeInTheDocument();
+    expect(await screen.findByText("Finding sources…")).toBeInTheDocument();
 
     await act(async () => emitToken("A streamed answer."));
 

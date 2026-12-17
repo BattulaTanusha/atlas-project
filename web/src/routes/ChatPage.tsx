@@ -4,7 +4,7 @@ import { RoutePage } from "./RoutePage";
 export default function ChatPage() {
   return (
     <RoutePage
-      description="Ask questions about your support team. Responses arrive as an accessible live stream."
+      description="Ask questions about your support team's knowledge base."
       title="Atlas chat"
     >
       <section

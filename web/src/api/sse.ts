@@ -4,6 +4,7 @@ import { getAccessToken } from "../auth/token";
 
 export type ChatStreamRequest =
   paths["/chat/stream"]["post"]["requestBody"]["content"]["application/json"];
+export type ChatSource = { n: number; doc_id: string; title: string; quote: string };
 
 type StreamEvent = {
   event: string;
@@ -130,11 +131,50 @@ async function responseError(response: Response): Promise<ApiError> {
   return new ApiError(kind, message, response.status, detail);
 }
 
+export async function createChatSession(signal: AbortSignal): Promise<string> {
+  let response: Response;
+  try {
+    const token = getAccessToken();
+    response = await fetch(`${API_BASE_URL.replace(/\/$/, "")}/chat/session`, {
+      method: "POST",
+      headers: token ? { Authorization: "Bearer " + token } : {},
+      signal,
+    });
+  } catch (error) {
+    if (signal.aborted) {
+      throw new ApiError("aborted", "The request was cancelled.");
+    }
+    throw new ApiError(
+      "network",
+      error instanceof Error ? error.message : "The network request failed.",
+    );
+  }
+  if (!response.ok) {
+    throw await responseError(response);
+  }
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new ApiError("server", "The server returned an invalid session.");
+  }
+  if (
+    typeof payload !== "object" ||
+    payload === null ||
+    !("session_id" in payload) ||
+    typeof payload.session_id !== "string"
+  ) {
+    throw new ApiError("server", "The server returned an invalid session.");
+  }
+  return payload.session_id;
+}
+
 export async function streamChat(
   request: ChatStreamRequest,
   signal: AbortSignal,
   onToken: (token: string) => void,
-): Promise<void> {
+  onSources: (sources: ChatSource[]) => void = () => undefined,
+): Promise<ChatSource[]> {
   const timeoutController = new AbortController();
   const timeoutId = window.setTimeout(
     () => timeoutController.abort(new DOMException("Request timed out.", "TimeoutError")),
@@ -143,6 +183,7 @@ export async function streamChat(
   const combinedSignal = AbortSignal.any([signal, timeoutController.signal]);
   let response: Response | undefined;
   let done = false;
+  let citations: ChatSource[] = [];
 
   try {
     for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -153,7 +194,7 @@ export async function streamChat(
         });
         const token = getAccessToken();
         if (token) {
-          headers.set("Authorization", `Bearer ${token}`);
+          headers.set("Authorization", "Bearer " + token);
         }
         response = await fetch(
           `${API_BASE_URL.replace(/\/$/, "")}/chat/stream`,
@@ -222,6 +263,23 @@ export async function streamChat(
         ) {
           onToken(payload.text);
         }
+      } else if (event.event === "sources") {
+        let payload: unknown;
+        try {
+          payload = JSON.parse(event.data);
+        } catch {
+          throw new ApiError("server", "The source event contained invalid data.");
+        }
+        if (
+          typeof payload !== "object" ||
+          payload === null ||
+          !("sources" in payload) ||
+          !Array.isArray(payload.sources) ||
+          !payload.sources.every(isChatSource)
+        ) {
+          throw new ApiError("server", "The source event contained invalid data.");
+        }
+        onSources(payload.sources);
       } else if (event.event === "error") {
         let payload: unknown;
         try {
@@ -242,6 +300,21 @@ export async function streamChat(
         throw new ApiError(kind, payload.message);
       } else if (event.event === "done") {
         done = true;
+        let payload: unknown;
+        try {
+          payload = JSON.parse(event.data);
+        } catch {
+          throw new ApiError("server", "The completion event contained invalid data.");
+        }
+        if (
+          typeof payload === "object" &&
+          payload !== null &&
+          "citations" in payload &&
+          Array.isArray(payload.citations) &&
+          payload.citations.every(isChatSource)
+        ) {
+          citations = payload.citations;
+        }
       }
     }
 
@@ -252,6 +325,7 @@ export async function streamChat(
     if (!done) {
       throw new ApiError("network", "The connection closed before the answer completed.");
     }
+    return citations;
   } catch (error) {
     const aborted = abortError(signal, timeoutController.signal);
     if (aborted) {
@@ -267,4 +341,19 @@ export async function streamChat(
   } finally {
     window.clearTimeout(timeoutId);
   }
+}
+
+function isChatSource(value: unknown): value is ChatSource {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "n" in value &&
+    typeof value.n === "number" &&
+    "doc_id" in value &&
+    typeof value.doc_id === "string" &&
+    "title" in value &&
+    typeof value.title === "string" &&
+    "quote" in value &&
+    typeof value.quote === "string"
+  );
 }

@@ -12,7 +12,7 @@ env = Environment(
     keep_trailing_newline=True,
 )
 
-CURRENT = {"summarize": "v1", "qa": "v1"}
+CURRENT = {"summarize": "v1", "qa": "v1", "ask": "v1"}
 
 
 def render(name: str, version: str, **variables: object) -> str:

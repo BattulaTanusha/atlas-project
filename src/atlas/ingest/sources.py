@@ -73,7 +73,11 @@ def _markdown_sections(content: str) -> list[tuple[str, str]]:
         sections.append((current_title, current_body))
     if not sections:
         title = next(
-            (line[2:].strip() for line in content.splitlines() if line.startswith("# ")),
+            (
+                line[2:].strip()
+                for line in content.splitlines()
+                if line.startswith("# ")
+            ),
             "",
         )
         body = "\n".join(
@@ -102,9 +106,7 @@ class MarkdownSource:
                 updated = front_matter.get("updated")
                 owner = front_matter.get("owner", "")
                 tags = front_matter.get("tags", [])
-                document_id = (
-                    path.relative_to(self.folder).with_suffix("").as_posix()
-                )
+                document_id = path.relative_to(self.folder).with_suffix("").as_posix()
                 for section_number, (title, text) in enumerate(sections, start=1):
                     section_id = f"kb:{document_id}#{section_number}"
                     if not title or not text:
@@ -117,6 +119,8 @@ class MarkdownSource:
                         "owner": str(owner),
                         "heading": title,
                     }
+                    if front_matter.get("status") is not None:
+                        section_metadata["status"] = str(front_matter["status"])
                     if isinstance(tags, list):
                         section_metadata["tags"] = ",".join(map(str, tags))
                     record: dict[str, object] = {
@@ -155,7 +159,9 @@ class CsvSource:
                 for line_number, row in enumerate(reader, start=2):
                     if None in row:
                         yield SourceRejection(
-                            self.name, row.get("id"), f"extra CSV values on line {line_number}"
+                            self.name,
+                            row.get("id"),
+                            f"extra CSV values on line {line_number}",
                         )
                         continue
                     yield {key: value for key, value in row.items() if key is not None}
@@ -210,9 +216,7 @@ class RestSource:
                 return None
         return min(max(seconds, 0.0), cap)
 
-    def _wait_before_retry(
-        self, attempt: int, response: httpx.Response | None
-    ) -> None:
+    def _wait_before_retry(self, attempt: int, response: httpx.Response | None) -> None:
         retry_after = self._retry_after(response, self.retry_cap_seconds)
         if retry_after is None:
             ceiling = min(
@@ -237,7 +241,10 @@ class RestSource:
                     response = self.client.get(self.endpoint, params={"page": page})
                 except httpx.TransportError:
                     response = None
-                if response is not None and response.status_code not in RETRYABLE_STATUS_CODES:
+                if (
+                    response is not None
+                    and response.status_code not in RETRYABLE_STATUS_CODES
+                ):
                     response.raise_for_status()
                     break
                 if attempt < self.retries:
@@ -253,11 +260,11 @@ class RestSource:
             try:
                 body = response.json()
             except ValueError as exc:
-                raise SourceLoadError(f"REST page {page} returned invalid JSON") from exc
-            if not isinstance(body, dict) or not isinstance(body.get("items"), list):
                 raise SourceLoadError(
-                    f"REST page {page} must contain an 'items' list"
-                )
+                    f"REST page {page} returned invalid JSON"
+                ) from exc
+            if not isinstance(body, dict) or not isinstance(body.get("items"), list):
+                raise SourceLoadError(f"REST page {page} must contain an 'items' list")
             next_page = body.get("next_page")
             if next_page is not None and (
                 isinstance(next_page, bool) or not isinstance(next_page, (int, str))
@@ -266,9 +273,7 @@ class RestSource:
                     f"REST page {page} has an invalid next_page cursor"
                 )
             if isinstance(next_page, str) and not next_page.strip():
-                raise SourceLoadError(
-                    f"REST page {page} has a blank next_page cursor"
-                )
+                raise SourceLoadError(f"REST page {page} has a blank next_page cursor")
             for item in body["items"]:
                 if isinstance(item, Mapping):
                     yield item

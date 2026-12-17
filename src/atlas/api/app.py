@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from openai import AsyncOpenAI
 
 from atlas.api.fetch import EndpointResult, UpstreamPayloadError, fetch_endpoint
+from atlas.api.routes.ask import router as ask_router
 from atlas.api.routes.chat import router as chat_router
 from atlas.api.routes.summarize import router as summarize_router
 from atlas.api.schemas import (
@@ -23,6 +24,8 @@ from atlas.api.schemas import (
     IngestResponse,
     RejectedRecordResponse,
 )
+from atlas.chains.history import SessionHistoryStore
+from atlas.chains.models import ChatModels, build_models
 from atlas.ingest import (
     CsvSource,
     IngestError,
@@ -35,6 +38,8 @@ from atlas.llm.contracts import LLMClient, LLMStreamingClient
 from atlas.llm.provider import OpenAICompatible
 from atlas.llm.settings import LLMSettings
 from atlas.llm.telemetry import DEFAULT_TELEMETRY_PATH, TelemetryWriter
+from atlas.rag.settings import RAGSettings
+from atlas.rag.store import Store
 
 
 @dataclass(slots=True)
@@ -58,6 +63,10 @@ def create_app(
     telemetry_path: Path | None = None,
     sample_tickets_path: Path | None = None,
     bearer_token: str | None = None,
+    rag_store: Store | None = None,
+    rag_settings: RAGSettings | None = None,
+    chat_models: ChatModels | None = None,
+    history_store: SessionHistoryStore | None = None,
 ) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -92,22 +101,22 @@ def create_app(
         app.state.settings = configured
         app.state.llm_settings = configured_llm
         app.state.bearer_token = bearer_token or os.getenv("ATLAS_BEARER_TOKEN")
+        app.state.rag_store = rag_store
+        app.state.rag_settings = rag_settings or RAGSettings.from_env()
+        app.state.chat_models = chat_models or (
+            build_models(configured_llm) if configured_llm.api_key else None
+        )
+        app.state.history_store = history_store
+        app.state.history_store_lock = asyncio.Lock()
         app.state.llm = llm_client or model_client
-        app.state.stream_llm = (
-            stream_client
-            or (
-                llm_client
-                if isinstance(llm_client, LLMStreamingClient)
-                else model_client
-            )
+        app.state.stream_llm = stream_client or (
+            llm_client if isinstance(llm_client, LLMStreamingClient) else model_client
         )
         app.state.telemetry_writer = TelemetryWriter(
             telemetry_path or DEFAULT_TELEMETRY_PATH
         )
         app.state.http_client = client
-        app.state.upstream_semaphore = asyncio.Semaphore(
-            configured.max_concurrency
-        )
+        app.state.upstream_semaphore = asyncio.Semaphore(configured.max_concurrency)
         sample_documents = (
             run_ingestion(
                 [CsvSource(sample_tickets_path)],
@@ -141,6 +150,7 @@ def create_app(
     )
     app.include_router(summarize_router)
     app.include_router(chat_router)
+    app.include_router(ask_router)
 
     @app.get("/health", response_model=HealthResponse, tags=["service"])
     async def health() -> HealthResponse:
@@ -151,7 +161,10 @@ def create_app(
         response_model=IngestResponse,
         status_code=status.HTTP_200_OK,
         responses={
-            409: {"model": IngestResponse, "description": "Quality gate rejected the batch"},
+            409: {
+                "model": IngestResponse,
+                "description": "Quality gate rejected the batch",
+            },
             502: {"description": "The upstream service returned an invalid response"},
             503: {"description": "No upstream API is configured"},
         },

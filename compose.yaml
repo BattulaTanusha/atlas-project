@@ -10,6 +10,13 @@ services:
       ATLAS_LLM_API_KEY: ${ATLAS_LLM_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       ATLAS_SAMPLE_TICKETS_PATH: /app/data/tickets.csv
+      ATLAS_CONVERSATION_DB: /app/state/conversation_history.sqlite3
+      ATLAS_ENVIRONMENT: ${ATLAS_ENVIRONMENT:-production}
+      LANGSMITH_TRACING: ${LANGSMITH_TRACING:-false}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-atlas-copilot}
+    volumes:
+      - atlas-conversation-state:/app/state
     expose:
       - "8000"
     healthcheck:
@@ -34,3 +41,6 @@ services:
     ports:
       - "${ATLAS_WEB_PORT:-8080}:80"
     restart: unless-stopped
+
+volumes:
+  atlas-conversation-state:

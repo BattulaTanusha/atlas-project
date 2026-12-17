@@ -5,9 +5,9 @@ import { Icon } from "./Icon";
 import { MessageBubble } from "./MessageBubble";
 
 const suggestions = [
-  "Summarize the latest critical tickets",
-  "Find articles about account access",
-  "What changed in the support queue today?",
+  "How do I set up the VPN?",
+  "How do I reset my password?",
+  "How do I submit an expense claim?",
 ];
 
 function validateMessage(message: string): string {
@@ -118,12 +118,14 @@ export function ChatPanel({ sender }: ChatPanelProps) {
       >
         {messages.map((message) => (
           <MessageBubble
+            citations={message.citations}
             content={message.content}
             key={message.id}
+            messageId={message.id}
             role={message.role}
             timestamp={
               message.status === "sending"
-                ? "Streaming..."
+                ? "Working..."
                 : message.status === "stopped"
                   ? "Stopped"
                   : message.status === "error"
@@ -138,10 +140,10 @@ export function ChatPanel({ sender }: ChatPanelProps) {
         <p className="text-xs text-atlas-muted" role="status">
           {isLoading
             ? streamStatus === "waiting"
-              ? "Waiting for the first token…"
-              : `Streaming answer · first token in ${firstTokenMs ?? 0} ms`
+              ? "Finding sources…"
+              : "Answer received"
             : streamStatus === "complete"
-              ? `Answer complete · first token in ${firstTokenMs ?? "—"} ms`
+              ? `Answer complete · ${firstTokenMs ?? "—"} ms`
               : streamStatus === "stopped"
                 ? "Stopped · partial answer kept"
                 : ""}

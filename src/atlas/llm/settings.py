@@ -14,6 +14,7 @@ class LLMSettings:
     api_key: str | None = field(default=None, repr=False)
     base_url: str | None = None
     model: str = "gpt-4o-mini"
+    rewrite_model: str | None = None
     timeout_seconds: float = 30.0
     cost_cap_usd: float = 0.50
     max_output_tokens: int = 400
@@ -30,6 +31,8 @@ class LLMSettings:
             raise ValueError("LLM attempts must be between one and three")
         if not self.model.strip():
             raise ValueError("LLM model must not be blank")
+        if self.rewrite_model is not None and not self.rewrite_model.strip():
+            raise ValueError("rewrite model must not be blank")
 
     @classmethod
     def from_env(cls) -> "LLMSettings":
@@ -38,6 +41,7 @@ class LLMSettings:
             api_key=os.getenv("OPENAI_API_KEY") or os.getenv("ATLAS_LLM_API_KEY"),
             base_url=os.getenv("ATLAS_LLM_BASE_URL") or None,
             model=os.getenv("ATLAS_LLM_MODEL", "gpt-4o-mini"),
+            rewrite_model=os.getenv("ATLAS_RAG_REWRITE_MODEL") or None,
             timeout_seconds=float(os.getenv("ATLAS_LLM_TIMEOUT_SECONDS", "30")),
             cost_cap_usd=float(os.getenv("ATLAS_LLM_COST_CAP_USD", "0.50")),
             max_output_tokens=int(os.getenv("ATLAS_LLM_MAX_OUTPUT_TOKENS", "400")),

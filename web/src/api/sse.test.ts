@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setAccessToken } from "../auth/token";
-import { readSSE, streamChat } from "./sse";
+import { createChatSession, readSSE, streamChat } from "./sse";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -45,15 +45,19 @@ describe("readSSE", () => {
 describe("streamChat", () => {
   it("renders tokens from an SSE response and requires a done event", async () => {
     setAccessToken("stream-token");
+    const sources = [
+      { n: 1, doc_id: "kb:vpn", title: "VPN", quote: "Use the VPN profile." },
+    ];
     const fetch = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
       expect(new Headers(init?.headers).get("Authorization")).toBe(
         "Bearer stream-token",
       );
       return streamResponse(
         'event: status\ndata: {"status":"started"}\n\n' +
+          `event: sources\ndata: ${JSON.stringify({ sources })}\n\n` +
           'event: token\ndata: {"text":"Hello "}\n\n' +
           'event: token\ndata: {"text":"Atlas"}\n\n' +
-          'event: done\ndata: {"status":"complete"}\n\n',
+          `event: done\ndata: ${JSON.stringify({ status: "complete", citations: sources })}\n\n`,
       );
     });
     vi.stubGlobal(
@@ -61,15 +65,40 @@ describe("streamChat", () => {
       fetch,
     );
     const tokens: string[] = [];
+    const receivedSources: typeof sources = [];
 
-    await streamChat(
-      { message: "Say hello to the support team" },
+    const citations = await streamChat(
+      { message: "Say hello to the support team", session_id: "session-uuid" },
       new AbortController().signal,
       (token) => tokens.push(token),
+      (items) => receivedSources.push(...items),
     );
 
     expect(tokens).toEqual(["Hello ", "Atlas"]);
+    expect(receivedSources).toEqual(sources);
+    expect(citations).toEqual(sources);
     expect(fetch).toHaveBeenCalledOnce();
+  });
+
+  it("creates an authenticated chat session", async () => {
+    setAccessToken("stream-token");
+    const fetch = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      expect(init?.method).toBe("POST");
+      expect(new Headers(init?.headers).get("Authorization")).toMatch(/^Bearer /);
+      return new Response(JSON.stringify({ session_id: "session-uuid" }), {
+        status: 201,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+    vi.stubGlobal("fetch", fetch);
+
+    await expect(createChatSession(new AbortController().signal)).resolves.toBe(
+      "session-uuid",
+    );
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringMatching(/\/chat\/session$/),
+      expect.any(Object),
+    );
   });
 
   it("does not retry 4xx responses", async () => {
@@ -83,7 +112,7 @@ describe("streamChat", () => {
 
     await expect(
       streamChat(
-        { message: "Invalid input" },
+        { message: "Invalid input", session_id: "session-uuid" },
         new AbortController().signal,
         () => undefined,
       ),
@@ -104,7 +133,7 @@ describe("streamChat", () => {
 
     await expect(
       streamChat(
-        { message: "Explain the VPN issue" },
+        { message: "Explain the VPN issue", session_id: "session-uuid" },
         new AbortController().signal,
         (token) => tokens.push(token),
       ),
@@ -127,7 +156,7 @@ describe("streamChat", () => {
 
     await expect(
       streamChat(
-        { message: "Explain the VPN issue" },
+        { message: "Explain the VPN issue", session_id: "session-uuid" },
         new AbortController().signal,
         () => undefined,
       ),
@@ -164,7 +193,7 @@ describe("streamChat", () => {
 
     await expect(
       streamChat(
-        { message: "Explain the VPN issue" },
+        { message: "Explain the VPN issue", session_id: "session-uuid" },
         new AbortController().signal,
         (token) => tokens.push(token),
       ),

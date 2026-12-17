@@ -1,4 +1,5 @@
 # Byte-compiled / optimized / DLL files
+.chroma_atlas/
 __pycache__/
 *.py[codz]
 *$py.class
@@ -223,10 +224,11 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Local environment settings and credentials
-.env
 .env.*
 !.env.example
 data/telemetry.jsonl
+data/conversation_history.sqlite3*
+eval/.judgment_cache.json
 
 .python-version
 

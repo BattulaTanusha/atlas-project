@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError } from "../api/client";
-import { streamChat } from "../api/sse";
+import {
+  createChatSession,
+  streamChat,
+  type ChatSource,
+} from "../api/sse";
 
 export type ChatMessage = {
   id: string;
@@ -8,19 +12,23 @@ export type ChatMessage = {
   content: string;
   timestamp: string;
   status: "sending" | "sent" | "error" | "stopped";
+  citations?: ChatSource[];
 };
 
 export type MessageSender = (
   content: string,
   signal: AbortSignal,
   onToken: (token: string) => void,
-) => Promise<void>;
+  onSources: (sources: ChatSource[]) => void,
+  sessionId: string | null,
+  onSessionId: (sessionId: string) => void,
+) => Promise<void | ChatSource[]>;
 
 const welcomeMessage: ChatMessage = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi Alex! I can help you find answers, summarize tickets, or spot trends across your support queue.",
+    "Ask me a question about the support knowledge base.",
   timestamp: "Just now",
   status: "sent",
 };
@@ -36,8 +44,21 @@ export const sendAtlasMessage: MessageSender = async (
   content,
   signal,
   onToken,
+  onSources,
+  currentSessionId,
+  onSessionId,
 ) => {
-  await streamChat({ message: content }, signal, onToken);
+  let sessionId = currentSessionId;
+  if (!sessionId) {
+    sessionId = await createChatSession(signal);
+    onSessionId(sessionId);
+  }
+  return streamChat(
+    { message: content, session_id: sessionId },
+    signal,
+    onToken,
+    onSources,
+  );
 };
 
 function formatError(error: unknown): string {
@@ -75,6 +96,7 @@ export function useChat(sender: MessageSender = sendAtlasMessage) {
   const [firstTokenMs, setFirstTokenMs] = useState<number | null>(null);
   const activeRequest = useRef<ActiveRequest | null>(null);
   const failedRequest = useRef<ActiveRequest | null>(null);
+  const sessionId = useRef<string | null>(null);
   const nextMessageId = useRef(0);
 
   useEffect(
@@ -126,7 +148,7 @@ export function useChat(sender: MessageSender = sendAtlasMessage) {
       let receivedToken = false;
 
       try {
-        await sender(trimmedContent, controller.signal, (token) => {
+        const citations = await sender(trimmedContent, controller.signal, (token) => {
           if (!receivedToken) {
             receivedToken = true;
             setFirstTokenMs(Math.round(performance.now() - startedAt));
@@ -139,6 +161,16 @@ export function useChat(sender: MessageSender = sendAtlasMessage) {
                 : message,
             ),
           );
+        }, (sources) => {
+          setMessages((current) =>
+            current.map((message) =>
+              message.id === request.assistantMessageId
+                ? { ...message, citations: sources }
+                : message,
+            ),
+          );
+        }, sessionId.current, (nextSessionId) => {
+          sessionId.current = nextSessionId;
         });
         if (controller.signal.aborted) {
           return false;
@@ -148,7 +180,8 @@ export function useChat(sender: MessageSender = sendAtlasMessage) {
           current.map((message) =>
             message.id === request.userMessageId ||
             message.id === request.assistantMessageId
-              ? { ...message, status: "sent" as const }
+                ? { ...message, status: "sent" as const,
+                  ...(message.id === request.assistantMessageId && citations ? { citations } : {}) }
               : message,
           ),
         );
