@@ -1,1 +1,1 @@
-"""Agent workflows will be added here in a later project increment."""
+"""Coordinated Atlas agent teams."""

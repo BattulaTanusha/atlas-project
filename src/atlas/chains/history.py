@@ -14,6 +14,11 @@ from uuid import UUID, uuid4
 
 from langchain_core.runnables import Runnable
 
+from atlas.agent.guards import (
+    guard_final_output,
+    guard_user_input,
+    redact_sensitive_text,
+)
 from atlas.rag.store import SearchFilters
 
 DEFAULT_HISTORY_DB_PATH = (
@@ -236,13 +241,16 @@ async def load_session_inputs(
 ) -> dict[str, object]:
     """Load a session's owned, trimmed history and construct chain inputs."""
     _validate_user_id(user_id)
-    if not isinstance(message, str) or not message.strip():
-        raise ValueError("A non-empty user message is required")
+    safe_message = guard_user_input(message).text
     configured = settings or HistorySettings.from_env()
     history = await asyncio.to_thread(store.load_history, user_id, session_id)
+    safe_history = [
+        {"role": item["role"], "content": redact_sensitive_text(item["content"]).text}
+        for item in history
+    ]
     inputs: dict[str, object] = {
-        "question": message,
-        "history": trim_history(history, configured.token_budget),
+        "question": safe_message,
+        "history": trim_history(safe_history, configured.token_budget),
     }
     if filters is not None:
         inputs["filters"] = filters
@@ -261,12 +269,14 @@ async def persist_session_result(
     answer = result.get("answer")
     if not isinstance(answer, str) or not result.get("validated_answer"):
         raise TypeError("RAG chain did not return a validated answer")
+    safe_message = guard_user_input(message).text
+    safe_answer = guard_final_output(answer)
     await asyncio.to_thread(
         store.append_turn,
         user_id,
         session_id,
-        message,
-        answer,
+        safe_message,
+        safe_answer,
     )
 
 

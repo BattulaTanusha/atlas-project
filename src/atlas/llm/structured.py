@@ -9,6 +9,7 @@ from pydantic import BaseModel, ValidationError
 from atlas.llm.contracts import ChatMessage, LLMClient, LLMReply
 from atlas.llm.cost import Budget, estimate_input_tokens
 from atlas.llm.telemetry import RequestTelemetry
+from atlas.observability import current_observability
 
 
 class TruncatedOutput(RuntimeError):
@@ -64,6 +65,9 @@ async def structured_call(
         except ValidationError as exc:
             if len(replies) == max_attempts:
                 break
+            observability = current_observability()
+            if observability is not None:
+                observability.record_retry("llm")
             errors = [
                 {"location": error["loc"], "type": error["type"]}
                 for error in exc.errors(include_url=False, include_input=False)

@@ -11,10 +11,24 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       ATLAS_SAMPLE_TICKETS_PATH: /app/data/tickets.csv
       ATLAS_CONVERSATION_DB: /app/state/conversation_history.sqlite3
+      ATLAS_AGENT_CHECKPOINT_DB: /app/state/agent_checkpoints.sqlite3
+      ATLAS_CHROMA_PATH: /app/state/chroma
+      ATLAS_MCP_URL: ${ATLAS_MCP_URL:-}
+      ATLAS_MCP_READER_TOKEN: ${ATLAS_MCP_READER_TOKEN:-}
+      ATLAS_MCP_PINS_PATH: /app/pins.json
+      ATLAS_MCP_MAX_RESPONSE_CHARS: ${ATLAS_MCP_MAX_RESPONSE_CHARS:-12000}
+      ATLAS_MCP_CONNECTION_TIMEOUT_SECONDS: ${ATLAS_MCP_CONNECTION_TIMEOUT_SECONDS:-5}
+      ATLAS_MCP_REQUEST_TIMEOUT_SECONDS: ${ATLAS_MCP_REQUEST_TIMEOUT_SECONDS:-20}
+      ATLAS_RAG_TOKEN_OWNER_SCOPES: ${ATLAS_RAG_TOKEN_OWNER_SCOPES:-"{}"}
       ATLAS_ENVIRONMENT: ${ATLAS_ENVIRONMENT:-production}
       LANGSMITH_TRACING: ${LANGSMITH_TRACING:-false}
       LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
       LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-atlas-copilot}
+      OTEL_SERVICE_NAME: atlas-copilot-api
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+      ATLAS_LLM_STREAM_USAGE: ${ATLAS_LLM_STREAM_USAGE:-true}
     volumes:
       - atlas-conversation-state:/app/state
     expose:
@@ -28,6 +42,46 @@ services:
       interval: 30s
       timeout: 3s
       start_period: 5s
+      retries: 3
+    restart: unless-stopped
+
+  atlas-mcp:
+    profiles:
+      - enterprise-mcp
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "atlas.mcp_server.app"]
+    environment:
+      ATLAS_MCP_HOST: 0.0.0.0
+      ATLAS_MCP_PORT: 3001
+      ATLAS_MCP_RESOURCE_URL: ${ATLAS_MCP_RESOURCE_URL:-http://atlas-mcp:3001/mcp}
+      ATLAS_MCP_ISSUER_URL: ${ATLAS_MCP_ISSUER_URL:-}
+      ATLAS_MCP_INTROSPECTION_URL: ${ATLAS_MCP_INTROSPECTION_URL:-}
+      ATLAS_MCP_INTROSPECTION_CLIENT_ID: ${ATLAS_MCP_INTROSPECTION_CLIENT_ID:-}
+      ATLAS_MCP_INTROSPECTION_CLIENT_SECRET: ${ATLAS_MCP_INTROSPECTION_CLIENT_SECRET:-}
+      ATLAS_MCP_WRITE_AUTHORIZER_FACTORY: ${ATLAS_MCP_WRITE_AUTHORIZER_FACTORY:-}
+      ATLAS_MCP_ALLOW_UNSCOPED: "false"
+      ATLAS_RAG_TOKEN_OWNER_SCOPES: ${ATLAS_RAG_TOKEN_OWNER_SCOPES:-"{}"}
+      ATLAS_CHROMA_PATH: /app/state/chroma
+      ATLAS_FAKE_CRM_DB: /app/state/atlas_fake_crm.sqlite3
+      OTEL_SERVICE_NAME: atlas-mcp
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+    volumes:
+      - atlas-conversation-state:/app/state
+    expose:
+      - "3001"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import socket; socket.create_connection(('127.0.0.1', 3001), timeout=2).close()"
+      interval: 30s
+      timeout: 3s
+      start_period: 10s
       retries: 3
     restart: unless-stopped
 

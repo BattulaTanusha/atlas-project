@@ -1,3 +1,6 @@
+import logging
+
+import atlas.rag.embed as embed_module
 from atlas.ingest.schemas import CorpusRecord
 from atlas.rag.chunk import chunk
 from atlas.rag.store import Store
@@ -112,6 +115,53 @@ def test_dense_filtered_search_returns_matching_records(tmp_path):
     store.upsert([item for record in records for item in chunk(record)])
     hits = store.search("Expense", filters={"owner": "finance"})
     assert [hit.chunk.metadata["doc_id"] for hit in hits] == ["finance"]
+
+
+def test_filtered_search_logs_stages_without_query_content(tmp_path, caplog):
+    store = Store(str(tmp_path / "chroma"), embedder=fake_embed)
+    record = CorpusRecord(
+        id="mfa",
+        source="markdown",
+        kind="document",
+        title="MFA troubleshooting",
+        text="MFA code not arriving",
+        metadata={"owner": "it-ops"},
+    )
+    store.upsert(chunk(record))
+
+    with caplog.at_level(logging.INFO):
+        store.search_v2(
+            "private search phrase",
+            k=1,
+            filters={"kind": "document", "owner": ["it-ops"]},
+            rerank_enabled=False,
+        )
+
+    assert "Chroma filtered fetch completed" in caplog.text
+    assert "dense candidate scoring completed" in caplog.text
+    assert "BM25 index build completed" in caplog.text
+    assert "BM25 retrieval completed" in caplog.text
+    assert "hybrid retrieval completed" in caplog.text
+    assert "private search phrase" not in caplog.text
+
+
+def test_embedding_logs_inference_duration_without_text(monkeypatch, caplog):
+    class FakeVectors:
+        def tolist(self):
+            return [[1.0, 0.0]]
+
+    class FakeEmbeddingModel:
+        def encode(self, texts, *, normalize_embeddings):
+            assert normalize_embeddings
+            return FakeVectors()
+
+    monkeypatch.setattr(embed_module, "_model", lambda: FakeEmbeddingModel())
+    with caplog.at_level(logging.INFO):
+        embed_module.embed(["private search phrase"])
+
+    assert "query embedding inference completed" in caplog.text
+    assert "embedding generation completed" in caplog.text
+    assert "private search phrase" not in caplog.text
 
 
 def test_v2_owner_scope_filters_dense_and_bm25_candidates(tmp_path):

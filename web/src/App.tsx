@@ -11,6 +11,7 @@ import {
   Skeleton,
 } from "./components";
 import { DocumentsPanel } from "./components/DocumentsPanel";
+import { ObservabilityPanel } from "./components/ObservabilityPanel";
 
 function App() {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -68,9 +69,6 @@ function App() {
           >
             <Icon name="inbox" size={17} />
             Support tickets
-            <span className="ml-auto rounded-md bg-white/10 px-1.5 py-0.5 text-[10px]">
-              12
-            </span>
           </Link>
           <Link
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-atlas-sidebar-muted transition hover:bg-white/5 hover:text-white"
@@ -80,30 +78,6 @@ function App() {
             Knowledge base
           </Link>
         </nav>
-
-        <div className="mt-10 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-atlas-sidebar-muted/70">
-          Recent conversations
-        </div>
-        <div className="mt-3 space-y-1">
-          <Link
-            className="block truncate rounded-lg px-3 py-2 text-xs text-atlas-sidebar-muted transition hover:bg-white/5 hover:text-white"
-            to="/chat"
-          >
-            Login issues after SSO update
-          </Link>
-          <Link
-            className="block truncate rounded-lg px-3 py-2 text-xs text-atlas-sidebar-muted transition hover:bg-white/5 hover:text-white"
-            to="/chat"
-          >
-            Refund request policy
-          </Link>
-          <Link
-            className="block truncate rounded-lg px-3 py-2 text-xs text-atlas-sidebar-muted transition hover:bg-white/5 hover:text-white"
-            to="/chat"
-          >
-            Shipping delay escalation
-          </Link>
-        </div>
 
         <div className="mt-auto rounded-2xl border border-white/10 bg-white/5 p-4">
           <div className="flex items-center gap-2 text-xs font-semibold">
@@ -215,81 +189,7 @@ function App() {
             </Button>
           </section>
 
-          <section
-            aria-label="Support summary"
-            className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
-          >
-            <Card>
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-medium text-atlas-muted">
-                    Open tickets
-                  </p>
-                  <p className="mt-3 text-2xl font-bold tracking-tight">128</p>
-                </div>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-atlas-primary-soft text-atlas-primary">
-                  <Icon name="inbox" size={17} />
-                </span>
-              </div>
-              <p className="mt-3 text-[11px] text-atlas-muted">
-                <span className="font-bold text-atlas-green">↓ 8%</span> from
-                last week
-              </p>
-            </Card>
-            <Card>
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-medium text-atlas-muted">
-                    Needs attention
-                  </p>
-                  <p className="mt-3 text-2xl font-bold tracking-tight">12</p>
-                </div>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-atlas-rose text-atlas-red">
-                  <Icon name="clock" size={17} />
-                </span>
-              </div>
-              <p className="mt-3 text-[11px] text-atlas-muted">
-                <span className="font-bold text-atlas-red">3 urgent</span> past
-                SLA
-              </p>
-            </Card>
-            <Card>
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-medium text-atlas-muted">
-                    Avg. response time
-                  </p>
-                  <p className="mt-3 text-2xl font-bold tracking-tight">
-                    2.4<span className="ml-1 text-base font-semibold">hrs</span>
-                  </p>
-                </div>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-atlas-mint text-atlas-green">
-                  <Icon name="message" size={17} />
-                </span>
-              </div>
-              <p className="mt-3 text-[11px] text-atlas-muted">
-                <span className="font-bold text-atlas-green">↓ 12%</span> this
-                month
-              </p>
-            </Card>
-            <Card>
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-medium text-atlas-muted">
-                    Resolved today
-                  </p>
-                  <p className="mt-3 text-2xl font-bold tracking-tight">34</p>
-                </div>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-atlas-amber text-atlas-orange">
-                  <Icon name="check" size={17} />
-                </span>
-              </div>
-              <p className="mt-3 text-[11px] text-atlas-muted">
-                <span className="font-bold text-atlas-green">On track</span> for
-                daily goal
-              </p>
-            </Card>
-          </section>
+          <ObservabilityPanel token={token} />
 
           <section className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(340px,0.9fr)]">
             <Card
@@ -334,7 +234,7 @@ function App() {
 
           <section
             aria-label="Knowledge base preview"
-            className="mt-6 grid gap-6 xl:grid-cols-2"
+            className="mt-6 grid gap-6"
             id="knowledge"
           >
             <Card
@@ -356,7 +256,7 @@ function App() {
                   </div>
                   <p className="text-xs font-bold">Account &amp; access</p>
                   <p className="mt-1 text-[11px] text-atlas-muted">
-                    24 helpful articles
+                    Password reset guidance
                   </p>
                 </div>
                 <div className="rounded-xl bg-atlas-canvas p-4">
@@ -365,38 +265,8 @@ function App() {
                   </div>
                   <p className="text-xs font-bold">Policies &amp; billing</p>
                   <p className="mt-1 text-[11px] text-atlas-muted">
-                    18 helpful articles
+                    Expense claim guidance
                   </p>
-                </div>
-              </div>
-            </Card>
-            <Card
-              title="Activity snapshot"
-              description="A little momentum from your team."
-              action={
-                <Badge variant="primary">
-                  <Icon name="clock" size={12} />
-                  This week
-                </Badge>
-              }
-            >
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-3xl font-bold tracking-tight">86%</p>
-                  <p className="mt-1 text-xs text-atlas-muted">
-                    tickets resolved within SLA
-                  </p>
-                </div>
-                <div className="flex h-16 items-end gap-1.5" aria-hidden="true">
-                  {[34, 52, 43, 68, 51, 82, 64, 92, 70, 100, 79, 88].map(
-                    (height, index) => (
-                      <span
-                        className={`w-2 rounded-t-sm ${index === 9 ? "bg-atlas-primary" : "bg-atlas-primary/20"}`}
-                        key={index}
-                        style={{ height: `${height}%` }}
-                      />
-                    ),
-                  )}
                 </div>
               </div>
             </Card>

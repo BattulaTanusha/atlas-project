@@ -13,7 +13,14 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from openai import APIError, APITimeoutError
+from opentelemetry.trace import Status, StatusCode
 
+from atlas.agent.guards import (
+    GuardViolation,
+    guard_final_output,
+    guard_user_input,
+    redact_sensitive_text,
+)
 from atlas.api.chat_auth import ChatPrincipal, authenticate_chat_request
 from atlas.api.schemas import ChatSessionOut, ChatStreamIn
 from atlas.chains.history import (
@@ -30,6 +37,7 @@ from atlas.diagnostics import request_id_context
 from atlas.ingest.schemas import CorpusRecord
 from atlas.llm.contracts import LLMClient
 from atlas.llm.settings import LLMSettings
+from atlas.observability import current_run_ids, extract_token_usage
 from atlas.prompts import prompt
 from atlas.rag.ask import Answer
 from atlas.rag.settings import RAGSettings
@@ -103,9 +111,13 @@ def _citation_references(
         references.append(
             {
                 "n": number,
-                "doc_id": hit.chunk.metadata.get("doc_id", hit.chunk.id),
-                "title": hit.chunk.metadata.get("title", ""),
-                "quote": hit.chunk.text,
+                "doc_id": redact_sensitive_text(
+                    str(hit.chunk.metadata.get("doc_id", hit.chunk.id))
+                ).text,
+                "title": redact_sensitive_text(
+                    str(hit.chunk.metadata.get("title", ""))
+                ).text,
+                "quote": redact_sensitive_text(hit.chunk.text).text,
             }
         )
     return references
@@ -233,6 +245,10 @@ async def stream_chat(body: ChatStreamIn, request: Request) -> StreamingResponse
     request_id = uuid4().hex
     logger.info("chat request received request_id=%s", request_id)
     principal = authenticate_chat_request(request)
+    try:
+        message = guard_user_input(body.message, max_chars=500).text
+    except GuardViolation as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from exc
     settings: LLMSettings = request.app.state.llm_settings
     rag_settings: RAGSettings = request.app.state.rag_settings
     llm: LLMClient | None = request.app.state.llm
@@ -267,7 +283,7 @@ async def stream_chat(body: ChatStreamIn, request: Request) -> StreamingResponse
             history_store,
             user_id=principal.user_id,
             session_id=str(body.session_id),
-            message=body.message,
+            message=message,
             filters=filters,
         )
         logger.info(
@@ -304,18 +320,42 @@ async def stream_chat(body: ChatStreamIn, request: Request) -> StreamingResponse
         rag_settings=rag_settings,
     )
     logger.info("RAG chain constructed request_id=%s", request_id)
-    trace_config = chat_trace_config(principal.user_id, str(body.session_id))
+    trace_config = chat_trace_config()
     _, prompt_id = prompt("ask", question="", context="")
+    outcome = "incomplete"
 
     async def events() -> AsyncGenerator[str, None]:
+        nonlocal outcome
         context_token = request_id_context.set(request_id)
+        observability = request.app.state.observability
         stream_started = perf_counter()
         stage_started = stream_started
         stage = "chain_start"
-        outcome = "incomplete"
-        first_token_seen = False
         decoder = _AnswerTextDecoder()
         result: dict[str, object] | None = None
+        llm_spans: dict[str, tuple[object, float, str, str]] = {}
+
+        def finish_llm_span(
+            run_key: str, outcome_value: str, output: object = None
+        ) -> None:
+            record = llm_spans.pop(run_key, None)
+            if record is None:
+                return
+            span, started, provider_name, model_name = record
+            input_tokens, output_tokens, _ = extract_token_usage(output)
+            if outcome_value != "success":
+                span.set_status(Status(StatusCode.ERROR, "provider failure"))
+            observability.record_llm(
+                provider=provider_name,
+                model=model_name,
+                outcome=outcome_value,
+                duration_seconds=perf_counter() - started,
+                input_tokens=input_tokens,
+                output_tokens=output_tokens,
+                span=span,
+            )
+            span.end()
+
         try:
             yield _event("status", {"status": "started"})
             async with asyncio.timeout(settings.timeout_seconds):
@@ -328,6 +368,48 @@ async def stream_chat(body: ChatStreamIn, request: Request) -> StreamingResponse
                     name = event.get("name")
                     data = cast(dict[str, object], event.get("data", {}))
                     tags = event.get("tags", [])
+                    if event_name == "on_chat_model_start":
+                        model_run_id = str(event.get("run_id", uuid4().hex))
+                        metadata = event.get("metadata", {})
+                        metadata = metadata if isinstance(metadata, dict) else {}
+                        model_name = str(
+                            metadata.get("ls_model_name")
+                            or metadata.get("model")
+                            or settings.model
+                        )
+                        provider_name = str(
+                            metadata.get("ls_provider") or "langchain-openai"
+                        )
+                        correlation_id_value, trace_run_id = current_run_ids()
+                        span = observability.tracer.start_span(
+                            "atlas.llm.call",
+                            attributes={
+                                "atlas.llm.provider": provider_name,
+                                "gen_ai.request.model": model_name,
+                                "atlas.llm.operation": (
+                                    "answer" if "answer" in tags else "rewrite"
+                                ),
+                                "atlas.run_id": trace_run_id or request_id,
+                                "atlas.correlation_id": correlation_id_value
+                                or request_id,
+                            },
+                        )
+                        llm_spans[model_run_id] = (
+                            span,
+                            perf_counter(),
+                            provider_name,
+                            model_name,
+                        )
+                    elif event_name == "on_chat_model_end":
+                        finish_llm_span(
+                            str(event.get("run_id", "")),
+                            "success",
+                            data.get("output"),
+                        )
+                    elif event_name == "on_chat_model_error":
+                        finish_llm_span(str(event.get("run_id", "")), "failure")
+                    elif event_name == "on_chat_model_retry":
+                        observability.record_retry("llm")
                     if event_name == "on_chain_start" and name == "rewrite":
                         stage = "query_rewrite"
                         stage_started = perf_counter()
@@ -367,16 +449,7 @@ async def stream_chat(body: ChatStreamIn, request: Request) -> StreamingResponse
                             (perf_counter() - stream_started) * 1000,
                         )
                     elif event_name == "on_chat_model_stream" and "answer" in tags:
-                        token = decoder.feed(_chunk_content(data.get("chunk")))
-                        if token:
-                            if not first_token_seen:
-                                first_token_seen = True
-                                logger.info(
-                                    "first answer token emitted request_id=%s elapsed_ms=%.1f",
-                                    request_id,
-                                    (perf_counter() - stream_started) * 1000,
-                                )
-                            yield _event("token", {"text": token})
+                        decoder.feed(_chunk_content(data.get("chunk")))
                     elif event_name == "on_chain_end" and name == "atlas_ask":
                         output = data.get("output")
                         if isinstance(output, dict):
@@ -398,13 +471,29 @@ async def stream_chat(body: ChatStreamIn, request: Request) -> StreamingResponse
             if not hits and decoder.emitted:
                 raise ValueError("An answer was streamed without retrieved evidence")
 
+            safe_answer = guard_final_output(validated_answer.text)
+            result = {
+                **result,
+                "answer": safe_answer,
+                "validated_answer": Answer(
+                    text=safe_answer,
+                    found=validated_answer.found,
+                ),
+            }
             await persist_session_result(
                 history_store,
                 user_id=principal.user_id,
                 session_id=str(body.session_id),
-                message=body.message,
+                message=message,
                 result=result,
             )
+            if safe_answer:
+                logger.info(
+                    "validated answer emitted request_id=%s elapsed_ms=%.1f",
+                    request_id,
+                    (perf_counter() - stream_started) * 1000,
+                )
+                yield _event("token", {"text": safe_answer})
             citations = cast(list[int], result.get("validated_citations", []))
             outcome = "complete"
             logger.info(
@@ -454,6 +543,8 @@ async def stream_chat(body: ChatStreamIn, request: Request) -> StreamingResponse
                 {"kind": "server", "message": "The answer stream failed."},
             )
         finally:
+            for model_run_id in tuple(llm_spans):
+                finish_llm_span(model_run_id, "failure")
             logger.info(
                 "chat stream closed request_id=%s outcome=%s stage=%s elapsed_ms=%.1f",
                 request_id,
@@ -463,13 +554,33 @@ async def stream_chat(body: ChatStreamIn, request: Request) -> StreamingResponse
             )
             request_id_context.reset(context_token)
 
+    async def observed_events() -> AsyncGenerator[str, None]:
+        observability = request.app.state.observability
+        correlation_id = request.scope.get("state", {}).get(
+            "correlation_id", request_id
+        )
+        with observability.workflow(
+            "chat", run_id=request_id, correlation_id=correlation_id
+        ) as workflow:
+            async for frame in events():
+                yield frame
+            if outcome == "complete":
+                workflow.finish(outcome="success", stop_reason="final")
+            elif outcome == "timeout":
+                workflow.finish(outcome="failure", stop_reason="timeout")
+            elif outcome == "error":
+                workflow.finish(outcome="failure", stop_reason="error")
+            else:
+                workflow.finish(outcome="cancelled", stop_reason="cancelled")
+
     return StreamingResponse(
-        events(),
+        observed_events(),
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache, no-transform",
             "X-Accel-Buffering": "no",
             "X-Atlas-Prompt-ID": prompt_id,
+            "X-Atlas-Run-ID": request_id,
         },
     )
 

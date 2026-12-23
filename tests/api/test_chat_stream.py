@@ -176,6 +176,7 @@ def test_chat_stream_emits_sources_answer_and_done_after_persistence(
         )
         == "Use the VPN profile [1]."
     )
+    assert sum(name == "token" for name, _ in events) == 1
     sources = next(payload["sources"] for name, payload in events if name == "sources")
     assert sources == [
         {
@@ -211,7 +212,7 @@ def test_chat_stream_logs_safe_stage_timings(caplog, tmp_path: Path) -> None:
         "retrieval chain completed",
         "sources event emitted",
         "LLM generation started",
-        "first answer token emitted",
+        "validated answer emitted",
         "done event emitted",
     ):
         assert event in caplog.text

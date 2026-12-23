@@ -7,6 +7,7 @@ from time import perf_counter
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from atlas.agent.guards import guard_tool_result, redact_sensitive_text
 from atlas.diagnostics import request_id_context
 from atlas.llm.contracts import LLMClient
 from atlas.llm.cost import Budget
@@ -164,8 +165,8 @@ async def retrieve_hits(
 
 def format_docs(hits: list[Hit]) -> str:
     return "\n".join(
-        f'<source id="{index}" title="{hit.chunk.metadata["title"]}">\n'
-        f"{hit.chunk.text}\n</source>"
+        f'<source id="{index}" title="{redact_sensitive_text(str(hit.chunk.metadata["title"])).text}">\n'
+        f"{guard_tool_result('knowledge_base', hit.chunk.text).model_text}\n</source>"
         for index, hit in enumerate(hits, start=1)
     )
 

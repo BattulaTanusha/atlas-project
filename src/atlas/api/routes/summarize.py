@@ -7,6 +7,8 @@ from time import perf_counter
 from fastapi import APIRouter, HTTPException, Request, status
 from openai import APIError, APITimeoutError
 
+from atlas.agent.guards import GuardViolation, guard_final_output, guard_user_input
+from atlas.api.chat_auth import authenticate_chat_request
 from atlas.api.schemas import SummarizeIn, SummarizeOut
 from atlas.ingest.schemas import CorpusRecord
 from atlas.llm.contracts import ChatMessage, LLMClient, LLMProviderError
@@ -25,6 +27,7 @@ from atlas.prompts import prompt
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["summarization"])
 
+
 @router.post(
     "/summarize",
     response_model=SummarizeOut,
@@ -37,6 +40,7 @@ router = APIRouter(tags=["summarization"])
     },
 )
 async def summarize(body: SummarizeIn, request: Request) -> SummarizeOut:
+    principal = authenticate_chat_request(request)
     settings: LLMSettings = request.app.state.llm_settings
     system_prompt, prompt_id = prompt("summarize")
     telemetry = RequestTelemetry.start(settings.model, prompt_id)
@@ -54,6 +58,14 @@ async def summarize(body: SummarizeIn, request: Request) -> SummarizeOut:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND,
                     detail=f"document {body.document_id!r} not found",
+                )
+            if (
+                principal.owner_scopes is not None
+                and record.metadata.get("owner") not in principal.owner_scopes
+            ):
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail="The requested document was not found",
                 )
             context = [f"Title: {record.title}", f"Description: {record.text}"]
             for name in ("priority", "category", "status", "tags"):
@@ -76,6 +88,13 @@ async def summarize(body: SummarizeIn, request: Request) -> SummarizeOut:
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                 detail="provide a ticket text or document_id",
             )
+        try:
+            text = guard_user_input(text, max_chars=8000).text
+        except GuardViolation as exc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=str(exc),
+            ) from exc
 
         messages: list[ChatMessage] = [
             {"role": "system", "content": system_prompt},
@@ -91,11 +110,22 @@ async def summarize(body: SummarizeIn, request: Request) -> SummarizeOut:
             max_attempts=settings.max_attempts,
             max_output_tokens=settings.max_output_tokens,
         )
+        summary_data = summary.model_dump()
+        summary_data["summary"] = guard_final_output(
+            summary_data["summary"], max_chars=500
+        )
+        summary_data["entities"] = [
+            {
+                **entity,
+                "value": guard_final_output(entity["value"], max_chars=200),
+            }
+            for entity in summary_data["entities"]
+        ]
         telemetry.model = llm.model
         outcome = "ok"
         telemetry.outcome = outcome
         return SummarizeOut(
-            summary=TicketSummary.model_validate(summary.model_dump()),
+            summary=TicketSummary.model_validate(summary_data),
             telemetry=telemetry,
         )
     except HTTPException as exc:
@@ -117,6 +147,13 @@ async def summarize(body: SummarizeIn, request: Request) -> SummarizeOut:
     except (LLMOutputError, ModelRefusal, TruncatedOutput) as exc:
         outcome = "invalid_output"
         logger.warning("Ticket summary could not be validated: %s", exc)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="The model did not return a usable ticket summary",
+        ) from exc
+    except GuardViolation as exc:
+        outcome = "invalid_output"
+        logger.warning("Ticket summary failed output validation: %s", exc)
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="The model did not return a usable ticket summary",

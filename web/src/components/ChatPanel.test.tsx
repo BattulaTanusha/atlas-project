@@ -9,6 +9,7 @@ import {
 import axe from "axe-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "../api/client";
+import { AuthProvider } from "../auth/AuthContext";
 import { setAccessToken } from "../auth/token";
 import type { MessageSender } from "../hooks/useChat";
 import { ChatPanel } from "./ChatPanel";
@@ -20,6 +21,32 @@ afterEach(() => {
 });
 
 describe("ChatPanel", () => {
+  it("keeps Chat as the default and allows switching to and from Agent trace", () => {
+    render(<ChatPanel />);
+
+    expect(screen.getByRole("textbox", { name: "Ask Atlas a question" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Agent trace" }));
+    expect(screen.getByRole("region", { name: "Agent progress" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Chat" }));
+    expect(screen.getByRole("textbox", { name: "Ask Atlas a question" })).toBeInTheDocument();
+  });
+
+  it("renders the Team mode without changing the existing Chat or Agent trace modes", () => {
+    render(
+      <AuthProvider>
+        <ChatPanel />
+      </AuthProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Team" }));
+    expect(screen.getByRole("region", { name: "Team workflow" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "What should the team investigate?" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Agent trace" }));
+    expect(screen.getByRole("region", { name: "Agent progress" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Chat" }));
+    expect(screen.getByRole("textbox", { name: "Ask Atlas a question" })).toBeInTheDocument();
+  });
+
   it("creates a server session, streams messages, and renders sources", async () => {
     setAccessToken("demo-token");
     const firstSources = [{

@@ -19,6 +19,7 @@ class LLMSettings:
     cost_cap_usd: float = 0.50
     max_output_tokens: int = 400
     max_attempts: int = 3
+    stream_usage: bool = True
 
     def __post_init__(self) -> None:
         if self.timeout_seconds <= 0:
@@ -46,4 +47,6 @@ class LLMSettings:
             cost_cap_usd=float(os.getenv("ATLAS_LLM_COST_CAP_USD", "0.50")),
             max_output_tokens=int(os.getenv("ATLAS_LLM_MAX_OUTPUT_TOKENS", "400")),
             max_attempts=int(os.getenv("ATLAS_LLM_MAX_ATTEMPTS", "3")),
+            stream_usage=os.getenv("ATLAS_LLM_STREAM_USAGE", "true").strip().casefold()
+            in {"1", "true", "yes", "on"},
         )

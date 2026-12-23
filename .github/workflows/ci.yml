@@ -1,0 +1,79 @@
+name: Atlas CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked --group dev
+      - run: >-
+          uv run ruff check
+          src/atlas/agent
+          src/atlas/agents/team.py
+          src/atlas/api/routes/agent.py
+          src/atlas/api/routes/chat.py
+          src/atlas/api/routes/team.py
+          src/atlas/api/routes/ask.py
+          src/atlas/api/routes/summarize.py
+          src/atlas/chains/history.py
+          src/atlas/rag/ask.py
+          src/atlas/observability.py
+          eval/run_agent_eval.py
+          eval/run_redteam.py
+          tests/agent/test_guards.py
+          tests/agent/test_cassette.py
+          tests/eval/test_redteam.py
+          tests/api/test_team_approval.py
+          tests/api/test_chat_stream.py
+          tests/agents/test_team_approval.py
+          tests/test_observability.py
+          tests/chains/test_rag_chain.py
+      - run: uv run pytest
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  evaluation:
+    name: Evaluation and safety
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked --group dev
+      - run: uv run pytest -o addopts='' tests/agent/test_cassette.py tests/agent/test_guards.py tests/eval
+      - run: uv run python eval/run_redteam.py --output-dir "$RUNNER_TEMP/atlas-redteam"

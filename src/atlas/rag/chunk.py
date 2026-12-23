@@ -27,6 +27,7 @@ def chunk(record: CorpusRecord, size: int = 180, overlap: int = 30) -> list[Chun
         "title": title,
         "source": record.source,
         "kind": record.kind,
+        **({"created_at": record.created_at.isoformat()} if record.created_at else {}),
         "rag_status": (
             record.metadata.get("status", "published")
             if record.kind == "document"

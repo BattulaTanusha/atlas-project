@@ -3,19 +3,33 @@
 import asyncio
 import os
 from collections.abc import AsyncIterator, Iterator, Mapping
-from contextlib import asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
 import httpx
-from fastapi import FastAPI, HTTPException, Query, Response, status
+from fastapi import FastAPI, HTTPException, Query, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
+from mcp import Client
+from mcp.client.streamable_http import streamable_http_client
 from openai import AsyncOpenAI
 
+from atlas.agent.checkpoints import open_saver
+from atlas.agent.graph import build_graph
+from atlas.agent.loop import Budget
+from atlas.agent.mcp_client import ToolChanged, check_pins
+from atlas.agent.mcp_settings import MCPClientSettings
+from atlas.agent.tools import build_tools
+from atlas.agents.crm import FakeCRM
 from atlas.api.fetch import EndpointResult, UpstreamPayloadError, fetch_endpoint
+from atlas.api.chat_auth import authenticate_chat_request
+from atlas.api.routes.agent import resolve_agent_llm
+from atlas.api.routes.agent import router as agent_router
 from atlas.api.routes.ask import router as ask_router
 from atlas.api.routes.chat import router as chat_router
+from atlas.api.routes.observability import router as observability_router
 from atlas.api.routes.summarize import router as summarize_router
+from atlas.api.routes.team import router as team_router
 from atlas.api.schemas import (
     CorpusDocumentResponse,
     DocumentListResponse,
@@ -38,6 +52,12 @@ from atlas.llm.contracts import LLMClient, LLMStreamingClient
 from atlas.llm.provider import OpenAICompatible
 from atlas.llm.settings import LLMSettings
 from atlas.llm.telemetry import DEFAULT_TELEMETRY_PATH, TelemetryWriter
+from atlas.observability import (
+    AtlasObservability,
+    ObservabilityMiddleware,
+    inject_trace_context,
+    trace_span,
+)
 from atlas.rag.settings import RAGSettings
 from atlas.rag.store import Store
 
@@ -65,75 +85,150 @@ def create_app(
     bearer_token: str | None = None,
     rag_store: Store | None = None,
     rag_settings: RAGSettings | None = None,
+    mcp_settings: MCPClientSettings | None = None,
     chat_models: ChatModels | None = None,
     history_store: SessionHistoryStore | None = None,
+    agent_checkpoint_db: str | Path | None = None,
+    team_crm: FakeCRM | None = None,
 ) -> FastAPI:
+    observability = AtlasObservability.from_env()
+
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        configured = settings or IngestSettings.from_env()
-        configured_llm = llm_settings or LLMSettings.from_env()
-        headers = {"Accept": "application/json"}
-        if configured.api_token:
-            headers["Authorization"] = f"Bearer {configured.api_token}"
-        client = (
-            httpx.AsyncClient(
-                base_url=configured.api_base_url,
-                headers=headers,
-                timeout=configured.api_timeout_seconds,
-                limits=httpx.Limits(
-                    max_connections=configured.max_concurrency,
-                    max_keepalive_connections=configured.max_concurrency,
-                ),
-                transport=transport,
+        async with AsyncExitStack() as stack:
+            stack.callback(observability.shutdown)
+            saver = await stack.enter_async_context(open_saver(agent_checkpoint_db))
+            app.state.agent_saver = saver
+            app.state.observability = observability
+
+            configured = settings or IngestSettings.from_env()
+            configured_llm = llm_settings or LLMSettings.from_env()
+            headers = {"Accept": "application/json"}
+            if configured.api_token:
+                headers["Authorization"] = f"Bearer {configured.api_token}"
+            client = (
+                httpx.AsyncClient(
+                    base_url=configured.api_base_url,
+                    headers=headers,
+                    timeout=configured.api_timeout_seconds,
+                    limits=httpx.Limits(
+                        max_connections=configured.max_concurrency,
+                        max_keepalive_connections=configured.max_concurrency,
+                    ),
+                    transport=transport,
+                )
+                if configured.api_base_url is not None
+                else None
             )
-            if configured.api_base_url is not None
-            else None
-        )
-        model_client: OpenAICompatible | None = None
-        if llm_client is None and configured_llm.api_key:
-            openai_client = AsyncOpenAI(
-                api_key=configured_llm.api_key,
-                base_url=configured_llm.base_url,
-                timeout=configured_llm.timeout_seconds,
-                max_retries=2,
-            )
-            model_client = OpenAICompatible(openai_client, configured_llm.model)
-        app.state.settings = configured
-        app.state.llm_settings = configured_llm
-        app.state.bearer_token = bearer_token or os.getenv("ATLAS_BEARER_TOKEN")
-        app.state.rag_store = rag_store
-        app.state.rag_settings = rag_settings or RAGSettings.from_env()
-        app.state.chat_models = chat_models or (
-            build_models(configured_llm) if configured_llm.api_key else None
-        )
-        app.state.history_store = history_store
-        app.state.history_store_lock = asyncio.Lock()
-        app.state.llm = llm_client or model_client
-        app.state.stream_llm = stream_client or (
-            llm_client if isinstance(llm_client, LLMStreamingClient) else model_client
-        )
-        app.state.telemetry_writer = TelemetryWriter(
-            telemetry_path or DEFAULT_TELEMETRY_PATH
-        )
-        app.state.http_client = client
-        app.state.upstream_semaphore = asyncio.Semaphore(configured.max_concurrency)
-        sample_documents = (
-            run_ingestion(
-                [CsvSource(sample_tickets_path)],
-                max_reject_rate=1.0,
-            ).records
-            if sample_tickets_path is not None
-            else []
-        )
-        app.state.documents = {record.id: record for record in sample_documents}
-        app.state.documents_lock = asyncio.Lock()
-        try:
-            yield
-        finally:
             if client is not None:
-                await client.aclose()
-            if model_client is not None:
-                await model_client.aclose()
+                stack.push_async_callback(client.aclose)
+
+            model_client: OpenAICompatible | None = None
+            if llm_client is None and configured_llm.api_key:
+                openai_client = AsyncOpenAI(
+                    api_key=configured_llm.api_key,
+                    base_url=configured_llm.base_url,
+                    timeout=configured_llm.timeout_seconds,
+                    max_retries=2,
+                )
+                model_client = OpenAICompatible(
+                    openai_client,
+                    configured_llm.model,
+                    include_stream_usage=configured_llm.stream_usage,
+                )
+                stack.push_async_callback(model_client.aclose)
+
+            app.state.settings = configured
+            app.state.llm_settings = configured_llm
+            app.state.bearer_token = bearer_token or os.getenv("ATLAS_BEARER_TOKEN")
+            app.state.rag_store = rag_store
+            app.state.rag_settings = rag_settings or RAGSettings.from_env()
+            configured_mcp = mcp_settings or MCPClientSettings.from_env()
+            app.state.mcp_client_settings = configured_mcp
+            app.state.mcp_client = None
+            if configured_mcp.enabled:
+                mcp_http = httpx.AsyncClient(
+                    headers={
+                        "Authorization": f"Bearer {configured_mcp.reader_token}",
+                        "Accept": "application/json, text/event-stream",
+                    },
+                    timeout=httpx.Timeout(
+                        configured_mcp.request_timeout_seconds,
+                        connect=configured_mcp.connection_timeout_seconds,
+                    ),
+                    event_hooks={"request": [inject_trace_context]},
+                )
+                stack.push_async_callback(mcp_http.aclose)
+                mcp_client = Client(
+                    streamable_http_client(
+                        configured_mcp.url,
+                        http_client=mcp_http,
+                    ),
+                    read_timeout_seconds=configured_mcp.request_timeout_seconds,
+                )
+                await stack.enter_async_context(mcp_client)
+                try:
+                    with trace_span(
+                        "atlas.mcp.tool_discovery",
+                        **{"atlas.mcp.operation": "tools/list"},
+                    ):
+                        listing = await mcp_client.list_tools()
+                        app.state.mcp_tool_definitions = check_pins(
+                            listing.tools, configured_mcp.pins_path
+                        )
+                except ToolChanged as error:
+                    raise RuntimeError(
+                        "MCP approved tool-pin verification failed."
+                    ) from error
+                except Exception as error:
+                    raise RuntimeError(
+                        "MCP authentication or tool discovery failed."
+                    ) from error
+                app.state.mcp_client = mcp_client
+            else:
+                app.state.mcp_tool_definitions = ()
+            app.state.chat_models = chat_models or (
+                build_models(configured_llm) if configured_llm.api_key else None
+            )
+            app.state.history_store = history_store
+            app.state.history_store_lock = asyncio.Lock()
+            app.state.llm = llm_client or model_client
+            app.state.stream_llm = stream_client or (
+                llm_client if isinstance(llm_client, LLMStreamingClient) else model_client
+            )
+            app.state.telemetry_writer = TelemetryWriter(
+                telemetry_path or DEFAULT_TELEMETRY_PATH
+            )
+            app.state.http_client = client
+            app.state.upstream_semaphore = asyncio.Semaphore(configured.max_concurrency)
+            app.state.agent_active_runs = {}
+            app.state.agent_active_runs_lock = asyncio.Lock()
+            app.state.agent_budget = Budget()
+            sample_documents = (
+                run_ingestion(
+                    [CsvSource(sample_tickets_path)],
+                    max_reject_rate=1.0,
+                ).records
+                if sample_tickets_path is not None
+                else []
+            )
+            app.state.documents = {record.id: record for record in sample_documents}
+            app.state.documents_lock = asyncio.Lock()
+
+            agent_llm = resolve_agent_llm(app.state.llm)
+            app.state.team_llm = agent_llm
+            app.state.team_crm = team_crm if team_crm is not None else FakeCRM()
+            app.state.agent_graph = (
+                build_graph(
+                    agent_llm,
+                    build_tools(app.state.rag_store or object(), None, app.state.rag_settings),
+                    app.state.agent_budget,
+                    checkpointer=saver,
+                )
+                if agent_llm is not None
+                else None
+            )
+            yield
 
     app = FastAPI(
         title="Atlas Copilot API",
@@ -146,9 +241,18 @@ def create_app(
         allow_origins=_cors_origins(),
         allow_methods=["GET", "POST"],
         allow_headers=["Content-Type", "Authorization"],
+        expose_headers=["X-Correlation-ID", "X-Atlas-Run-ID"],
         max_age=600,
     )
+    app.add_middleware(
+        ObservabilityMiddleware,
+        observability=observability,
+    )
+    app.mount("/metrics", observability.prometheus_asgi_app())
     app.include_router(summarize_router)
+    app.include_router(agent_router)
+    app.include_router(team_router)
+    app.include_router(observability_router)
     app.include_router(chat_router)
     app.include_router(ask_router)
 
@@ -171,9 +275,11 @@ def create_app(
         tags=["ingestion"],
     )
     async def ingest(
-        request: IngestRequest,
+        body: IngestRequest,
+        request: Request,
         response: Response,
     ) -> IngestResponse:
+        principal = authenticate_chat_request(request)
         configured: IngestSettings = app.state.settings
         client: httpx.AsyncClient | None = app.state.http_client
         if client is None:
@@ -191,7 +297,7 @@ def create_app(
                         semaphore=app.state.upstream_semaphore,
                         settings=configured,
                     )
-                    for endpoint in request.endpoints
+                    for endpoint in body.endpoints
                 )
             )
         except httpx.HTTPStatusError as exc:
@@ -210,8 +316,8 @@ def create_app(
             result = await asyncio.to_thread(
                 _run_ingestion,
                 fetched,
-                request.max_reject_rate
-                if request.max_reject_rate is not None
+                body.max_reject_rate
+                if body.max_reject_rate is not None
                 else configured.max_reject_rate,
             )
         except IngestError as exc:
@@ -219,12 +325,18 @@ def create_app(
             quality_gate_passed = False
             response.status_code = status.HTTP_409_CONFLICT
 
+        records_to_store = [
+            record
+            for record in result.records
+            if principal.owner_scopes is None
+            or record.metadata.get("owner") in principal.owner_scopes
+        ]
         records_stored = 0
         if quality_gate_passed:
             async with app.state.documents_lock:
-                for record in result.records:
+                for record in records_to_store:
                     app.state.documents[record.id] = record
-                records_stored = len(result.records)
+                records_stored = len(records_to_store)
 
         return _response_from_result(
             result,
@@ -238,12 +350,19 @@ def create_app(
         tags=["documents"],
     )
     async def list_documents(
+        request: Request,
         limit: int = Query(default=20, ge=1, le=100),
         offset: int = Query(default=0, ge=0),
     ) -> DocumentListResponse:
+        principal = authenticate_chat_request(request)
         async with app.state.documents_lock:
             documents = sorted(
-                app.state.documents.values(),
+                (
+                    record
+                    for record in app.state.documents.values()
+                    if principal.owner_scopes is None
+                    or record.metadata.get("owner") in principal.owner_scopes
+                ),
                 key=lambda item: item.id,
             )
             total = len(documents)

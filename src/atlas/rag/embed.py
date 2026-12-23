@@ -33,7 +33,15 @@ def embed(texts: list[str]) -> list[list[float]]:
         request_id,
         len(texts),
     )
-    vectors = _model().encode(texts, normalize_embeddings=True).tolist()
+    model = _model()
+    inference_started = perf_counter()
+    vectors = model.encode(texts, normalize_embeddings=True).tolist()
+    logger.info(
+        "query embedding inference completed request_id=%s batch_size=%d elapsed_ms=%.1f",
+        request_id,
+        len(texts),
+        (perf_counter() - inference_started) * 1000,
+    )
     logger.info(
         "embedding generation completed request_id=%s batch_size=%d elapsed_ms=%.1f",
         request_id,

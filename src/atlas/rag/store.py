@@ -67,6 +67,24 @@ class Store:
     def count(self) -> int:
         return self.col.count()
 
+    def get_published(self, filters: SearchFilters) -> list[Chunk]:
+        clauses = [
+            {key: {"$in": value} if isinstance(value, list) else value}
+            for key, value in filters.items()
+        ]
+        clauses.append({"rag_status": "published"})
+        where = clauses[0] if len(clauses) == 1 else {"$and": clauses}
+        result = self.col.get(where=where, include=["documents", "metadatas"])
+        documents = result["documents"] or []
+        metadatas = result["metadatas"] or []
+        return [
+            Chunk(identifier, document, metadata)
+            for identifier, document, metadata in zip(
+                result["ids"], documents, metadatas, strict=True
+            )
+            if document is not None and metadata is not None
+        ]
+
     def search(
         self, question: str, *, k: int = 4, filters: SearchFilters | None = None
     ) -> list[Hit]:
@@ -92,13 +110,13 @@ class Store:
         logger.info("query embedding started request_id=%s", request_id)
         query_embedding = self.embedder([question])[0]
         logger.info(
-            "query embedding completed request_id=%s elapsed_ms=%.1f",
+            "query embedding total completed request_id=%s elapsed_ms=%.1f",
             request_id,
             (perf_counter() - embedding_started) * 1000,
         )
         if filters:
             retrieval_started = perf_counter()
-            logger.info("filtered Chroma retrieval started request_id=%s", request_id)
+            chroma_started = perf_counter()
             result = self.col.get(
                 where=where,
                 include=["documents", "metadatas", "embeddings"],
@@ -106,13 +124,23 @@ class Store:
             vectors = result["embeddings"]
             documents = result["documents"]
             metadatas = result["metadatas"]
+            logger.info(
+                "Chroma filtered fetch completed request_id=%s records=%d elapsed_ms=%.1f",
+                request_id,
+                len(result["ids"]),
+                (perf_counter() - chroma_started) * 1000,
+            )
             if vectors is None or len(vectors) == 0 or not documents or not metadatas:
                 logger.info(
-                    "filtered Chroma retrieval completed request_id=%s hits=0 elapsed_ms=%.1f",
+                    "dense candidate scoring completed request_id=%s candidates=0 elapsed_ms=0.0",
                     request_id,
-                    (perf_counter() - retrieval_started) * 1000,
+                )
+                logger.info(
+                    "filtered Chroma retrieval completed request_id=%s hits=0 elapsed_ms=%.1f",
+                    request_id, (perf_counter() - retrieval_started) * 1000,
                 )
                 return []
+            scoring_started = perf_counter()
             hits = [
                 Hit(
                     Chunk(identifier, text, metadata),
@@ -124,10 +152,14 @@ class Store:
             ]
             ranked = sorted(hits, key=lambda hit: hit.score, reverse=True)[:k]
             logger.info(
-                "filtered Chroma retrieval completed request_id=%s hits=%d elapsed_ms=%.1f",
+                "dense candidate scoring completed request_id=%s candidates=%d elapsed_ms=%.1f",
                 request_id,
-                len(ranked),
-                (perf_counter() - retrieval_started) * 1000,
+                len(hits),
+                (perf_counter() - scoring_started) * 1000,
+            )
+            logger.info(
+                "filtered Chroma retrieval completed request_id=%s hits=%d elapsed_ms=%.1f",
+                request_id, len(ranked), (perf_counter() - retrieval_started) * 1000,
             )
             return ranked
         retrieval_started = perf_counter()

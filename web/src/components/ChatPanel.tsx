@@ -3,6 +3,8 @@ import { useChat, type MessageSender } from "../hooks/useChat";
 import { Button } from "./Button";
 import { Icon } from "./Icon";
 import { MessageBubble } from "./MessageBubble";
+import { TracePanel } from "./TracePanel";
+import { TeamPanel } from "./TeamPanel";
 
 const suggestions = [
   "How do I set up the VPN?",
@@ -42,6 +44,10 @@ export function ChatPanel({ sender }: ChatPanelProps) {
   } = useChat(sender);
   const [draft, setDraft] = useState("");
   const [touched, setTouched] = useState(false);
+  const [agentMode, setAgentMode] = useState(false);
+  const [agentRunning, setAgentRunning] = useState(false);
+  const [teamMode, setTeamMode] = useState(false);
+  const [teamRunning, setTeamRunning] = useState(false);
   const conversationRef = useRef<HTMLDivElement>(null);
   const shouldFollowConversation = useRef(true);
   const validationError = validateMessage(draft);
@@ -108,6 +114,12 @@ export function ChatPanel({ sender }: ChatPanelProps) {
 
   return (
     <div className="space-y-5">
+      <div aria-label="Chat mode" className="inline-flex rounded-lg border border-atlas-line p-1" role="group">
+        <button aria-pressed={!agentMode && !teamMode} className={`rounded-md px-3 py-1.5 text-xs font-medium disabled:opacity-50 ${agentMode || teamMode ? "text-atlas-muted" : "bg-atlas-canvas text-atlas-ink"}`} disabled={isLoading || agentRunning || teamRunning} onClick={() => { setAgentMode(false); setTeamMode(false); }} type="button">Chat</button>
+        <button aria-pressed={teamMode} className={`rounded-md px-3 py-1.5 text-xs font-medium disabled:opacity-50 ${teamMode ? "bg-atlas-canvas text-atlas-ink" : "text-atlas-muted"}`} disabled={isLoading || agentRunning || teamRunning} onClick={() => { setAgentMode(false); setTeamMode(true); }} type="button">Team</button>
+        <button aria-pressed={agentMode} className={`rounded-md px-3 py-1.5 text-xs font-medium disabled:opacity-50 ${agentMode ? "bg-atlas-canvas text-atlas-ink" : "text-atlas-muted"}`} disabled={isLoading || agentRunning || teamRunning} onClick={() => { setAgentMode(true); setTeamMode(false); }} type="button">Agent trace</button>
+      </div>
+      {teamMode ? <TeamPanel onRunningChange={setTeamRunning} /> : agentMode ? <TracePanel onRunningChange={setAgentRunning} /> : <div className="space-y-5">
       <div
         aria-label="Conversation"
         aria-busy={isLoading}
@@ -253,6 +265,7 @@ export function ChatPanel({ sender }: ChatPanelProps) {
       <p className="text-center text-[10px] text-atlas-muted">
         Atlas can make mistakes. Check important information.
       </p>
+      </div>}
     </div>
   );
 }

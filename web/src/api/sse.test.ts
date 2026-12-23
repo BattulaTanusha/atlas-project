@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setAccessToken } from "../auth/token";
-import { createChatSession, readSSE, streamChat } from "./sse";
+import { cancelAgent, createChatSession, readSSE, streamAgent, streamChat } from "./sse";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -39,6 +39,36 @@ describe("readSSE", () => {
       { event: "token", data: '{"text":"first"}' },
       { event: "token", data: '{"text":"second"}' },
     ]);
+  });
+
+  it("joins multiple data lines and parses a trailing event at stream completion", async () => {
+    const response = streamResponse(
+      'event: note\ndata: first line\ndata: second line\n\nevent: trailing\ndata: complete',
+    );
+    const events = [];
+    for await (const event of readSSE(
+      response.body as ReadableStream<Uint8Array>,
+      new AbortController().signal,
+    )) {
+      events.push(event);
+    }
+    expect(events).toEqual([
+      { event: "note", data: "first line\nsecond line" },
+      { event: "trailing", data: "complete" },
+    ]);
+  });
+
+  it("releases a stalled reader when the request is aborted", async () => {
+    const response = new Response(new ReadableStream<Uint8Array>());
+    const controller = new AbortController();
+    const iterator = readSSE(
+      response.body as ReadableStream<Uint8Array>,
+      controller.signal,
+    );
+    const pending = iterator.next();
+    controller.abort();
+
+    await expect(pending).resolves.toEqual({ done: true, value: undefined });
   });
 });
 
@@ -200,6 +230,107 @@ describe("streamChat", () => {
     ).rejects.toMatchObject({ kind: "network" });
 
     expect(tokens).toEqual(["Partial answer"]);
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+});
+
+describe("streamAgent", () => {
+  it("posts an authenticated new thread and dispatches graph and trace events", async () => {
+    setAccessToken("agent-token");
+    const fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      expect(String(input)).toMatch(/\/agent\/stream$/);
+      expect(init?.method).toBe("POST");
+      expect(JSON.parse(String(init?.body))).toEqual({
+        goal: "Find the VPN setup",
+        thread_id: "agent-thread-1",
+      });
+      expect(new Headers(init?.headers).get("Authorization")).toBe("Bearer agent-token");
+      return streamResponse(
+        'event: thread\ndata: {"thread_id":"agent-thread-1","resumed":false}\n\n' +
+          'event: node\ndata: {"node":"agent","keys":["messages"]}\n\n' +
+        'event: thought\ndata: {"n":1,"text":"Searching the knowledge base."}\n\n' +
+          'event: step\ndata: {"n":1,"tool":"search_kb","args":{"query":"VPN"},"ok":true,"observation":"[1] kb:vpn | VPN setup | Install the client.","ms":4,"tokens":20}\n\n' +
+          'event: answer\ndata: {"text":"Install the client [1]."}\n\n' +
+          'event: stop\ndata: {"reason":"final","steps":1,"tokens":30}\n\n',
+      );
+    });
+    vi.stubGlobal("fetch", fetch);
+    const events: unknown[] = [];
+
+    await streamAgent(
+      { goal: "Find the VPN setup", thread_id: "agent-thread-1" },
+      new AbortController().signal,
+      (event) => events.push(event),
+    );
+
+    expect(events.map((event) => (event as { event: string }).event)).toEqual([
+      "thread", "node", "thought", "step", "answer", "stop",
+    ]);
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+
+  it("rejects malformed or incomplete event data", async () => {
+    const fetch = vi.fn(async () => streamResponse(
+      'event: step\ndata: {"n":1,"tool":"search_kb"}\n\n',
+    ));
+    vi.stubGlobal("fetch", fetch);
+
+    await expect(
+      streamAgent({ goal: "Find a source", thread_id: "resume-test" }, new AbortController().signal, () => undefined),
+    ).rejects.toMatchObject({ kind: "server", message: "The agent stream contained invalid data." });
+  });
+
+  it("requires a stop event unless the request is aborted", async () => {
+    const fetch = vi.fn(async () => streamResponse(
+      'event: answer\ndata: {"text":"Partial answer"}\n\n',
+    ));
+    vi.stubGlobal("fetch", fetch);
+
+    await expect(
+      streamAgent({ goal: "Find a source", thread_id: "resume-test" }, new AbortController().signal, () => undefined),
+    ).rejects.toMatchObject({ kind: "network", message: "The agent stream ended before a stop event." });
+  });
+
+  it("surfaces connection failures as network errors", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("Connection reset."); }));
+
+    await expect(
+      streamAgent({ goal: "Find a source", thread_id: "resume-test" }, new AbortController().signal, () => undefined),
+    ).rejects.toMatchObject({ kind: "network", message: "Connection reset." });
+  });
+
+  it("posts only the existing thread ID when resuming and accepts interruption", async () => {
+    const fetch = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      expect(JSON.parse(String(init?.body))).toEqual({ thread_id: "resume-test" });
+      return streamResponse(
+        'event: thread\ndata: {"thread_id":"resume-test","resumed":true}\n\n' +
+          'event: interrupt\ndata: {"thread_id":"resume-test","payload":{"reason":"paused"}}\n\n',
+      );
+    });
+    vi.stubGlobal("fetch", fetch);
+    const events: unknown[] = [];
+
+    await streamAgent({ thread_id: "resume-test" }, new AbortController().signal, (event) => events.push(event));
+
+    expect(events.map((event) => (event as { event: string }).event)).toEqual(["thread", "interrupt"]);
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+
+  it("sends authenticated backend cancellation with the thread ID", async () => {
+    setAccessToken("agent-token");
+    const fetch = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      expect(String(_input)).toMatch(/\/agent\/cancel$/);
+      expect(init?.method).toBe("POST");
+      expect(JSON.parse(String(init?.body))).toEqual({ thread_id: "resume-test" });
+      expect(new Headers(init?.headers).get("Authorization")).toBe("Bearer agent-token");
+      return new Response(JSON.stringify({ thread_id: "resume-test", status: "cancelled", resumable: true }), {
+        status: 202,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+    vi.stubGlobal("fetch", fetch);
+
+    await expect(cancelAgent("resume-test")).resolves.toEqual({ status: "cancelled", resumable: true });
     expect(fetch).toHaveBeenCalledOnce();
   });
 });

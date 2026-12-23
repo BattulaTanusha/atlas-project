@@ -8,6 +8,13 @@ from fastapi import APIRouter, HTTPException, Request, status
 from openai import APIError, APITimeoutError
 from pydantic import BaseModel, ConfigDict, Field
 
+from atlas.agent.guards import (
+    GuardViolation,
+    guard_final_output,
+    guard_tool_result,
+    guard_user_input,
+    redact_sensitive_text,
+)
 from atlas.llm.contracts import LLMClient, LLMProviderError
 from atlas.llm.cost import BudgetExceeded, UnsupportedModelPricing
 from atlas.llm.structured import LLMOutputError, ModelRefusal, TruncatedOutput
@@ -76,6 +83,10 @@ async def ask_route(body: AskRequest, request: Request) -> AskResponse:
         )
     if scoped_owners is not None and body.owner and body.owner not in scoped_owners:
         raise HTTPException(403, "The requested owner is outside this token's scope")
+    try:
+        question = guard_user_input(body.question, max_chars=500).text
+    except GuardViolation as exc:
+        raise HTTPException(422, str(exc)) from exc
     llm: LLMClient | None = request.app.state.llm
     if llm is None:
         raise HTTPException(503, "OpenAI is not configured; set OPENAI_API_KEY")
@@ -93,10 +104,19 @@ async def ask_route(body: AskRequest, request: Request) -> AskResponse:
         answer, hits, prompt_id = await ask(
             llm,
             store,
-            body.question,
+            question,
             request.app.state.llm_settings,
             filters=filters,
-            history=[turn.model_dump() for turn in body.history],
+            history=[
+                {
+                    "role": turn.role,
+                    "content": guard_tool_result(
+                        "conversation_history", turn.content
+                    ).model_text
+                    or "",
+                }
+                for turn in body.history
+            ],
             rag_settings=rag_settings,
         )
     except BudgetExceeded as exc:
@@ -116,13 +136,21 @@ async def ask_route(body: AskRequest, request: Request) -> AskResponse:
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE, "The retrieval index is unavailable"
         ) from exc
+    try:
+        safe_answer = guard_final_output(answer.text)
+    except GuardViolation as exc:
+        raise HTTPException(502, "The model did not return a usable answer") from exc
     citations = (
         [
             Citation(
                 n=number,
-                doc_id=hits[number - 1].chunk.metadata["doc_id"],
-                title=hits[number - 1].chunk.metadata["title"],
-                quote=hits[number - 1].chunk.text,
+                doc_id=redact_sensitive_text(
+                    str(hits[number - 1].chunk.metadata["doc_id"])
+                ).text,
+                title=redact_sensitive_text(
+                    str(hits[number - 1].chunk.metadata["title"])
+                ).text,
+                quote=redact_sensitive_text(hits[number - 1].chunk.text).text,
             )
             for number in sorted(cited(answer.text))
         ]
@@ -130,5 +158,8 @@ async def ask_route(body: AskRequest, request: Request) -> AskResponse:
         else []
     )
     return AskResponse(
-        answer=answer.text, found=answer.found, citations=citations, prompt_id=prompt_id
+        answer=safe_answer,
+        found=answer.found,
+        citations=citations,
+        prompt_id=prompt_id,
     )

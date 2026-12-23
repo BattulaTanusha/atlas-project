@@ -13,6 +13,8 @@ from atlas.llm.contracts import ChatMessage, LLMReply
 from atlas.llm.settings import LLMSettings
 from atlas.prompts import prompt
 
+_API_TOKEN = "summarize-test-token"
+
 GOOD_SUMMARY = {
     "severity": "high",
     "category": "network",
@@ -73,8 +75,12 @@ def make_client(
         llm_client=llm,
         llm_settings=settings or LLMSettings(model="fake"),
         telemetry_path=telemetry_path,
+        bearer_token=_API_TOKEN,
     )
-    return TestClient(app), app
+    return (
+        TestClient(app, headers={"Authorization": f"Bearer {_API_TOKEN}"}),
+        app,
+    )
 
 
 def test_summarize_returns_valid_output_and_persists_telemetry(tmp_path: Path) -> None:
@@ -235,8 +241,12 @@ def test_sample_csv_rows_are_loaded_as_summarizable_documents(
         llm_settings=LLMSettings(model="fake"),
         telemetry_path=tmp_path / "telemetry.jsonl",
         sample_tickets_path=sample_path,
+        bearer_token=_API_TOKEN,
     )
-    with TestClient(app) as client:
+    with TestClient(
+        app,
+        headers={"Authorization": f"Bearer {_API_TOKEN}"},
+    ) as client:
         response = client.post(
             "/summarize",
             json={"document_id": "ticket:42"},
@@ -263,7 +273,11 @@ def test_unknown_document_and_missing_provider_are_reported(tmp_path: Path) -> N
         IngestSettings(),
         llm_settings=LLMSettings(model="fake"),
         telemetry_path=tmp_path / "provider-telemetry.jsonl",
+        bearer_token=_API_TOKEN,
     )
-    with TestClient(app) as unconfigured:
+    with TestClient(
+        app,
+        headers={"Authorization": f"Bearer {_API_TOKEN}"},
+    ) as unconfigured:
         no_provider = unconfigured.post("/summarize", json={"text": TICKET_TEXT})
     assert no_provider.status_code == 503

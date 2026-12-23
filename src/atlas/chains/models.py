@@ -33,4 +33,5 @@ def _build_model(settings: LLMSettings, model: str) -> ChatOpenAI:
         timeout=settings.timeout_seconds,
         max_retries=2,
         temperature=0.0,
+        stream_usage=settings.stream_usage,
     )

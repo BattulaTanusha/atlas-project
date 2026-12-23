@@ -23,6 +23,8 @@ class RequestTelemetry(BaseModel):
     input_tokens: int = 0
     output_tokens: int = 0
     cost_usd: float = 0.0
+    cost_source: str = "estimated"
+    pricing_version: str = "atlas-default-v1"
     latency_ms: int = 0
     attempts: int = 0
     outcome: str = "pending"
@@ -41,6 +43,7 @@ class RequestTelemetry(BaseModel):
     def record_reply(self, reply: LLMReply, budget: Budget) -> None:
         self.input_tokens += reply.input_tokens
         self.output_tokens += reply.output_tokens
+        self.pricing_version = budget.pricing.version if budget.pricing else "unavailable"
         self.cost_usd += budget.charge(
             reply.model, reply.input_tokens, reply.output_tokens
         )
